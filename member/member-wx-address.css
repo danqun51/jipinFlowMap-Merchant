@@ -1,0 +1,42 @@
+/* 详细住址：资料页住址框 + 仿微信收货地址 / 新增地址 / 智能识别（member-wx-address.js） */
+.df-addr{ margin-top:12px; padding:14px; border-radius:16px; background:#fff; }
+.df-addr p{ display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; font-size:14px; color:#1F2430; }
+.df-addr p button{ padding:0; border:0; background:none; color:var(--deep, #7656D6); font:inherit; font-size:13px; cursor:pointer; }
+.df-addr-box{ display:block; width:100%; min-height:64px; padding:10px 12px; border:1px solid #ECE8F6; border-radius:12px; background:#FBFAFE; text-align:left; font:inherit; cursor:pointer; }
+.df-addr-box b{ display:block; font-size:15px; color:#1F2430; }
+.df-addr-box b small{ margin-left:8px; font-size:13px; font-weight:400; color:#868B96; }
+.df-addr-box span{ display:block; margin-top:4px; font-size:13px; line-height:19px; color:#5B6170; }
+.df-addr-box em{ display:block; line-height:42px; font-style:normal; font-size:15px; color:#B7BAC3; }
+
+.wa-page{ position:fixed; inset:0; z-index:93; display:flex; flex-direction:column; background:#EDEDED; animation:pp-fade .2s ease both; }
+.wa-page .df-head{ flex:none; }
+.wa-act{ position:absolute; right:12px; top:calc(12px + env(safe-area-inset-top)); padding:0; border:0; background:none; color:#576B95; font:inherit; font-size:15px; cursor:pointer; }
+.wa-body{ flex:1; overflow:auto; display:flex; flex-direction:column; }
+.wa-list{ flex:1; }
+.wa-list button{ display:block; width:100%; padding:14px 16px; border:0; border-bottom:1px solid #E5E5E5; background:#fff; text-align:left; font:inherit; cursor:pointer; }
+.wa-list b{ display:flex; align-items:center; gap:8px; font-size:16px; color:#1F2430; }
+.wa-list small{ font-size:14px; font-weight:400; color:#868B96; }
+.wa-list em{ margin-left:auto; padding:1px 6px; border-radius:4px; background:#F2F2F2; color:#868B96; font-size:11px; font-style:normal; font-weight:400; }
+.wa-list span{ display:block; margin-top:6px; font-size:14px; line-height:20px; color:#5B6170; }
+.wa-foot{ flex:none; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
+.wa-green{ width:100%; height:46px; border:0; border-radius:8px; background:#07C160; color:#fff; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+.wa-form{ margin-bottom:10px; background:#fff; }
+.wa-form label{ display:flex; align-items:center; min-height:52px; padding:0 16px; border-bottom:1px solid #EFEFEF; font-size:15px; color:#1F2430; }
+.wa-form label > span{ flex:none; min-width:84px; white-space:nowrap; }
+.wa-form input, .wa-region{ flex:1; min-width:0; height:50px; padding:0; border:0; outline:0; background:none; text-align:left; font:inherit; font-size:15px; color:#1F2430; }
+.wa-region.empty{ color:#B7BAC3; }
+.wa-switch{ margin-left:auto; width:50px; height:30px; padding:2px; border:0; border-radius:15px; background:#E5E5E5; cursor:pointer; transition:background .2s; }
+.wa-switch i{ display:block; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .2s; }
+.wa-switch.on{ background:#07C160; }
+.wa-switch.on i{ transform:translateX(20px); }
+.wa-err{ margin:0 16px; font-size:13px; color:#E5484D; }
+
+.wa-mask{ position:fixed; inset:0; z-index:94; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(20,18,30,.5); animation:pp-fade .2s ease both; }
+.wa-dialog{ width:100%; max-width:320px; padding:20px 18px 0; border-radius:16px; background:#fff; text-align:center; }
+.wa-dialog h3{ margin:0; font-size:17px; color:#1F2430; }
+.wa-dialog > p{ margin:6px 0 12px; font-size:12.5px; color:#868B96; }
+.wa-dialog textarea{ box-sizing:border-box; width:100%; padding:10px; border:1px solid #ECE8F6; border-radius:10px; background:#FBFAFE; font:inherit; font-size:14px; line-height:20px; resize:none; outline:0; }
+.wa-dialog .wa-err{ margin:8px 0 0; text-align:left; }
+.wa-btns{ display:flex; margin:16px -18px 0; border-top:1px solid #F0F0F3; }
+.wa-btns button{ flex:1; height:48px; border:0; background:none; font:inherit; font-size:15px; color:#5B6170; cursor:pointer; }
+.wa-btns [data-ok]{ border-left:1px solid #F0F0F3; color:var(--brand-700, #7656D6); font-weight:600; }

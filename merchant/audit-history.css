@@ -1,0 +1,83 @@
+/* 归档页面沿用商户审核的蓝色导航和浅色列表。 */
+#merchant-screen-set .mss-phone.ah-screen{padding-bottom:0;display:flex;flex-direction:column;overflow:hidden;background:#eef5f7;color:#274457;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--ah-primary:#207da4}
+.ah-screen button,.ah-screen input,.ah-launch button,.ah-select select,.ah-submit button{font:inherit}
+.ah-screen button,.ah-launch button{color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.ah-screen button:focus-visible,.ah-launch button:focus-visible{outline:2px solid #52b4f5;outline-offset:1px}
+.ah-screen svg,.ah-launch svg{width:16px;height:16px;flex:none}
+.ah-screen>header,.ah-launch{flex:none;padding:11px 13px 12px;color:white;background:linear-gradient(120deg,#18577e,#198ab7)}
+.ah-header{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;gap:5px;text-align:center}
+.ah-header b{display:block;color:white;font-size:17px;line-height:23px}
+.ah-header small,.ah-intro small{display:block;font-size:11px;color:#dbf5ff}
+.ah-header button,.ah-intro button,.ah-launch button,.ah-screen .ah-line button,.ah-person button{
+  min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  padding:5px 8px;white-space:nowrap;border-radius:10px;background:#ffffff1a;border:1px solid #ffffff3b;font-size:12px}
+.ah-header button:last-child{justify-self:end;width:36px}
+.ah-header button:last-child svg{width:19px;height:19px}
+.ah-header .ah-back{justify-self:start}
+.ah-screen>main{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1;padding:10px 10px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.ah-search{display:flex;align-items:center;background:white;gap:7px;color:#839aa8;border:1px solid #dbe9f0;padding:0 11px;border-radius:12px}
+.ah-search input{width:100%;min-width:0;height:41px;border:0;background:none;outline:0;font-size:13px;color:#254659;padding:0}
+.ah-search:focus-within{border-color:#2d91ba}
+.ah-line,.ah-title,.ah-gift,.ah-person,.ah-launch{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.ah-screen main>.ah-line{margin:11px 1px 7px;font-size:13px}
+.ah-line>span,.ah-line small,.ah-title small,.ah-gift small,.ah-person small{display:block;color:#748894;font-size:11px;font-weight:400}
+.ah-line small{display:inline}
+.ah-screen .ah-item{display:block;box-sizing:border-box;width:100%;border:1px solid #dfeaf0;border-radius:15px;padding:11px 12px;background:white;text-align:left;margin:0 0 9px;box-shadow:0 2px 6px #22445e04}
+.ah-screen button.ah-item:active{background:#f5fbff}
+.ah-title i,.ah-intro i,.ah-gift i,.ah-person i{box-sizing:border-box;flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#e8f5fb;color:#227da4;font-style:normal}
+.ah-title span,.ah-person>div,.ah-intro>div,.ah-gift>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ah-title b,.ah-intro b,.ah-gift b,.ah-person b{font-size:14px;font-weight:650}
+.ah-title i svg,.ah-gift svg,.ah-intro svg{width:18px;height:18px}
+.ah-title em,.ah-line em,.ah-person em,.ah-badges span,.ah-gift strong{display:inline-block;font-style:normal;font-size:11px;line-height:17px;border-radius:6px;padding:2px 6px;white-space:nowrap;font-weight:550}
+.ah-title em{background:#f1f5f6;color:#657987;align-self:start}
+.ah-screen dl,.ah-facts dl{margin:8px 0 0;padding:6px 0 0;border-top:1px solid #edf3f6}
+.ah-screen dl>div,.ah-facts dl>div{display:grid;grid-template-columns:59px 1fr;gap:6px;line-height:1.75;font-size:12px}
+.ah-screen dt,.ah-facts dt{color:#738693}
+.ah-screen dd,.ah-facts dd{margin:0;color:#425f70;font-weight:550;overflow-wrap:anywhere}
+.ah-badges{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ah-badges span{background:#ebf6fa;color:#33647b}
+.ah-intro{display:flex;align-items:center;gap:8px;margin-top:14px;padding:0 0 3px}
+.ah-intro i{background:#ffffff20;color:white}
+.ah-intro button svg{width:14px;height:14px}
+.ah-screen nav{display:flex;gap:3px;background:#e1edf2;border-radius:12px;padding:4px;margin:10px 0}
+.ah-screen nav button{flex:1;color:#597583;min-height:32px;font-size:12px}
+.ah-screen nav button[aria-pressed=true]{color:#166488;background:white;border-radius:9px;font-weight:600;box-shadow:0 1px 4px #0e4a5a0e}
+.ah-screen .ah-line button,.ah-screen .ah-person button{background:#f5fbff;color:var(--ah-primary);border-color:#dcecf5}
+.ah-screen .ah-line button.ah-active{color:white;background:var(--ah-primary)}
+.ah-totals{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-radius:12px;overflow:hidden;background:#fff;padding:8px 0;color:#677f90;font-size:11px}
+.ah-totals div+div{border-left:1px solid #e5eff5}
+.ah-totals small{display:block;font-size:11px}
+.ah-totals b{color:#176a90;font-size:18px}
+.ah-item .ah-line{font-size:12px;color:#71898f}
+.ah-line em.ok{color:#137653;background:#e3f7ef}
+.ah-line em.no{color:#a63930;background:#ffefec}
+.ah-gift{background:#edf7ff;border-radius:12px;padding:11px 8px;margin:8px 0 12px}
+.ah-gift strong{color:#176a90;background:#dbf0ff}
+.ah-person{margin-top:10px}
+.ah-person i{border-radius:50%;background:linear-gradient(150deg,#47a0e3,#226a9b);color:white}
+.ah-person em{margin-left:5px;background:#f1efff;color:#604ea0}
+.ah-screen .ah-open{margin-top:7px;display:flex;align-items:center;justify-content:center;width:100%;border-top:1px solid #ebeff4;color:#267da3;padding:9px 0 0;font-size:13px}
+.ah-empty{padding:32px 12px;text-align:center;color:#728994;background:white;border-radius:12px}
+.ah-facts dl{margin:0;border:0}
+.ah-facts dl>div{font-size:13px;line-height:2.1;grid-template-columns:74px 1fr}
+.ah-select{display:grid;gap:4px;margin:6px 0 13px;font-size:13px}
+.ah-select select{padding:10px;color:#305b75;border-radius:8px;background:white;border:1px solid #dce8ef}
+.ah-submit{display:flex;align-items:center;gap:10px}
+.ah-submit button{flex:none}
+.ah-submit .ops-primary{flex:1}
+.ah-launch{flex-wrap:wrap;justify-content:flex-end;border-radius:14px;margin-bottom:10px}
+.ah-launch b{margin-right:auto;font-size:13px}
+.ah-launch button{font-size:11px}
+@media(max-width:355px){
+  .ah-screen .ah-item{padding:10px}
+  .ah-screen dl>div{font-size:11px;grid-template-columns:50px auto}
+  .ah-badges span{font-size:10px;padding-inline:4px}
+  .ah-launch{padding-inline:9px;gap:5px}
+  .ah-launch button{padding-inline:5px}
+  .ah-gift strong{font-size:10px}
+}
+
+.ah-badges span.ah-local{background:#e4f7ee;color:#19664e}
+.ah-badges span.ah-alert{background:#fceeea;color:#a44727}
+.ah-result{margin-top:9px;padding:9px 11px;background:#f4f9fb;border-radius:10px;font-size:12px}
+.ah-result dl{margin-top:4px;border:0;padding:0}

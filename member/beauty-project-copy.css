@@ -1,0 +1,52 @@
+/* 项目活动页的标题、栏目和底部操作延续商户设置页样式。 */
+#copy-dialog .topbar{grid-template-columns:76px 1fr 76px}
+#copy-reset,#copy-return{
+  justify-self:end;width:auto;min-height:40px;padding:0 2px;border:0;
+  background:transparent;color:white;font-size:13px;font-weight:600;cursor:pointer}
+#copy-dialog{
+  width:min(390px,100%);max-width:100%;height:min(850px,100dvh - 36px);max-height:100dvh;
+  padding:0;margin:auto;border:0;border-radius:24px;color:var(--ink);background:var(--canvas);
+  overflow:hidden;box-shadow:0 16px 50px #17385238}
+#copy-dialog[open]{display:flex;flex-direction:column}
+#copy-dialog::backdrop{background:#102b413d}
+#copy-dialog .topbar{flex:none}
+#copy-dialog h1{font-size:16px}
+#copy-title:focus{outline:none}
+#copy-dialog .copy-tabs{display:flex;gap:3px;margin:10px 12px 0;background:#e6edf3;padding:3px;border-radius:11px}
+#copy-dialog .copy-tabs button{
+  flex:1;min-height:35px;padding:0 1px;font-size:12px;font-weight:600;color:#688295;border:none;
+  border-radius:8px;background:none;position:relative}
+#copy-dialog .copy-tabs button[aria-pressed=true]{background:white;color:#167cbd;box-shadow:0 1px 4px #31537518}
+#copy-dialog .copy-tabs button.has-error:after{
+  content:"";position:absolute;top:4px;right:3px;width:6px;height:6px;border-radius:50%;background:#c13942}
+#copy-dialog .copy-content{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 16px;scrollbar-width:thin}
+#copy-dialog .copy-note b{display:block;font-size:14px;overflow-wrap:anywhere}
+#copy-dialog .copy-note p{margin:5px 0 11px;font-size:12px;line-height:1.6;color:#59768a}
+#copy-dialog .section-card{padding:0 14px;margin:0;border-radius:15px;background:white;border:1px solid #e1ebf3}
+#copy-dialog .field{display:grid;gap:6px;padding:13px 0;margin:0}
+#copy-dialog .field+.field{border-top:1px solid #edf1f5}
+#copy-dialog .field>span{display:flex;gap:7px;align-items:center;font-size:13px;color:#304f66}
+#copy-dialog .field small,#copy-dialog output{color:#6a8396;font-size:11px;font-weight:400;line-height:1.5}
+#copy-dialog .field span small{color:#2374a1;background:#edf7fd;border-radius:5px;padding:2px 6px}
+#copy-dialog output{margin-left:auto;font-variant-numeric:tabular-nums}
+#copy-dialog .control{font-size:15px;padding:9px 10px;line-height:1.45;height:42px;min-width:0;width:100%;border-radius:9px}
+#copy-dialog .control:focus{outline:2px solid #42a5dc36;border-color:#3ea0d8}
+#copy-dialog input[aria-invalid=true]{border-color:#cd5863;background:#fffbfb}
+#copy-dialog .field:has([aria-invalid=true]) output,#copy-dialog .error{color:#ba323c}
+#copy-dialog .copy-footer{padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:white;border-top:1px solid #e2ebf1}
+#copy-dialog .copy-footer p{margin:0 0 8px;text-align:center;font-size:11px;line-height:1.5}
+#copy-dialog .copy-footer>div{display:flex;gap:10px}
+#copy-dialog .copy-footer button{min-height:43px;flex:1;font-size:14px}
+#copy-dialog .copy-footer .primary{flex:1.45}
+#copy-dialog .copy-player{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:#fff}
+#copy-dialog .copy-player>div{display:flex;align-items:center;justify-content:space-between;padding:3px 14px;font-size:14px;background:#216fa4;color:white}
+#copy-dialog iframe{flex:1;width:100%;min-height:0;border:0}
+@media(max-width:600px){
+  #copy-dialog{height:100dvh;width:100%;border-radius:0}
+  #copy-dialog .control{font-size:16px}
+}
+@media(max-width:355px){
+  #copy-dialog .copy-content{padding:10px}
+  #copy-dialog .section-card{padding:0 10px}
+  #copy-dialog .copy-tabs button{font-size:11px}
+}

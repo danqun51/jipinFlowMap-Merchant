@@ -1,0 +1,120 @@
+/* 右侧入口与会员首页保持一致。开场时移入原生弹窗，避免遮挡价格与片尾按钮。 */
+body.tone-star #dmFab{
+  display:flex!important;position:fixed;z-index:35;top:36%;bottom:auto;left:auto;
+  right:max(0px,calc(50% - 240px))!important;flex-direction:column;align-items:center;
+  padding:11px 0 9px;width:31px;min-height:92px;gap:7px;
+  background:#fffdf9f5;color:#893444;writing-mode:horizontal-tb;
+  box-shadow:-3px 4px 16px #42132327,inset 0 0 0 .5px #a2645533;
+  border:0;border-radius:13px 0 0 13px;cursor:pointer;touch-action:manipulation}
+body.tone-star #dmFab[hidden]{display:none!important}
+body.tone-star #dmFab::before{content:"";position:absolute;inset:0 0 0 -12px}
+#dmFab i{width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,#eb8797,#9b274e);box-shadow:inset 0 0 0 2px #ffffff95}
+#dmFab span{writing-mode:vertical-rl;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.17em}
+#dmFab:active{transform:translateX(2px)}
+@media(min-width:880px){body.tone-star #dmFab{right:calc(50% - 200px)!important}}
+body.tone-star .price-drop #dmFab{position:absolute;right:0!important;top:max(68px,19%);z-index:8}
+@media(max-height:550px){body.tone-star .price-drop #dmFab{top:54px}}
+body:has(#modeDialog[open]){overflow:hidden}
+#modeDialog{
+  padding:0;position:fixed;inset:auto 0 0;margin:0 auto;max-width:none;width:min(100%,480px);
+  max-height:none;overflow:hidden;border:0;border-radius:24px 24px 0 0;
+  color:#39252b;background:#fffdfb;box-shadow:0 -15px 70px #24171a30}
+#modeDialog:not([open]),#modeCard [hidden],#mfBeauty[hidden]{display:none!important}
+#modeDialog::backdrop{background:#1c101965;backdrop-filter:blur(5px)}
+#modeDialog[open]{animation:mode-up .28s cubic-bezier(.19,.9,.3,1) both}
+@keyframes mode-up{from{transform:translateY(7%);opacity:.25}}
+@media(min-width:760px){#modeDialog{inset:0;margin:auto;border-radius:24px;width:390px}}
+#mfBeauty{width:368px;max-width:44vw;flex:none;background:white;border-radius:23px;box-shadow:0 22px 56px -24px #51233136;overflow:hidden}
+#modeCard{
+  --wine:#922f50;--muted:#7c676c;--ink:#39242c;--line:#eee1df;--gutter:18px;
+  font:400 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-align:left;display:flex;flex-direction:column;max-height:94vh;max-height:94dvh;
+  color:var(--ink);background:linear-gradient(180deg,#fff3f3,#fffefd 170px);letter-spacing:0}
+#mfBeauty #modeCard{max-height:calc(100dvh - 48px);height:min(728px,100dvh - 48px)}
+#modeCard *{box-sizing:border-box}
+#modeCard button{cursor:pointer;appearance:none;font:inherit;letter-spacing:normal;border:0;
+  padding:0;color:inherit;min-width:0;background:none;touch-action:manipulation;
+  transition:background-color .16s,color .16s,box-shadow .16s,transform .16s}
+#modeCard button:active{transform:scale(.97)}
+#modeCard button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+#modeCard header,#modeCard footer>div{display:flex;align-items:center;gap:10px;flex:none}
+#modeCard header{padding:11px var(--gutter) 2px;position:relative}
+#modeDialog #modeCard header{padding-top:16px}
+#modeDialog #modeCard header:before{content:"";position:absolute;top:7px;left:calc(50% - 17px);width:34px;height:4px;border-radius:4px;background:#d8c4c6}
+#modeCard h2{font-size:20px;font-weight:700;margin:0 auto 0 0;letter-spacing:.04em}
+#modeCard #bmReset,#modeCard #bmCopy,#modeCard #bmCommission{font-size:13px;font-weight:500;color:var(--wine);min-height:38px}
+#modeCard #dmClose{display:grid;place-items:center;width:40px;height:40px;margin-right:-9px;border-radius:50%;font:300 24px/1 system-ui;color:var(--muted)}
+#modeCard #bmMap{display:flex;gap:4px;align-items:center;color:var(--wine);background:#f6e3e9;border-radius:10px;font-size:13px;min-height:35px;font-weight:600;padding:0 9px}
+@media(max-width:378px){
+  #modeCard header{gap:5px}
+  #modeCard h2{font-size:17px;letter-spacing:0}
+  #modeCard #bmMap{font-size:12px;padding:0 6px}
+  #modeCard #dmClose{width:30px}
+}
+#mfBeauty #modeCard #dmClose{display:none}
+#modeCard #bmScroll{overflow-y:auto;min-height:0;flex:1 1 auto;padding:0 var(--gutter) 12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9b6bf transparent}
+#modeCard h3,#modeCard [data-field] b{font-weight:600;display:block;font-size:14px;margin:10px 0 7px;color:var(--ink)}
+#modeCard #bmProject{margin-top:4px}
+#modeCard #dmKinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#modeCard #dmKinds button{font-size:12px;display:grid;gap:6px;min-width:0;color:#655157}
+#modeCard #dmKinds i{position:relative;display:block;aspect-ratio:1.38;width:100%;border-radius:12px;
+  background:url(assets/beauty-care.png) 0 0 / 201% auto;box-shadow:inset 0 0 0 .5px #37172020}
+#modeCard #dmKinds .care-hydra{background-position:0 8%}
+#modeCard #dmKinds .care-care{background-position:100% 6%}
+#modeCard #dmKinds .care-lift{background-position:0 94%}
+#modeCard #dmKinds .care-body{background-position:100% 91%}
+#modeCard #dmKinds button[aria-pressed=true]{font-weight:700;color:var(--wine)}
+#modeCard #dmKinds button[aria-pressed=true] i{outline:2px solid var(--wine);outline-offset:1px}
+#modeCard #dmKinds button[aria-pressed=true] i:after{
+  content:"✓";position:absolute;right:3px;bottom:3px;background:var(--wine);color:white;
+  border:1px solid #fff9;border-radius:50%;width:17px;height:17px;font:600 12px/17px system-ui}
+#modeCard #simFields{border-top:1px solid var(--line);margin-top:12px}
+/* 切换主推项目或付款条件时，活动时间保持可见。 */
+#modeCard #bmPeriod{flex:none;display:flex;gap:7px;margin:6px var(--gutter) 8px;padding:4px;
+  border-radius:16px;background:#f5e7e8}
+#modeCard #bmPeriod[hidden]{display:none}
+#modeCard #bmPeriod button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
+  color:#755e61;min-height:54px;line-height:1.35;font-weight:600;font-size:15px;border-radius:13px}
+#modeCard #bmPeriod svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#modeCard #bmPeriod span{text-align:left}
+#modeCard #bmPeriod small{display:block;font-size:12px;font-weight:500;margin-top:1px}
+#modeCard #bmPeriod button[aria-pressed=true]{background:linear-gradient(120deg,#74203d,#a13253);
+  color:#fff;box-shadow:0 2px 6px #5c142333}
+#modeCard #bmPeriod [aria-pressed=true] :is(small,svg){color:#ffe3a1}
+@media(max-height:680px){
+  #modeCard #bmPeriod{margin-block:2px 4px}
+  #modeCard #bmPeriod button{min-height:45px;font-size:14px}
+}
+#modeCard .bm-options{display:flex;gap:6px}
+#modeCard .bm-options button{flex:1;font-size:13px;font-weight:500;border-radius:10px;min-height:40px;padding:4px 1px;box-shadow:inset 0 0 0 1px #eadfdc}
+#modeCard .bm-options button[aria-pressed=true]{color:var(--wine);font-weight:700;box-shadow:inset 0 0 0 1px #bd8191;background:#fdecf0}
+#modeCard #dmFlowHint{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+#modeCard footer{flex:none;padding:0 var(--gutter) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:white}
+#modeCard footer>div{justify-content:space-between;min-height:36px}
+#modeCard #bmEstimate{margin:8px 0 0;color:#762339;font-size:13px;font-weight:600;line-height:1.45}
+#modeCard #simStatus{font-size:12px;color:var(--muted)}
+#modeCard #simStatus.pending{color:var(--wine)}
+#modeCard #bmLink{width:100%;font-size:16px;background:#fff7fa;margin-bottom:6px;border:1px solid #e9d9da;border-radius:6px;padding:6px}
+#modeCard #simActions button{flex:1;min-height:46px;border-radius:24px;font-weight:600;font-size:15px;color:var(--wine);box-shadow:inset 0 0 0 1px #d8b0bc}
+#modeCard #simActions #previewIntro{flex:1.2;background:var(--wine);color:white;box-shadow:none}
+#modeCard #previewIntro:before{display:inline-block;content:"";border:6px solid transparent;border-left:9px solid currentColor;vertical-align:-1px;margin-right:3px}
+@media(max-height:740px),(max-width:355px){
+  #modeCard{--gutter:13px;max-height:97dvh}
+  #modeCard #dmKinds i{aspect-ratio:1.7}
+  #modeCard footer{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+}
+@media(max-width:355px){#modeCard #dmKinds button{font-size:11px;letter-spacing:-.04em}}
+@media(max-height:605px) and (orientation:portrait){
+  #modeDialog #modeCard header{padding-top:9px}
+  #modeCard #bmProject{margin-top:0}
+  #modeCard #dmKinds i{aspect-ratio:2}
+  #modeCard h3{margin:6px 0 4px}
+  #modeCard #dmFlowHint{display:none}
+  #modeCard #bmScroll{padding-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){#modeDialog[open]{animation:none}#modeCard button{transition:none}}
+
+#modeCard [data-field=days] label{display:flex;align-items:center;gap:8px;margin-top:12px}
+#modeCard [data-field=days] b{margin:0 auto 0 0}
+#modeCard #reserveDays{width:92px;text-align:center;box-sizing:border-box;border:1px solid #eadfe2;border-radius:10px;padding:9px 12px;font-size:16px;color:var(--wine);background:white}
+#modeCard #reserveHint,#modeCard #giftHint{display:block;margin-top:6px;color:#735860;font-size:12px}

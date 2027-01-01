@@ -1,0 +1,103 @@
+.team-panel{width:min(94vw,410px);max-height:90dvh;border:0;border-radius:19px;margin:auto;padding:0;color:#163451;box-shadow:0 18px 56px #15385a35;font:14px/1.5 system-ui;background:#fff}
+.team-panel::backdrop{background:#142e44a6;backdrop-filter:blur(3px)}
+.team-panel form{display:flex;max-height:89dvh;flex-direction:column}
+.team-panel :is(main,footer,header){padding:12px 16px}
+.team-panel main{min-height:0;overflow:auto;overscroll-behavior:contain}
+.team-panel header,.team-row,.team-entry,.team-panel nav,.team-columns,.team-panel footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.team-panel header b{font-size:17px}
+.team-panel nav{margin:0 14px;background:#eef5fb;border-radius:11px;padding:3px}
+.team-panel button,.team-quick{border:0;border-radius:9px;background:#edf6ff;font:600 13px/1.4 system-ui;color:#245e91;cursor:pointer;padding:9px}
+.team-panel nav button,.team-columns label{flex:1;min-width:0;padding-inline:1px;background:transparent}
+.team-panel button[aria-pressed=true],.team-panel button[type=submit]{background:#217ec0;color:white}
+.team-panel header button{font:20px/1 system-ui;padding:6px 10px}
+.team-panel h4{margin:12px 0 6px;color:#162e49;font-size:14px}
+.team-panel small{font-size:12px;line-height:1.55;color:#60758a}
+.team-panel .team-row,.team-entry{border-bottom:1px solid #edf2f8;min-height:44px;padding:6px 0}
+.team-panel input:not([type=checkbox]),.team-panel select{font:14px/1.3 system-ui;width:62px;box-sizing:border-box;color:#153652;padding:7px;border-radius:7px;background:#f6faff;border:1px solid #cee0ec}
+.team-panel .team-columns input:not([type=checkbox]){width:100%;margin-block:5px}
+.team-panel .team-columns label{font-size:12px;font-weight:600}
+.team-panel select{width:auto;max-width:100%}
+.team-panel input[type=checkbox]{width:20px;height:20px;accent-color:#197bbc}
+.team-row .minus,.team-row .plus{white-space:nowrap;color:#ab3d25}
+.team-row .plus{color:#177354}
+.team-panel footer{border-top:1px solid #e8eef3}
+.team-panel footer button{min-width:42%}
+.team-summary{margin-top:12px;padding:14px;line-height:2;background:#f5faff;border-radius:10px}
+.team-entry{flex-wrap:wrap;font-size:13px}
+.team-entry small{width:100%}
+.team-badge{display:inline-flex;align-items:center;padding:3px 6px;line-height:1.4;border-radius:6px;font-size:11px;font-weight:600;background:#ffefe9;color:#974128;white-space:nowrap}
+.team-tier-1{background:#e9f5ff;color:#185982}.team-tier-2{background:#dff7ef;color:#127453}.team-tier-3{background:#fff2ce;color:#88570b}
+.team-strip{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0}
+.team-quick{display:block;width:100%;margin-bottom:9px;min-height:38px}
+.team-strip button{margin-left:auto;padding:4px 7px;background:#eff6ff;color:#196998;border-radius:7px;border:0;font-size:11px}
+.team-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#e7f0f9;padding:3px;border-radius:10px}
+.team-rates button{font-size:12px;color:#205b89;padding:9px 0;border-radius:8px;background:none;border:0}
+.team-rates .on{background:#2083b9;color:white}
+.store-reward [hidden]{display:none!important}
+.store-reward fieldset{display:flex;gap:9px;flex-wrap:wrap;border:1px solid #d5e4ed;border-radius:13px;padding:10px;margin:9px 0;background:#f6fafc}
+.store-reward fieldset label{flex:1;min-width:0;font-size:12px}
+.store-reward fieldset input:not([type=file]){display:block;box-sizing:border-box;width:100%;padding:8px;border-radius:9px;border:1px solid #dce8ee;color:#184566}
+.store-reward [data-gift]{flex-direction:column}
+.store-reward .gift-upload{padding:15px;display:flex;align-items:center;justify-content:center;background:#e8f4fb;border-radius:12px;color:#1480bc}
+.store-reward footer{flex-wrap:wrap}
+
+.team-filter main div,.team-counts{display:flex;gap:5px;flex-wrap:wrap}
+.team-filter input[type=radio]{position:absolute;opacity:0;width:1px}
+.team-filter label span,.team-trigger,.team-counts span,.review-text{display:inline-block;padding:7px 10px;border:0;background:#eef6fa;color:#315875;border-radius:8px;font-size:12px}
+.team-filter input:checked+span,.team-trigger{background:#2188bc;color:#fff}
+.team-trigger{flex:none;white-space:nowrap}
+.team-counts{padding-top:8px}
+.team-counts span{font-size:10px;padding:4px 6px}
+.team-counts span:nth-child(3n+1){background:#e7f7ef;color:#13715e}
+.team-counts span:nth-child(5),.team-counts span:nth-child(7),.team-counts span:nth-child(9),.team-counts span:nth-child(3){background:#ffefec;color:#af4941}
+
+.team-filter main input[name=query]{width:100%;box-sizing:border-box;display:block;margin-top:8px;height:37px}
+.team-counts+.team-quick,.review-text+.team-quick{margin-top:12px}
+
+.team-filter main label{position:relative}
+.team-filter input[type=radio]:focus-visible+span{outline:2px solid #1776ad}
+.store-reward .gift-upload img:not([src^="data:"]){display:none}
+
+.team-panel.jp-screen,.team-panel.team-filter{width:min(100vw,460px);height:100dvh;max-width:none;max-height:none;border-radius:0;background:#f2f6fa}
+.team-panel.team-filter{width:min(88vw,400px);margin:0 0 0 auto}
+.team-panel.jp-screen form,.team-panel.team-filter form{height:100%;max-height:none}
+.team-panel.jp-screen header,.team-panel.team-filter header{background:linear-gradient(105deg,#195784,#288eca);color:#fff;min-height:58px;flex:none}
+.team-panel.jp-screen header button,.team-panel.team-filter header button{width:auto;padding:0 10px;background:#ffffff20;border:1px solid #ffffff44;color:white}
+.team-panel.jp-screen header span{font-size:11px}
+.team-panel.jp-screen main,.team-panel.team-filter main{flex:1;overflow:auto;min-height:0;padding:13px}
+.team-panel.jp-screen footer,.team-panel.team-filter footer{background:white;padding-bottom:max(13px,env(safe-area-inset-bottom));flex:none}
+.team-panel.jp-screen [hidden]{display:none!important}
+.team-panel.jp-screen section,.team-panel.team-filter section,.team-panel.jp-screen .team-row,.team-panel.jp-screen .team-columns{padding:13px;border:1px solid #e0ebf2;background:white;border-radius:14px;margin:0 0 10px}
+.team-panel.jp-screen h4,.team-panel.team-filter h4{margin:4px 0 12px}
+.team-panel.jp-screen small{display:block;line-height:1.55;margin:6px 0}
+.team-panel.jp-screen section label{display:block;min-width:0;color:#496270;font-size:12px;font-weight:600;margin-bottom:8px}
+.jp-screen section input,.jp-screen section select{display:block;box-sizing:border-box;width:100%!important;max-width:none!important;padding:10px!important;margin:6px 0 0;border:1px solid #dbe6ee;border-radius:9px;background:#f8fafc;color:#183952;height:40px!important}
+.jp-screen input[readonly]{background:#edf3f6}
+.jp-grid,.team-filter section div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team-filter section label span{box-sizing:border-box;width:100%;text-align:center;line-height:24px}
+.jp-between,.jp-screen .jp-product,.jp-screen section .jp-upload{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.jp-screen .jp-between{margin:10px 0;font-size:14px}
+.jp-screen .jp-between button,.jp-screen .jp-product button,.jp-screen .jp-images button,.jp-screen .jp-upload{background:#edf7fe;color:#177bac;border:1px solid #c8e3f2;padding:8px 12px;border-radius:9px}
+.jp-screen .jp-product div{flex:1;min-width:0;overflow-wrap:anywhere}
+.jp-screen .jp-product strong{font-size:12px;color:#157da8}
+.jp-screen img{width:53px;height:53px;object-fit:contain;border-radius:9px}
+.jp-screen section .jp-upload{justify-content:flex-start;cursor:pointer}
+.jp-screen .jp-images{display:flex;gap:5px;flex-wrap:wrap}
+.jp-images label{padding:16px;background:#eff7fc;border:1px dashed #abd4e9;border-radius:10px}
+.team-panel.team-filter main>div{padding:12px;background:white;border-radius:13px}
+.authorization-change-tabs{display:flex!important;overflow:auto;gap:3px}
+.authorization-change-tabs button{flex:1;min-width:56px;font-size:11px!important;white-space:normal}
+.jp-review{background:white;color:#26516d;font-size:13px;padding:14px;border-radius:14px}
+.jp-review p{overflow-wrap:anywhere}
+
+.team-panel.jp-screen header button{height:34px;font-size:13px;line-height:1.35;min-width:38px}
+.team-panel.jp-screen footer button{min-height:40px}
+.team-panel.jp-screen main section label.jp-upload{display:flex}
+.team-panel.jp-screen nav{margin:0 0 12px}
+.jp-review p{margin:9px 0;line-height:1.5;font-size:13px}
+.jp-review .jp-between b{color:#24648a;font-size:14px}
+.jp-review .jp-between small{color:#7c909d}
+
+.team-panel.team-filter form header button{height:34px;font-size:17px}
+.team-panel.team-filter form footer button:last-child{color:white;background:#2189c4}
+.team-panel.team-filter form main section:first-of-type div{grid-template-columns:repeat(3,minmax(0,1fr))}

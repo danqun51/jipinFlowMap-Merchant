@@ -1,0 +1,1277 @@
+
+/* 生日礼品、抽奖礼品、预售、特价和晒图审核共用每月礼品审核的页面骨架。 */
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-activity-summary-icon {
+  color: #fff;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-birthday .mss-activity-summary-icon {
+  background: rgba(234, 101, 136, .28);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-lottery .mss-activity-summary-icon,
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-special .mss-activity-summary-icon {
+  background: rgba(244, 153, 64, .28);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-photo .mss-activity-summary-icon {
+  background: rgba(70, 178, 137, .28);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-presale .mss-activity-summary-icon {
+  background: rgba(62, 143, 213, .28);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-freegift-totals [data-activity-completed] {
+  color: #278c72;
+}
+#merchant-screen-set.mss-interactive .mss-activity-stat-query {
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+#merchant-screen-set.mss-interactive .mss-activity-stat-query:hover {
+  background: #f6fbfe;
+  box-shadow: inset 0 0 0 1px #d3e7f2;
+}
+#merchant-screen-set.mss-interactive .mss-activity-stat-query:active {
+  transform: scale(.98);
+}
+#merchant-screen-set.mss-interactive .mss-activity-stat-query:focus-visible {
+  outline: 2px solid #55a8d8;
+  outline-offset: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-summary-phone .mss-fq-header-spacer {
+  width: 42px;
+  height: 42px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-summary-intro em {
+  color: #237dab;
+  background: #eaf6fc;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-freegift-totals.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-freegift-totals.is-four,
+#merchant-screen-set.mss-interactive .mss-activity-query-phone .mss-freegift-totals.is-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four > div {
+  padding: 11px 8px;
+}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four > div:nth-child(odd) {
+  border-left: 0;
+}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four > div:nth-child(n + 3) {
+  border-top: 1px solid #e7edf4;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-freegift-totals [data-activity-revenue],
+#merchant-screen-set.mss-interactive .mss-activity-query-phone .mss-freegift-totals [data-aq-revenue] {
+  color: #d3782f;
+  font-size: 19px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone .mss-freegift-totals [data-activity-refund-total],
+#merchant-screen-set.mss-interactive .mss-activity-query-phone .mss-freegift-totals [data-aq-refund-total] {
+  color: #c35f5f;
+  font-size: 19px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-card .mss-activity-product > span {
+  color: #348bd4;
+  background: #e5f2ff;
+}
+#merchant-screen-set.mss-interactive .mss-activity-card-head-meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-card-head-meta > small {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mss-muted);
+  font-size: .62em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-payment-paid-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid #ccebdd;
+  border-radius: 999px;
+  color: #23815f;
+  background: #eaf7f1;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 11px;
+  padding: 10px 11px;
+  border: 1px solid #eaded5;
+  border-radius: 12px;
+  color: #5f4f48;
+  background: #fffaf7;
+  text-align: left;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action > span,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result > span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #c66f39;
+  background: #fff0e6;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action > span svg,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result > span svg {
+  width: 18px;
+  height: 18px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action div,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action b,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result b {
+  color: #34495d;
+  font-size: 12px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action small,
+#merchant-screen-set.mss-interactive .mss-presale-refund-result small {
+  color: #8a817b;
+  font-size: 10px;
+  line-height: 1.45;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-action > svg {
+  width: 17px;
+  color: #9b8c84;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-result {
+  grid-template-columns: 34px minmax(0, 1fr);
+  border-color: #cfe8dc;
+  background: #f3fbf7;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-result > span {
+  color: #278c72;
+  background: #e1f4eb;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-panel {
+  display: grid;
+  gap: 12px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #f0dfc8;
+  border-radius: 11px;
+  color: #806442;
+  background: #fff9ef;
+  font-size: 10px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-notice svg {
+  flex: 0 0 auto;
+  width: 16px;
+  margin-top: 1px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid #dce6ee;
+  border-radius: 11px;
+  color: #40576b;
+  background: #fff;
+  font-size: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-presale-refund-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #348bd4;
+}
+#merchant-screen-set.mss-interactive .mss-fq-review-stack {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-birthday .mss-activity-product {
+  background: linear-gradient(135deg, #fff8fa, #fff1f5);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-birthday .mss-activity-product > span {
+  color: #d65e83;
+  background: #ffe5ed;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-presale .mss-activity-product {
+  background: linear-gradient(135deg, #f4faff, #eaf5ff);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-presale .mss-activity-product > span {
+  color: #2f82ca;
+  background: #e3f1ff;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-lottery .mss-activity-product,
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-special .mss-activity-product {
+  background: linear-gradient(135deg, #fffaf4, #fff3e8);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-lottery .mss-activity-product > span,
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-special .mss-activity-product > span {
+  color: #d97827;
+  background: #ffead7;
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-photo .mss-activity-product {
+  background: linear-gradient(135deg, #f4fcf8, #eaf8f2);
+}
+#merchant-screen-set.mss-interactive .mss-activity-audit-phone.is-photo .mss-activity-product > span {
+  color: #2b9470;
+  background: #dcf3e9;
+}
+#merchant-screen-set.mss-interactive .mss-activity-profile-layer [hidden] {
+  display: none !important;
+}
+#merchant-screen-set.mss-interactive .mss-activity-profile-layer .mss-activity-profile-form {
+  padding: 2px 1px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-profile-layer [data-activity-profile-edit] {
+  grid-column: 1 / -1;
+}
+#merchant-screen-set.mss-interactive .mss-activity-profile-error {
+  margin: -3px 0 4px;
+  color: #b94f48;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-store-subject {
+  grid-template-columns: 42px minmax(0, 1fr);
+}
+#merchant-screen-set.mss-interactive .mss-activity-store-subject .mss-freegift-avatar {
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f5a559, #dc7626);
+}
+#merchant-screen-set.mss-interactive .mss-activity-store-subject .mss-freegift-avatar svg {
+  width: 21px;
+  height: 21px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-store-subject .mss-freegift-member-name {
+  flex-wrap: wrap;
+}
+#merchant-screen-set.mss-interactive .mss-activity-decision {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 10px;
+  border: 1px solid #e4ebf2;
+  border-radius: 12px;
+  background: #fbfcfe;
+  font-size: 11px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-activity-decision > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-decision dt {
+  color: #7b8999;
+}
+#merchant-screen-set.mss-interactive .mss-activity-decision dd {
+  min-width: 0;
+  margin: 0;
+  color: #4d6379;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#merchant-screen-set.mss-interactive .mss-activity-decision dd.is-emphasis {
+  color: #287fc0;
+  font-weight: 550;
+}
+#merchant-screen-set.mss-interactive .mss-activity-card .mss-freegift-audit-meta {
+  margin-bottom: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-card .mss-freegift-rejection-reason {
+  margin-bottom: 9px;
+  border-color: #f1dfe4;
+  background: #fff8fa;
+}
+#merchant-screen-set.mss-interactive .mss-activity-filter-note {
+  margin: 0 0 9px;
+  padding: 9px 10px;
+  border: 1px solid #f0dfb9;
+  border-radius: 11px;
+  color: #8b6b34;
+  background: #fff9ec;
+  font-size: 10px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-activity-filter-drawer .mss-freegift-filter-chips.mss-activity-filter-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#merchant-screen-set.mss-interactive .mss-activity-filter-drawer .mss-freegift-filter-chips.mss-activity-filter-chips button {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 7px;
+  white-space: normal;
+  line-height: 1.35;
+}
+#merchant-screen-set.mss-interactive .mss-activity-filter-chips button.is-active:not(:first-child)::before {
+  content: "✓";
+  margin-right: 4px;
+  font-weight: 700;
+}
+#merchant-screen-set.mss-interactive .mss-activity-empty button {
+  min-height: 34px;
+  margin-top: 5px;
+  padding: 0 12px;
+  border: 1px solid #bcd8ed;
+  border-radius: 9px;
+  color: #2e81c3;
+  background: #eef7fe;
+  font-size: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-checks {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid #e2eaf1;
+  border-radius: 13px;
+  background: #fff;
+}
+#merchant-screen-set.mss-interactive .mss-activity-checks[hidden] {
+  display: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid #dfe8ef;
+  border-radius: 13px;
+  background: #f8fbfd;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts[hidden] {
+  display: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > b {
+  color: #516a81;
+  font-size: 12px;
+  font-weight: 550;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #dce9e4;
+  border-radius: 9px;
+  color: #667b8e;
+  background: #f1faf6;
+  font-size: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > div[hidden] {
+  display: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > div strong {
+  color: #25886a;
+  font-weight: 550;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > div.is-warning {
+  border-color: #f0d6ce;
+  background: #fff5f2;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > div.is-warning strong {
+  color: #c76351;
+}
+#merchant-screen-set.mss-interactive .mss-activity-member-alerts > p {
+  margin: 0;
+  color: #8a98a6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+#merchant-screen-set.mss-interactive .mss-activity-checks > b {
+  color: #516a81;
+  font-size: 12px;
+  font-weight: 550;
+}
+#merchant-screen-set.mss-interactive .mss-activity-checks p {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  margin: 0;
+  color: #6c7d8e;
+  font-size: 11px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-activity-checks svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: #2a9a78;
+}
+#merchant-screen-set.mss-interactive .mss-activity-reject-field {
+  margin-top: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-activity-reject-field[hidden] {
+  display: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-reject-field em {
+  color: #c85f55;
+  font-size: 11px;
+  font-style: normal;
+}
+#merchant-screen-set.mss-interactive .mss-activity-reject-field em[hidden] {
+  display: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-review-layer .mss-freegift-review-field.mss-activity-reject-field textarea {
+  min-height: 88px;
+  resize: none;
+}
+#merchant-screen-set.mss-interactive .mss-activity-action-drawer .mss-freegift-drawer-head {
+  color: #fff;
+  background: var(--mss-unified-hero);
+}
+#merchant-screen-set.mss-interactive .mss-activity-action-drawer .mss-freegift-drawer-close {
+  color: #fff;
+  border-color: rgba(255,255,255,.2);
+  background: rgba(255,255,255,.1);
+}
+#merchant-screen-set.mss-interactive .mss-generic-audit-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  border: 1px solid #dbe8f1;
+  border-radius: 14px;
+  background: #dbe8f1;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-summary > div {
+  min-width: 0;
+  padding: 10px 12px;
+  background: #fff;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-summary span,
+#merchant-screen-set.mss-interactive .mss-points-audit-summary small {
+  color: #7c8c99;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-summary b {
+  display: inline-block;
+  margin: 3px 3px 0 0;
+  color: #2384ba;
+  font-size: 18px;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid #d9e8f2;
+  border-radius: 12px;
+  background: #f5faff;
+  font-size: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-detail dt { color: #7b8c99; }
+#merchant-screen-set.mss-interactive .mss-points-audit-detail dd {
+  min-width: 0;
+  margin: 0;
+  color: #334b5c;
+  overflow-wrap: anywhere;
+}
+#merchant-screen-set.mss-interactive .mss-points-audit-detail .is-points {
+  color: #1683bd;
+  font-size: 17px;
+  font-weight: 700;
+}
+#merchant-screen-set.mss-interactive .mss-generic-audit-actions button {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #cfe1ef;
+  border-radius: 11px;
+  color: #357eaf;
+  background: #f5fbff;
+  font-size: 12px;
+  font-weight: 550;
+}
+#merchant-screen-set.mss-interactive .mss-generic-audit-actions button svg { width: 16px; height: 16px; }
+#merchant-screen-set.mss-interactive .mss-generic-audit-actions .mss-direct-audit { margin: 0; }
+#merchant-screen-set.mss-interactive .mss-generic-audit-actions.is-without-push .mss-direct-audit { grid-column: 1 / -1; }
+#merchant-screen-set.mss-interactive .mss-freegift-overlay {
+  padding: 0;
+  border: 0;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-search {
+  grid-template-columns: minmax(0, 1fr);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid #dfe8ef;
+  border-radius: 15px;
+  color: inherit;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(37, 65, 91, .05);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card:hover {
+  border-color: #a9d3ee;
+  box-shadow: 0 7px 18px rgba(37, 109, 158, .1);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card:focus-visible {
+  outline: 3px solid rgba(50, 145, 211, .24);
+  outline-offset: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #3a8dcc;
+  background: #eaf5ff;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header svg {
+  width: 19px;
+  height: 19px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header b {
+  overflow: hidden;
+  color: #2f475d;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header small {
+  color: #91a0af;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > header em {
+  padding: 4px 7px;
+  border-radius: 8px;
+  color: #687b8c;
+  background: #eef2f5;
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > dl {
+  display: grid;
+  gap: 6px;
+  margin: 11px 0 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f7fafc;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > dl > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card dt {
+  color: #8a99a8;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card dd {
+  min-width: 0;
+  margin: 0;
+  color: #4e6478;
+  font-variant-numeric: tabular-nums;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-stats span {
+  min-width: 0;
+  padding: 7px 4px;
+  border: 1px solid #e4ebf1;
+  border-radius: 9px;
+  color: #8291a1;
+  background: #fff;
+  font-size: 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-stats b {
+  color: #3288c8;
+  font-size: 11px;
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 8px;
+  color: #338ac9;
+  font-size: 10px;
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card > footer svg {
+  width: 14px;
+  height: 14px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-header h2 {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-head-state {
+  justify-self: end;
+  padding: 5px 7px;
+  border-radius: 8px;
+  color: #687c8e;
+  background: #edf2f6;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #cddce7;
+  border-radius: 13px;
+  color: #526b7f;
+  background: #eef4f8;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner > svg {
+  width: 21px;
+  height: 21px;
+  padding: 5px;
+  border-radius: 9px;
+  color: #4a89b5;
+  background: #fff;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner b {
+  font-size: 12px;
+  font-weight: 650;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner small {
+  color: #7c8f9f;
+  font-size: 9px;
+  line-height: 1.45;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-banner em {
+  padding: 4px 6px;
+  border-radius: 7px;
+  color: #667b8d;
+  background: #dde7ee;
+  font-size: 9px;
+  font-style: normal;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary {
+  overflow: hidden;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid #dfe8ef;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(37, 65, 91, .05);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > header > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > header b {
+  color: #2f475d;
+  font-size: 14px;
+  font-weight: 650;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > header small {
+  color: #91a0af;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > header em {
+  padding: 4px 7px;
+  border-radius: 8px;
+  color: #687b8c;
+  background: #eef2f5;
+  font-size: 9px;
+  font-style: normal;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > dl {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 9px;
+  border-radius: 10px;
+  background: #f7fafc;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary > dl > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 7px;
+  color: #52697c;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary dt {
+  color: #8797a6;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-stats span {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 1px solid #e4ebf1;
+  border-radius: 9px;
+  color: #8291a1;
+  font-size: 8px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-stats b {
+  color: #3288c8;
+  font-size: 12px;
+  font-weight: 650;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-tabs,
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-search {
+  margin-bottom: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-detail-search {
+  grid-template-columns: minmax(0, 1fr);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card {
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid #dfe8ef;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(37, 65, 91, .05);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header > span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #49a4df, #267ebd);
+  font-size: 12px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header b {
+  color: #30485d;
+  font-size: 12px;
+  font-weight: 650;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header small {
+  color: #93a1af;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header em {
+  max-width: 95px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: #788999;
+  background: #eef2f5;
+  font-size: 9px;
+  font-style: normal;
+  text-align: center;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > header em.is-claimed {
+  color: #23856f;
+  background: #e6f6f1;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-tags {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-tags span {
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: #4c87ad;
+  background: #edf7fd;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-tags span + span {
+  color: #9b6680;
+  background: #fbf0f5;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 11px;
+  background: #fff6ec;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product.is-undrawn {
+  background: #f2f6f9;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product > span {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #cb792b;
+  background: #ffe8ce;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product.is-undrawn > span {
+  color: #66879e;
+  background: #e4edf3;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product svg {
+  width: 18px;
+  height: 18px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product b {
+  color: #344b5f;
+  font-size: 11px;
+  font-weight: 650;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-product small {
+  color: #8d9aa7;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > dl {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0 0;
+  padding: 9px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > dl > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 7px;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card dt {
+  color: #8998a7;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card dd {
+  margin: 0;
+  color: #53697c;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  color: #8292a1;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > footer span {
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-record-card > footer small {
+  color: #9aa7b3;
+  font-size: 9px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-audit-card .mss-freegift-card-head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-card-readonly {
+  padding: 4px 7px;
+  border-radius: 8px;
+  color: #708395;
+  background: #edf2f6;
+  font-size: 9px;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-history-archive-meta { margin-bottom: 0; }
+#merchant-screen-set.mss-interactive [data-lottery-history-claim-status-nav][hidden] { display: none !important; }
+#merchant-screen-set.mss-interactive .mss-lottery-roster-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 4px;
+  border: 1px solid #dfe8f0;
+  border-radius: 13px;
+  background: #eaf0f6;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-roster-tabs button {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #6d7d8e;
+  font-size: 12px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-roster-tabs button.is-active {
+  background: #fff;
+  color: #247caf;
+  font-weight: 600;
+  box-shadow: 0 3px 9px rgba(38, 73, 108, .09);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-roster-tabs small {
+  margin-left: 3px;
+  color: #91a0ae;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-roster-tabs button.is-active small { color: #4a90bb; }
+#merchant-screen-set.mss-interactive [data-lottery-winner-only][hidden] { display: none !important; }
+#merchant-screen-set.mss-interactive .mss-lottery-undrawn-card .mss-freegift-card-head small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags .is-local { color: #237c55; background: #eaf7ef; }
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags > button.is-level {
+  appearance: none;
+  margin: 0;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags .is-level-initial,
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-level.is-level-initial { color: #667085; background: #f2f4f7; }
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags .is-level-regular,
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-level.is-level-regular { color: #247fbd; background: #eaf6ff; }
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags .is-level-active,
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-level.is-level-active { color: #1f835e; background: #eaf8f2; }
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags > button.is-level:hover { border-color: currentColor; }
+#merchant-screen-set.mss-interactive .mss-freegift-member-tags > button.is-level:focus-visible {
+  outline: 2px solid #55a8d8;
+  outline-offset: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-member-level-form { display: grid; gap: 10px; }
+#merchant-screen-set.mss-interactive .mss-member-level-form > p {
+  margin: 0;
+  color: #7a8d9e;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+#merchant-screen-set.mss-interactive .mss-member-level-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#merchant-screen-set.mss-interactive .mss-member-level-options label { position: relative; min-width: 0; cursor: pointer; }
+#merchant-screen-set.mss-interactive .mss-member-level-options input { position: absolute; opacity: 0; pointer-events: none; }
+#merchant-screen-set.mss-interactive .mss-member-level-options label > span {
+  min-height: 48px;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid #e1e8ee;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+#merchant-screen-set.mss-interactive .mss-member-level-options b { font-size: 10.5px; font-weight: 650; }
+#merchant-screen-set.mss-interactive .mss-member-level-options small { font-size: 8.5px; opacity: .78; }
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-initial { color: #667085; }
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-regular { color: #247fbd; }
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-active { color: #1f835e; }
+#merchant-screen-set.mss-interactive .mss-member-level-options input:checked + span {
+  border-color: currentColor;
+  box-shadow: 0 0 0 2px rgba(75, 116, 143, .12);
+}
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-initial input:checked + span { background: #f2f4f7; }
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-regular input:checked + span { background: #eaf6ff; }
+#merchant-screen-set.mss-interactive .mss-member-level-options .is-level-active input:checked + span { background: #eaf8f2; }
+#merchant-screen-set.mss-interactive .mss-member-level-options input:focus-visible + span {
+  outline: 2px solid #55a8d8;
+  outline-offset: 2px;
+}
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-danger { color: #ad503d; background: #fff0ec; }
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-local { color: #237c55; background: #eaf7ef; }
+#merchant-screen-set.mss-interactive .mss-fq-result-tags span.is-region { color: #8c6a26; background: #fff5dc; }
+#merchant-screen-set.mss-interactive .mss-lottery-undrawn-call-facts {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1f5;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-undrawn-call-facts h4 {
+  margin: 0 0 8px;
+  color: #52697f;
+  font-size: 12px;
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-undrawn-warning {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fff1ec;
+  color: #a75040;
+  font-size: 11px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-search { grid-template-columns: minmax(0, 1fr); }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-status { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 11px;
+  border: 1px solid #dfe8ef;
+  border-radius: 13px;
+  background: #fff;
+}
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-overview > div { padding: 10px 4px; text-align: center; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-overview > div + div { border-left: 1px solid #e8edf2; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-overview dt { color: #8392a0; font-size: 9px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-overview dd { margin: 4px 0 0; color: #2f83b9; font-size: 14px; font-weight: 650; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card {
+  padding: 12px;
+  border: 1px solid #dfe8ef;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(37, 65, 91, .05);
+}
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 9px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header > span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: #338bca; background: #eaf5ff; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header svg { width: 19px; height: 19px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header > div { min-width: 0; display: grid; gap: 3px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header b { overflow: hidden; color: #2f475d; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header small { color: #8a99a8; font-size: 10px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > header em { padding: 4px 7px; border-radius: 8px; color: #2a865f; background: #e8f7ef; font-size: 10px; font-style: normal; white-space: nowrap; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card.is-low > header em { color: #9a6b1e; background: #fff5dc; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card.is-out > header em { color: #a64d45; background: #ffefec; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > p { display: flex; align-items: center; gap: 5px; margin: 10px 0 8px; color: #526b80; font-size: 10px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > p svg { width: 14px; height: 14px; color: #3d8dc6; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > p small { margin-left: auto; color: #94a1ad; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid #e5ecf2; border-radius: 10px; background: #f8fafc; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > dl > div { padding: 8px 2px; text-align: center; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > dl > div + div { border-left: 1px solid #e5ecf2; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card dt { color: #8795a3; font-size: 8px; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card dd { margin: 3px 0 0; color: #405a70; font-size: 13px; font-weight: 600; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card > dl > div:last-child dd { color: #2984bc; }
+#merchant-screen-set.mss-interactive .mss-lottery-inventory-card.is-out > dl > div:last-child dd { color: #b34e45; }
+#merchant-screen-set.mss-interactive .mss-audit-application-id {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 10px;
+  color: #8a99a7;
+  font-size: 12px;
+  line-height: 1.35;
+}
+#merchant-screen-set.mss-interactive .mss-audit-application-id b {
+  color: #526b7d;
+  font-weight: 650;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+#merchant-screen-set.mss-interactive .mss-fq-layer.is-birthday-month .mss-fq-panel {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: min(350px, calc(100% - 22px));
+  max-height: calc(100% - 30px);
+  transform: translate(-50%, -50%);
+  animation: none;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-picker > p {
+  margin: 9px 2px 10px;
+  color: #8192a2;
+  font-size: 10px;
+  line-height: 1.6;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-calendar-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #e8eff5;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-calendar-tabs button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 9px;
+  color: #74879a;
+  background: transparent;
+  font-size: 12px;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-calendar-tabs button.is-active {
+  color: #2783c4;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(40, 78, 109, .08);
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 15px;
+  border: 1px solid #dfe8ef;
+  border-radius: 10px;
+  color: #6f8294;
+  background: #fff;
+  font-size: 11px;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid button small { color: #98a5b1; font-size: 9px; }
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid button i {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  color: #fff;
+  font-size: 9px;
+  font-style: normal;
+  opacity: 0;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid button.is-active {
+  border-color: #9dcced;
+  color: #2582c3;
+  background: #eaf5ff;
+  font-weight: 600;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-grid button.is-active i { color: #2988ca; opacity: 1; }
+#merchant-screen-set.mss-interactive .mss-birthday-month-selected {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  color: #718599;
+  background: #edf4f9;
+  font-size: 10px;
+  line-height: 1.55;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-selected b { flex-shrink: 0; color: #3f7ca8; font-weight: 600; }
+#merchant-screen-set.mss-interactive .mss-birthday-month-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 9px;
+  padding: 7px 9px;
+  border: 1px solid #dce8f1;
+  border-radius: 9px;
+  color: #4685b3;
+  background: #fff;
+  font-size: 10px;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-more svg { width: 14px; height: 14px; }
+#merchant-screen-set.mss-interactive .mss-birthday-month-launcher > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 11px;
+  border: 1px solid #dbe8f1;
+  border-radius: 11px;
+  color: #3b7fab;
+  background: #f5faff;
+  text-align: left;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-launcher > button > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-launcher > button b { font-size: 11px; font-weight: 600; }
+#merchant-screen-set.mss-interactive .mss-birthday-month-launcher > button small {
+  overflow: hidden;
+  color: #8295a6;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#merchant-screen-set.mss-interactive .mss-birthday-month-launcher > button svg { width: 16px; height: 16px; flex: 0 0 auto; }

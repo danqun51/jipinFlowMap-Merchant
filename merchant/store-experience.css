@@ -1,0 +1,144 @@
+.store-consent,.ledger-tabs,.ledger-types,[data-wallet-ledger] article>div,.ledger-sum,.store-auth footer{display:flex;align-items:center;gap:8px}
+.store-consent{margin-bottom:14px;font-size:14px}
+.store-consent button,.ledger-tabs button,.ledger-types button,.store-auth button{background:#edf5fc;color:#21679b;border:0;border-radius:9px;padding:10px;font:inherit;cursor:pointer}
+.store-consent button{margin-left:auto}
+.store-auth{border:none;border-radius:18px;width:min(340px,90vw);margin:auto;color:#173454;background:white;padding:22px}
+.store-auth::backdrop{background:#10283d80}
+.store-auth p,[data-wallet-ledger] p{font-size:13px;line-height:1.6;color:#61768b;margin:6px 0}
+.store-auth label{display:flex;gap:7px;padding:12px 0;font-size:14px}
+.store-auth footer{margin-top:12px}
+.store-auth button,.ledger-tabs button{flex:1}
+.ledger-face{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#def1ff;color:#217bad;font-size:13px;flex-shrink:0}
+[data-wallet-ledger]{font-size:14px}
+.ledger-tabs,.ledger-types{margin:10px 0}
+.ledger-types{flex-wrap:wrap;gap:4px;font-size:12px}
+.ledger-types button{padding:7px 6px}
+[data-wallet-ledger] button[aria-pressed=true],.store-auth button:last-child{background:#2281c8;color:#fff}
+[data-wallet-ledger] article{border-top:1px solid #e4ecf3;padding:12px 0}
+[data-wallet-ledger] article strong,.ledger-sum b{margin-left:auto;white-space:nowrap}
+.ledger-sum{background:#f4f8fb;font-size:13px;padding:10px;border-radius:10px;margin-bottom:8px}
+#merchant-screen-set [data-edit-area],#merchant-screen-set [data-edit-phone]{font:inherit;font-size:12px;line-height:1.5;padding:3px 7px;background:#edf4fa;color:#386182;border:0;border-radius:6px;cursor:pointer;white-space:nowrap}
+#merchant-screen-set [data-edit-area="正常会员"],#merchant-screen-set [data-edit-area="本地会员"]{background:#def7ea;color:#147449}
+#merchant-screen-set [data-edit-area="外地会员"]{background:#fff2bb;color:#322b18}
+#merchant-screen-set [data-edit-area="周边会员"]{background:#8a5937;color:white}
+#merchant-screen-set [data-edit-area="外出会员"]{background:#f1e6ff;color:#70439d}
+#merchant-screen-set [data-edit-phone].is-danger{background:#ffecea;color:#b4362b}
+#merchant-screen-set.mss-interactive [data-purchase-note]:not([hidden]){margin:8px 0 0;font-weight:600;background:#fff4dc;color:#874907;padding:10px;border-radius:9px;font-size:14px;line-height:1.6;white-space:normal}
+
+/* 审核卡依次展示会员来源、申请时定位、归属和其余标签。 */
+#merchant-screen-set.mss-interactive :is(.mss-freegift-member-tags,.po-member-tags):has(.audit-position){
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px
+}
+#merchant-screen-set.mss-interactive :is(.mss-freegift-member-tags,.po-member-tags):has(.audit-position) > .is-type{
+  order:-3;background:#e9f4ff;color:#216da8;border-radius:6px;padding:4px 8px;font-size:11px
+}
+#merchant-screen-set .audit-position,#merchant-screen-set .audit-regions{
+  display:flex;align-items:center;flex:0 0 100%;box-sizing:border-box;min-width:0;gap:7px;flex-wrap:wrap
+}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name{display:flex;align-items:center;min-width:0;gap:6px;flex-wrap:wrap}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name > b{overflow-wrap:anywhere;min-width:0}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name > .is-level{
+  margin:0;display:inline-flex;align-items:center;flex:none;white-space:nowrap;padding:3px 7px;border:0;border-radius:6px;
+  font-size:11px;line-height:16px;font-weight:600;background:#e8f4ff;color:#186494
+}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name > .is-level-active{color:#156e52;background:#e5f6ed}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name > :is(.is-level-initial,.is-missing){color:#545f72;background:#f1f3f6}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name button.is-level{cursor:pointer}
+#merchant-screen-set .audit-position{order:-2;gap:5px}
+#merchant-screen-set.mss-interactive .audit-position > span{
+  display:inline-flex;align-items:center;gap:3px;max-width:100%;line-height:16px;padding:3px 7px;border:1px solid #cce8e6;
+  border-radius:6px;font-size:11px;font-weight:500;background:#f5fbfa;color:#275d5a;overflow-wrap:anywhere
+}
+#merchant-screen-set.mss-interactive .audit-position > span:last-child{
+  color:#5c4719;background:#fffaf0;border-color:#f0dfb6;font-variant-numeric:tabular-nums
+}
+#merchant-screen-set .audit-position svg{flex:none;color:#31867e}
+#merchant-screen-set .audit-regions{order:-1}
+#merchant-screen-set.mss-interactive .audit-regions :is([data-edit-area],.audit-map){
+  display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:5px 9px;font-size:12px;line-height:18px;font-weight:600
+}
+#merchant-screen-set .audit-regions [data-edit-area]::after{content:"";width:5px;height:5px;transform:translateY(-1px) rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
+#merchant-screen-set.mss-interactive .audit-regions .audit-map{color:#226984;background:#e8f5fc}
+#merchant-screen-set.mss-interactive .audit-regions [data-map-area="未定位"]{color:#627181;background:#f1f4f7}
+#merchant-screen-set.mss-interactive :is(.mss-freegift-member-tags,.po-member-tags):has(.audit-position) > :is(button,span):not(.is-type){
+  padding:3px 7px;line-height:16px;font-size:11px;border-radius:6px;min-height:22px
+}
+
+.merchant-wallet-links{margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.merchant-wallet-links button{display:flex;align-items:center;gap:7px;padding:14px 10px;font:inherit;font-size:14px;font-weight:600;color:#153855;background:white;border:1px solid #e3edf4;border-radius:13px;cursor:pointer}
+.merchant-wallet-links svg{width:17px;height:17px;color:#2281c8}
+.merchant-wallet-links svg:last-child{margin-left:auto;color:#8198ad;width:14px}
+.merchant-wallet-links button:active{background:#eef8ff}
+#merchant-screen-set .merchant-wallet-balance{padding:24px 18px 18px;color:#586f83;font-size:14px}
+#merchant-screen-set .merchant-wallet-balance>strong{display:block;color:#156d9d;font-size:32px;line-height:1.35;margin-top:6px}
+#merchant-screen-set .merchant-wallet-balance button{margin-top:20px}
+.merchant-wallet-rules h3{font-size:15px;margin:6px 0;color:#143954}
+.merchant-wallet-rules p{font-size:14px;line-height:1.7;margin:0 0 15px;color:#526b80}
+.ledger-phone{margin-left:4px;white-space:nowrap;color:#344f65;font-variant-numeric:tabular-nums}
+.ledger-tabs button{padding:10px 2px;font-size:13px}
+.ledger-types button{padding-inline:4px}
+
+#merchant-screen-set.mss-interactive .mss-freegift-review-head:has([data-purchase-note]:not([hidden])){align-items:flex-start}
+#merchant-screen-set.mss-interactive .mss-freegift-review-head [data-purchase-note]:not([hidden]){margin-right:-44px;font-size:13px}
+
+.store-auth small{font-size:12px;color:#577487}
+.store-auth h3{font-size:17px;margin:10px 0 16px}
+.store-auth-preview{display:flex;align-items:center;gap:12px;padding:12px;background:#eff8fa;border-radius:12px;font-size:17px;font-weight:600}
+.store-auth-preview img,.store-consent img{width:42px;height:42px;border-radius:50%}
+.store-consent .ledger-face{width:42px;height:42px}
+.store-auth footer{margin-top:16px}
+.ledger-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+
+#merchant-screen-set.mss-interactive [data-admin-invite-preview]{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;
+  font-weight:600;font-size:14px;color:#146d74;border:1px solid #bce0df;background:#e7f8f6;border-radius:12px
+}
+
+.wallet-withdraw-dialog{
+  width:min(350px,calc(100vw - 32px));margin:auto;max-height:calc(100dvh - 24px);border:0;padding:0;
+  color:#16344e;background:#fff;border-radius:19px;box-shadow:0 16px 42px #12324a29;overscroll-behavior:contain
+}
+.wallet-withdraw-dialog::backdrop{background:#10293f75;backdrop-filter:blur(3px)}
+.wallet-withdraw-dialog header,.wallet-withdraw-dialog footer,.wallet-amount{display:flex;align-items:center;gap:10px}
+.wallet-withdraw-dialog header{justify-content:space-between;padding:14px 17px;border-bottom:1px solid #e6eef4;font-size:17px}
+.wallet-withdraw-dialog button{border:0;color:#29658e;background:#edf5fb;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.wallet-withdraw-dialog [aria-label=关闭]{width:32px;height:32px;font-size:20px;font-weight:400;color:#678195}
+.wallet-withdraw-form{padding:18px 18px 0;font-size:14px;font-weight:600}
+.wallet-amount{border-bottom:1px solid #dfeaf2;font-size:23px;padding:12px 0}
+.wallet-amount input{flex:1;min-width:0;background:transparent;color:#123451;border:0;outline:none;padding:0;font:600 28px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.wallet-amount:focus-within{border-color:#2988c3}
+#merchant-screen-set .wallet-amount button[data-fill]{padding:8px 0;background:transparent;color:#157cb7;font-size:13px}
+.wallet-available,.wallet-withdraw-dialog p{font-size:12px;color:#5c7286;margin:10px 0;font-weight:400;line-height:1.5}
+.wallet-available b{color:#1c597f;margin-left:3px}
+.wallet-withdraw-dialog .has-error{color:#b72b33}
+.wallet-withdraw-dialog footer{padding:8px 18px 18px}
+.wallet-withdraw-dialog footer button{flex:1;height:43px}
+.wallet-withdraw-dialog button[type=submit]{flex:1.5;color:white;background:linear-gradient(105deg,#268cce,#436bcf)}
+.wallet-withdraw-dialog button:disabled{opacity:.48;cursor:default}
+@media(max-height:380px){.wallet-withdraw-dialog header{padding-block:8px}.wallet-withdraw-form{padding-top:10px}.wallet-amount{padding:6px 0}}
+
+#merchant-screen-set .ledger-types.ledger-withdraw{display:grid;grid-template-columns:auto repeat(3, minmax(0,1fr));gap:4px}
+#merchant-screen-set .ledger-withdraw button{font-size:12px;padding:8px 3px;white-space:nowrap}
+#merchant-screen-set .ledger-withdraw button:first-child{padding-inline:8px}
+
+#merchant-screen-set .ledger-types.ledger-commission{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#merchant-screen-set .ledger-commission button{padding:7px 2px;font-size:12px}
+[data-wallet-ledger] .ledger-detail summary{color:#2175a9;font-size:13px;cursor:pointer;padding:5px 0}
+[data-wallet-ledger] .ledger-detail[open]{border-radius:10px;background:#f5f9fc;padding:6px 12px}
+#merchant-screen-set [data-admin-list-layout="agencies"]{display:grid;gap:12px}
+#merchant-screen-set [data-agency-more]{
+  display:grid;place-items:center;background:#edf6fc;color:#21678d;border:0;
+  border-radius:11px;width:36px;height:36px;cursor:pointer
+}
+#merchant-screen-set [data-agency-more] svg{width:20px;height:20px}
+#merchant-screen-set [data-admin-agency-row] p{margin:7px 0;color:#59718a;font-size:13px}
+#merchant-screen-set [data-admin-agency-row] .mss-admin-cooperation-badge{
+  display:inline-flex;padding:4px 9px;border-radius:6px;margin:0 0 12px;
+  background:#e6f8f1;color:#117554;font-size:12px;font-weight:600
+}
+#merchant-screen-set [data-admin-agency-row][data-state="expiring"] .mss-admin-cooperation-badge{background:#fff2d8;color:#8f520a}
+#merchant-screen-set [data-admin-agency-row][data-state="stopped"] .mss-admin-cooperation-badge{background:#f0f2f5;color:#556275}
+
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] .mss-followup-query-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#merchant-screen-set.mss-interactive [data-admin-agency-row] .mss-admin-store-actions button{font-size:12px;min-height:38px}
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] label{display:grid;gap:7px;font-size:13px}

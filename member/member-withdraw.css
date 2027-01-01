@@ -1,0 +1,83 @@
+/* 提现页（member-wallet.js 的 #pageWithdraw）：到账账户 → 金额 → 确认 → 提交成功；配色同首页玫瑰色 */
+.wd-card{ margin-top:12px; padding:16px; border-radius:20px; background:#fff; box-shadow:0 2px 12px -6px rgba(140,60,80,.16), inset 0 0 0 .5px color-mix(in srgb,var(--brand-600) 8%,transparent); }
+.wd-card:first-child{ margin-top:0; }
+
+/* 到账账户 */
+.wd-to{ display:flex; align-items:center; gap:12px; }
+.wd-wx{ flex:none; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; color:#fff; background:linear-gradient(140deg,#2fd27a,#07b45b);
+  box-shadow:0 6px 14px -8px rgba(7,180,91,.9); }
+.wd-wx svg{ width:26px; height:26px; }
+.wd-to > div{ flex:1; min-width:0; }
+.wd-to span{ display:block; font-size:11.5px; color:var(--ink-4); }
+.wd-to b{ display:block; margin-top:1px; font-size:16px; font-weight:700; }
+.wd-to small{ display:block; margin-top:1px; font-size:11.5px; color:var(--ink-4); }
+.wd-to em{ flex:none; padding:0 8px; border-radius:9px; font-style:normal; font-size:11px; font-weight:600; line-height:20px; color:#1b7f4c; background:#e7f6ee; }
+
+/* 金额 */
+.wd-label{ margin:0; font-size:13px; font-weight:600; color:var(--ink-3); }
+.wd-input{ display:flex; align-items:baseline; gap:6px; margin-top:10px; padding-bottom:8px; border-bottom:1.5px solid var(--brand-200); transition:border-color .2s; }
+.wd-input:focus-within{ border-color:var(--brand-500,#d9566f); }
+.wd-input.is-err{ border-color:#e5484d; }
+.wd-input small{ font-size:26px; font-weight:700; }
+.wd-input input{ flex:1; min-width:0; height:52px; padding:0; border:0; outline:0; background:none; font:inherit; font-size:40px; font-weight:800; letter-spacing:.01em; color:var(--ink,#241a1e); font-variant-numeric:tabular-nums; }
+.wd-input input::placeholder{ color:var(--brand-200); }
+.wd-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0; font-size:12.5px; color:var(--ink-4); }
+.wd-meta b{ color:var(--ink,#241a1e); }
+.wd-err{ color:#d4383d; font-weight:600; }
+.wd-meta button{ flex:none; padding:0; border:0; background:none; font-size:12.5px; font-weight:700; color:var(--brand-600,#c74d66); }
+.wd-quick{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+.wd-quick button{ height:38px; border:0; border-radius:12px; font-size:14px; font-weight:700; color:#8a5a68; background:var(--brand-100); box-shadow:inset 0 0 0 1px var(--brand-200); transition:all .2s; }
+.wd-quick button.on{ color:#fff; background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); box-shadow:0 6px 12px -6px var(--brand-700,#b03f56); }
+.wd-quick button:disabled{ opacity:.4; }
+
+.wd-submit{ display:block; width:100%; height:50px; margin-top:16px; border:0; border-radius:25px; font-size:16.5px; font-weight:800; letter-spacing:.08em; color:#fff;
+  background:linear-gradient(135deg,var(--brand-400) 0%,var(--brand-600) 55%,var(--brand-700) 100%); box-shadow:0 12px 22px -12px color-mix(in srgb,var(--brand-600) 95%,transparent); transition:opacity .2s, transform .15s; }
+.wd-submit:disabled{ opacity:.4; box-shadow:none; }
+.wd-submit:not(:disabled):active{ transform:scale(.98); }
+
+/* 规则三格 + 提现记录入口 */
+.wd-rules{ display:grid; grid-template-columns:repeat(3,1fr); padding:12px 6px; }
+.wd-rules div{ text-align:center; }
+.wd-rules div + div{ border-left:1px solid var(--brand-200); }
+.wd-rules span{ display:block; font-size:11.5px; color:var(--ink-4); }
+.wd-rules b{ display:block; margin-top:2px; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.wd-link{ display:flex; align-items:center; gap:8px; width:100%; min-height:52px; margin-top:12px; padding:0 16px; border:0; border-radius:16px; background:#fff; color:inherit; text-align:left;
+  box-shadow:0 2px 12px -6px rgba(140,60,80,.16); }
+.wd-link span{ flex:1; font-size:14.5px; font-weight:600; }
+.wd-link small{ font-size:12px; color:var(--ink-4); }
+
+/* 提交成功 */
+.wd-ok{ display:flex; flex-direction:column; align-items:center; padding:26px 18px 16px; border-radius:22px; background:#fff; text-align:center; box-shadow:0 2px 12px -6px rgba(140,60,80,.16); }
+.wd-ok-ico{ display:flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:50%; background:linear-gradient(140deg,var(--brand-400),var(--brand-600));
+  box-shadow:0 0 0 8px var(--brand-100), 0 12px 22px -8px color-mix(in srgb,var(--brand-600) 90%,transparent); animation:wd-pop .55s cubic-bezier(.34,1.56,.64,1) both; }
+.wd-ok-ico::before{ content:""; width:24px; height:12px; margin-top:-6px; border-left:3.5px solid #fff; border-bottom:3.5px solid #fff; transform:rotate(-45deg); }
+.wd-ok h2{ margin:18px 0 0; font-size:18px; font-weight:800; }
+.wd-ok-amt{ margin-top:6px; font-size:34px; font-weight:800; color:var(--brand-600); font-variant-numeric:tabular-nums; }
+.wd-ok-amt small{ font-size:18px; }
+.wd-ok > p{ margin:4px 0 0; font-size:12.5px; color:var(--ink-4); }
+.wd-steps{ position:relative; display:grid; grid-template-columns:repeat(3,1fr); width:100%; margin:20px 0 6px; padding:0; list-style:none; }
+.wd-steps::before{ content:""; position:absolute; left:16.6%; right:16.6%; top:7px; height:2px; background:var(--brand-200); }
+.wd-steps li{ position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.wd-steps i{ width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 2px var(--brand-200); }
+.wd-steps li.on i{ background:var(--brand-600,#c74d66); box-shadow:0 0 0 3px var(--brand-100); }
+.wd-steps li.cur i{ background:#fff; box-shadow:inset 0 0 0 4px var(--brand-500,#d9566f); animation:wd-blink 1.4s ease-in-out infinite; }
+.wd-steps b{ margin-top:4px; font-size:12.5px; }
+.wd-steps span{ font-size:10.5px; color:var(--ink-4); }
+.wd-ok-row{ display:flex; justify-content:space-between; width:100%; padding:10px 2px 0; margin-top:10px; border-top:1px solid var(--brand-200); font-size:12.5px; color:var(--ink-4); }
+.wd-ok-row + .wd-ok-row{ margin-top:0; border-top:0; }
+.wd-ok-row b{ color:var(--ink,#241a1e); font-weight:600; font-variant-numeric:tabular-nums; }
+.wd-btns{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+.wd-btns button{ height:46px; border:0; border-radius:23px; font-size:15px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); }
+.wd-btns button.ghost{ color:var(--brand-700,#b03f56); background:#fff; box-shadow:inset 0 0 0 1px var(--brand-300,#f0b8c4); }
+
+@keyframes wd-pop{ from{ opacity:0; transform:scale(.3); } to{ opacity:1; transform:none; } }
+@keyframes wd-blink{ 0%,100%{ box-shadow:inset 0 0 0 4px var(--brand-500,#d9566f), 0 0 0 0 color-mix(in srgb,var(--brand-500) 40%,transparent); } 50%{ box-shadow:inset 0 0 0 4px var(--brand-500,#d9566f), 0 0 0 6px color-mix(in srgb,var(--brand-500) 0%,transparent); } }
+
+.dw-wallet-heading{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:13px}
+.dw-wallet-heading+.dw-cards{margin-top:2px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dw-wallet-heading button,.wd-hero-rule{display:inline-flex;align-items:center;gap:4px;padding:8px 3px 8px 10px;color:#fff;background:none;border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.dw-wallet-heading i{width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#pageBill .bk-top [data-act="wdRules"]{margin-left:auto;margin-right:15px;padding:6px 0}
+.wd-hero-rule{position:relative;float:right;margin-top:-6px;z-index:1}
+.wd-link.wd-rule-entry{margin-top:0;color:var(--brand-700)}
+@media(max-width:360px){.dw-wallet-heading+.dw-cards .dw-card{padding:10px 6px;column-gap:3px}.dw-wallet-heading+.dw-cards .dw-card svg{width:17px;height:17px}}

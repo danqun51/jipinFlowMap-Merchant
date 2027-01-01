@@ -1,0 +1,204 @@
+/* 记录类页面（.rec-page）共用样式。列表、卡片、弹层沿用 member-presale.css；
+   选择器前缀与其一致（:is 取 id 优先级），本文件后加载即可覆盖。 */
+
+:is(#pagePresale,.rec-page) .rec-sum{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:4px 16px;
+    margin-top:10px;
+  }
+:is(#pagePresale,.rec-page) .rec-sum p{
+    margin:0;
+    font-size:11px;
+    color:#8a4b5c;
+    white-space:nowrap;
+  }
+:is(#pagePresale,.rec-page) .rec-sum b{
+    margin-left:4px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#7a3345;
+    font-variant-numeric:tabular-nums;
+  }
+
+/* 核销码弹层 */
+:is(#pagePresale,.rec-page) .rec-qr{ text-align:center; }
+:is(#pagePresale,.rec-page) .rec-qr .sub{ margin-bottom:14px; color:#4e3d43; font-size:12.5px; font-weight:600; }
+:is(#pagePresale,.rec-page) .rec-qr-img{
+    width:188px;
+    height:188px;
+    margin:0 auto;
+    padding:10px;
+    border-radius:14px;
+    background:#fff;
+    border:1px solid #f5ebee;
+    box-shadow:0 6px 18px -10px rgba(140,60,80,.35);
+  }
+:is(#pagePresale,.rec-page) .rec-qr-img svg{ width:100%; height:100%; display:block; }
+:is(#pagePresale,.rec-page) .rec-qr-code{
+    margin:14px 0 2px;
+    font-size:12px;
+    color:#6b5960;
+  }
+:is(#pagePresale,.rec-page) .rec-qr-code b{
+    font-size:15px;
+    color:#241a1e;
+    letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;
+  }
+:is(#pagePresale,.rec-page) .rec-qr-store{ margin:0; font-size:11px; color:#a89aa0; }
+
+/* 旧版四项数据：积分 / 领取次数 / 佣金 / 名额，2×2 排布 */
+:is(#pagePresale,.rec-page) .rec-stats{ display:grid; grid-template-columns:1fr 1fr; row-gap:8px; }
+:is(#pagePresale,.rec-page) .rec-stats--3{ grid-template-columns:repeat(3,1fr); }
+:is(#pagePresale,.rec-page) .rec-stats:not(.rec-stats--3) .data-item:nth-child(odd){ border-left:0; }
+
+/* 缩略图底部类型色带：商品 / 服务项目 / 技术项目 */
+:is(#pagePresale,.rec-page) .rec-thumb-tag{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:17px;
+    line-height:17px;
+    text-align:center;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:#fff;
+    background:#d9566f;
+  }
+:is(#pagePresale,.rec-page) .rec-thumb-tag.is-service{ background:#3d8fc6; }
+:is(#pagePresale,.rec-page) .rec-thumb-tag.is-tech{ background:#8b76a8; }
+:is(#pagePresale,.rec-page) .d-sec .rec-thumb-tag{ height:20px; line-height:20px; font-size:11px; }
+
+/* 右上角到店进度：纯文字，未到店 / 已过期 / 交易成功（另有 已退款、已用 x/y） */
+:is(#pagePresale,.rec-page) .rec-progress{
+    order:2;
+    font-size:11px;
+    font-weight:600;
+    white-space:nowrap;
+    color:#c07c05;
+  }
+:is(#pagePresale,.rec-page) .rec-progress.is-done{ color:#2f8a57; }
+:is(#pagePresale,.rec-page) .rec-progress.is-using{ color:#3d8fc6; }
+:is(#pagePresale,.rec-page) .rec-progress:is(.is-expired,.is-refund){ color:#8a9694; }
+
+/* 搜索框左侧分类下拉（参考商户端店员管理的员工下拉） */
+:is(#pagePresale,.rec-page) .search.has-kind{ padding-left:4px; }
+:is(#pagePresale,.rec-page) .rec-kind-filter{ position:static; flex:none; }
+:is(#pagePresale,.rec-page) .rec-kind-trigger{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    height:28px;
+    padding:0 8px 0 10px;
+    border:0;
+    border-right:1px solid #ead9de;
+    border-radius:8px 0 0 8px;
+    background:transparent;
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    color:#4e3d43;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+:is(#pagePresale,.rec-page) .rec-kind-trigger.is-set{ color:#c74d66; }
+:is(#pagePresale,.rec-page) .rec-kind-trigger .dp-chev{ transition:transform .18s ease; }
+:is(#pagePresale,.rec-page) .rec-kind-trigger[aria-expanded="true"] .dp-chev{ transform:rotate(180deg); }
+:is(#pagePresale,.rec-page) .rec-kind-menu{
+    position:absolute;
+    z-index:20;
+    top:calc(100% + 6px);
+    left:0;
+    width:min(240px, 100%);
+    padding:5px;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 12px 30px -10px rgba(120,40,60,.35), 0 0 0 1px rgba(199,77,102,.08);
+  }
+:is(#pagePresale,.rec-page) .rec-kind-opt{
+    width:100%;
+    min-height:42px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:6px 9px;
+    border:0;
+    border-radius:9px;
+    background:#fff;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+:is(#pagePresale,.rec-page) .rec-kind-opt + .rec-kind-opt{ border-top:1px solid #f8eef1; }
+:is(#pagePresale,.rec-page) .rec-kind-opt[aria-checked="true"]{ background:#fdf1f4; }
+:is(#pagePresale,.rec-page) .rec-kind-dot{ width:8px; height:8px; border-radius:50%; flex:none; background:#c9b3ba; }
+:is(#pagePresale,.rec-page) .rec-kind-dot.is-goods{ background:#d9566f; }
+:is(#pagePresale,.rec-page) .rec-kind-dot.is-service{ background:#3d8fc6; }
+:is(#pagePresale,.rec-page) .rec-kind-dot.is-tech{ background:#8b76a8; }
+:is(#pagePresale,.rec-page) .rec-kind-name{ flex:1; font-size:13px; font-weight:600; color:#3a2a30; }
+:is(#pagePresale,.rec-page) .rec-kind-count{ font-size:11px; font-weight:600; color:#a89aa0; font-variant-numeric:tabular-nums; }
+:is(#pagePresale,.rec-page) .rec-kind-check{ width:14px; text-align:center; font-size:12px; color:#c74d66; }
+
+/* 服务次数进度：一行内显示进度条 + 已用/共几次 */
+:is(#pagePresale,.rec-page) .rec-usage{ display:flex; align-items:center; gap:8px; width:100%; }
+:is(#pagePresale,.rec-page) .rec-usage-bar{ flex:1; max-width:120px; height:6px; border-radius:99px; background:#f3e4e8; overflow:hidden; }
+:is(#pagePresale,.rec-page) .rec-usage-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#3d8fc6,#6aaedb); }
+:is(#pagePresale,.rec-page) .rec-usage-text{ font-size:12px; color:#6b5960; white-space:nowrap; }
+:is(#pagePresale,.rec-page) .rec-usage-text b{ color:#3d8fc6; font-size:13px; }
+:is(#pagePresale,.rec-page) .rec-recent{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; }
+:is(#pagePresale,.rec-page) .rec-more{
+    border:0;
+    padding:0;
+    background:none;
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    color:#c74d66;
+    cursor:pointer;
+  }
+
+/* 全部核销记录弹层：一行一条，超出在弹层内滚动 */
+:is(#pagePresale,.rec-page) .rec-list{ max-height:52vh; overflow-y:auto; margin:0 -4px; padding:0 4px; outline:none; }
+:is(#pagePresale,.rec-page) .rec-list-row{
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    align-items:center;
+    margin:0;
+    padding:10px 2px;
+    border-bottom:1px solid #f8eef1;
+    font-size:12.5px;
+    color:#3a2a30;
+    font-variant-numeric:tabular-nums;
+  }
+:is(#pagePresale,.rec-page) .rec-list-row .n{ color:#8a6f78; }
+:is(#pagePresale,.rec-page) .rec-list-row .p{ color:#6b5960; }
+:is(#pagePresale,.rec-page) .rec-list-empty{ margin:12px 0; text-align:center; color:#a89aa0; font-size:12px; }
+
+/* 价格行右侧「二维码」小链接：低频功能，不占主按钮与头部 */
+:is(#pagePresale,.rec-page) .rec-qr-link{
+    flex:none;
+    margin-left:auto;
+    align-self:center;
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    height:22px;
+    padding:0 7px;
+    border:1px solid #f0d6dd;
+    border-radius:999px;
+    background:#fff;
+    font:inherit;
+    font-size:10.5px;
+    font-weight:600;
+    color:#b8445a;
+    cursor:pointer;
+  }
+:is(#pagePresale,.rec-page) .rec-qr-link svg{ width:11px; height:11px; }
+
+/* 已退款：领取时间作废（划线 + 已失效） */
+:is(#pagePresale,.rec-page) .rec-void{ color:#b6aab0; text-decoration-color:#c9bcc2; }
+:is(#pagePresale,.rec-page) .rec-void-tag{ display:inline-block; margin-left:6px; padding:0 6px; border-radius:8px; background:#f1edef; color:#9a8d94; font-size:11px; line-height:18px; vertical-align:1px; }

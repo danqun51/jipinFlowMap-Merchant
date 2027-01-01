@@ -1,0 +1,60 @@
+/* Readable detail pages and shared follow-up controls. */
+#merchant-screen-set.mss-interactive .mss-followup-page { font-size:14px; line-height:1.7; }
+#merchant-screen-set.mss-interactive .mss-followup-page label { display:grid; gap:7px; margin:12px 0; font-size:14px; }
+#merchant-screen-set.mss-interactive .mss-followup-page input:not([type=checkbox]),
+#merchant-screen-set.mss-interactive .mss-followup-page select,
+#merchant-screen-set.mss-interactive .mss-followup-page textarea { min-width:0; width:100%; box-sizing:border-box; padding:10px; min-height:44px; font:inherit; border:1px solid #d5e1eb; border-radius:10px; background:#f9fbfd; }
+#merchant-screen-set.mss-interactive .mss-followup-page textarea { min-height:90px; resize:vertical; }
+#merchant-screen-set.mss-interactive .mss-followup-page [hidden],
+#merchant-screen-set.mss-interactive [data-admin-list-layout="stores"] .mss-admin-store-search>div[hidden] { display:none!important; }
+#merchant-screen-set.mss-interactive .mss-followup-page fieldset { border:1px solid #d5e1eb; border-radius:12px; padding:10px; }
+#merchant-screen-set.mss-interactive .mss-followup-page fieldset label,
+#merchant-screen-set.mss-interactive .mss-followup-confirm { display:flex; align-items:flex-start; gap:9px; }
+#merchant-screen-set.mss-interactive .mss-followup-record { margin:14px 0; padding:14px; border:1px solid #dce6ed; border-radius:14px; background:#f9fcff; overflow-wrap:anywhere; }
+#merchant-screen-set.mss-interactive .mss-followup-record summary { min-height:44px; cursor:pointer; font-size:16px; font-weight:700; color:#287fac; }
+#merchant-screen-set.mss-interactive .mss-followup-upload { position:relative; min-height:90px; place-items:center; padding:14px; border:1px dashed #76a9c1; border-radius:12px; background:#eff9ff; color:#307fa3; cursor:pointer; }
+#merchant-screen-set.mss-interactive .mss-followup-upload input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+#merchant-screen-set.mss-interactive .mss-followup-upload svg { width:30px; height:30px; }
+#merchant-screen-set.mss-interactive .mss-followup-evidence { display:grid; gap:8px; }
+#merchant-screen-set.mss-interactive .mss-followup-evidence button { display:flex; gap:8px; align-items:center; min-height:44px; padding:10px; background:white; border:1px solid #dae5ef; border-radius:10px; text-align:left; font-size:13px; overflow-wrap:anywhere; }
+#merchant-screen-set.mss-interactive .mss-followup-evidence button span { min-width:0; }
+#merchant-screen-set.mss-interactive .mss-followup-media-preview { display:block; max-width:100%; max-height:320px; margin:8px auto; }
+#merchant-screen-set.mss-interactive .mss-followup-menu-layer { align-items:center; justify-content:center; }
+#merchant-screen-set.mss-interactive .mss-followup-menu { width:calc(100% - 30px); max-width:430px; max-height:80%; border-radius:20px; padding:0; overflow:auto; box-shadow:0 20px 70px #153b5940; }
+#merchant-screen-set.mss-interactive .mss-followup-menu .mss-admin-list { padding:12px; }
+#merchant-screen-set.mss-interactive .mss-followup-menu .mss-admin-list-item { min-height:72px; padding:12px; margin:0 0 8px; }
+#merchant-screen-set.mss-interactive .mss-followup-menu .mss-admin-list-item b { font-size:16px; }
+#merchant-screen-set.mss-interactive .mss-followup-menu .mss-admin-list-item small { display:block; font-size:13px; margin-top:5px; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-store-facts { grid-template-columns:1fr; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-store-facts>div { grid-column:1!important; padding:12px 0; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-store-facts dt { font-size:13px; line-height:1.7; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-store-facts dd { font-size:15px; line-height:1.7; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-profile-section h3 { font-size:17px; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-profile-body .mss-admin-note { font-size:13px; line-height:1.7; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-profile-related b { font-size:15px; }
+#merchant-screen-set.mss-interactive .mss-admin-customer-drawer .mss-admin-profile-related small { font-size:13px; }
+#merchant-screen-set.mss-interactive .mss-followup-dot { display:inline-block; width:7px; height:7px; margin-left:4px; border-radius:50%; background:#f25863; vertical-align:top; flex:none; }
+#merchant-screen-set.mss-interactive .mss-followup-query-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:12px; border:1px solid #dce6ee; border-radius:15px; background:white; gap:9px; }
+#merchant-screen-set.mss-interactive .mss-followup-query-summary b { display:block; font-size:23px; color:#2787ad; }
+#merchant-screen-set.mss-interactive .mss-followup-query-summary span { display:block; font-size:12px; line-height:1.6; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"]>.mss-admin-cooperation-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] .mss-admin-card { padding:14px; margin:0; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] .mss-admin-card>header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] .mss-admin-card strong { font-size:17px; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout="agencies"] input { width:100%; min-height:44px; box-sizing:border-box; padding:10px; border:1px solid #dce6ed; border-radius:12px; font-size:14px; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-cooperation-person strong { font-size:16px!important; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-cooperation-person small,
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-cooperation-tags>span { font-size:12px!important; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-cooperation-card>[data-admin-partner-effective-at],
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-partner-commission-brief>p,
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-partner-commission-brief dl small { display:none; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-partner-commission-brief dt { font-size:12px; }
+#merchant-screen-set.mss-interactive [data-admin-list-layout] .mss-admin-partner-commission-brief dd { font-size:17px!important; }
+@media(max-width:350px){#merchant-screen-set.mss-interactive .mss-followup-menu { width:calc(100% - 20px); } #merchant-screen-set.mss-interactive .mss-followup-query-summary { padding:10px; gap:5px; }}
+
+#merchant-screen-set.mss-interactive .mss-admin-partner-bottom-nav button span { font-size:12px; }
+#merchant-screen-set.mss-interactive .mss-admin-partner-bottom-nav button small { font-size:11px; }
+
+#merchant-screen-set.mss-interactive .mss-followup-page>header strong { font-size:18px; }
+#merchant-screen-set.mss-interactive .mss-followup-page h3 { font-size:16px; }
+#merchant-screen-set.mss-interactive .mss-followup-page small { font-size:12px; }

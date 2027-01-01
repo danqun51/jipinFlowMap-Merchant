@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f7fe">
+<title>门店刷脸领礼 · 双端演示</title>
+<link rel="stylesheet" href="face-demo.css?v=4">
+<script defer src="face-demo.js?v=4"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><i data-icon="face"></i><h1>刷脸领礼</h1><span>门店双端演示</span></div>
+  <nav aria-label="选择顾客身份"><button data-action="new">新用户</button><button data-action="old">老用户</button><button data-action="inactive">久未到店老用户</button></nav>
+  <button class="spec" data-action="info"><i data-icon="info"></i>对接说明</button>
+</header>
+<main>
+  <div id="scene">
+    <aside><div class="heading">演示流程 <span id="count"></span></div><ol id="steps"></ol></aside>
+    <section class="terminal" aria-label="刷脸机">
+      <div class="device-label"><i data-icon="kiosk"></i>刷脸机 <small>操作中</small></div>
+      <div class="stand"></div><div class="foot"><i data-icon="nfc"></i></div>
+      <div class="case"><div class="led"></div><div class="lens"></div><div id="display"></div><b class="device-name">NICAI</b></div>
+    </section>
+    <div class="transfer"><span></span><div></div></div>
+    <section class="handset" aria-label="顾客手机">
+      <div class="device-label"><i data-icon="mobile"></i>顾客手机 <small>操作中</small></div>
+      <div class="phone"><div class="glass"><div class="status">10:08<b></b><i data-icon="signal"></i></div>
+        <div id="phoneView"></div><div class="homeBar"></div></div></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="transport"><button data-action="reset" aria-label="重新开始"><i data-icon="reset"></i><span>重来</span></button>
+    <button data-action="prev" aria-label="上一步"><i data-icon="back"></i><span>上一步</span></button>
+    <button id="play" data-action="play"></button>
+  </div>
+  <div class="message" role="status"><b id="caption"></b><span id="hint"></span></div>
+  <button id="next" data-action="next"></button>
+</footer>
+<dialog id="info"><button class="close" aria-label="关闭" data-action="close">×</button>
+  <small>刷脸机 × 微信小程序</small><h2>设备对接说明</h2>
+  <h3>① 先刷脸识别</h3><p>顾客到店先在设备上刷脸。完成身份确认后才展示活动开场。设备提供镜像预览，区分已匹配、无记录和识别失败。识别失败时应允许重试。</p>
+  <h3>② 手机操作，机器等待结果</h3><p>新用户扫码注册，资料提交后，原设备自动弹出二次刷脸界面。顾客站回设备前再次刷脸，倒计时拍照并绑定刚提交的会员资料。老用户匹配后展示公众号关注码，扫码后继续，无需重复填表或建档。</p>
+  <h3>③ 活动开场与自动返回</h3><p>顾客在刷脸机上点击领取、抽奖或预订。每月领礼和抽奖自动随机弹出一份礼品，预售展示预订项目。确认并选择店员后显示详情，8 秒后清空本次信息，返回人脸识别。</p>
+  <h3>久未到店的老用户</h3><p>以一年未到店为例。确认活动结果后，刷脸机显示资料核对码。顾客在手机上核对或修改电话和地址，确认后刷脸机继续显示店员选择页，无需重新建档。</p>
+  <h3>需厂商确认</h3><p>能否在竖屏网页中调用相机与识别服务，按设备及会话接收扫码结果并切换画面，返回建档结果，以及支持超时重试。</p>
+  <div class="note">本页使用示例身份。扫码可另开手机演示，两台真机不互传数据。可选镜像仅在本地预览，不保存或上传影像。识别、入库、关注、领礼和预订均为模拟，不会扣款。</div>
+  <button class="primary" data-action="close">返回演示</button>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+<template id="bow"><svg class="go-bow" viewBox="0 0 180 88" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowSilk" x1="0" y1="0" x2=".7" y2="1">
+                <stop stop-color="#ca9144"/><stop offset=".43" stop-color="#fff4c4"/>
+                <stop offset=".72" stop-color="#ffe9ac"/><stop offset="1" stop-color="#bd8641"/>
+              </linearGradient>
+              <radialGradient id="bowKnot" cx=".4" cy=".35" r=".72">
+                <stop stop-color="#fffade"/><stop offset=".6" stop-color="#ffecb3"/><stop offset="1" stop-color="#c18d42"/>
+              </radialGradient>
+              <g id="bowLoop">
+                <path d="M90 54C78 26 40 -3 19 5C3 10 -1 33 17 44C32 54 59 57 90 54Z" fill="url(#bowSilk)" stroke="#b5803f" stroke-width="1.5"/>
+                <path d="M29 16Q60 27 82 49" stroke="#b77c31" stroke-opacity=".61" stroke-linecap="round" stroke-width="2.4" fill="none"/>
+              </g>
+            </defs>
+            <path d="M80 54L63 83L79 81L90 57L101 81L117 83L100 54Z" fill="url(#bowSilk)"/>
+            <use href="#bowLoop"/><use href="#bowLoop" transform="translate(180 0) scale(-1 1)"/>
+            <ellipse cx="90" cy="53" rx="15.5" ry="13" fill="url(#bowKnot)" stroke="#ad7834" stroke-width="1.5"/>
+          </svg></template>
+</body>
+</html>

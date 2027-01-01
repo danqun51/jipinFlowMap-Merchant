@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2585c6">
+<title>店铺资料｜交互原型</title>
+<meta name="description" content="店铺资料编辑与保存交互原型">
+<style>
+:root{--blue:#2686c7;--blue-deep:#1c6fa8;--ink:#263d4d;--muted:#899aa5;--line:#e6edf2;--bg:#f3f7fa;--green:#39a683;font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 15% 5%,#f9fcff,transparent 33%),linear-gradient(135deg,#e9f1f6,#f5f7f8 60%,#e8f2f7)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2686c744;outline-offset:2px}
+.layout{width:min(1240px,100%);min-height:100vh;margin:auto;padding:28px 34px;display:grid;grid-template-columns:minmax(220px,1fr) 390px minmax(220px,1fr);gap:clamp(22px,4vw,62px);align-items:center}
+.intro,.guide{max-width:310px}
+.intro{justify-self:end}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;color:#395466}
+.brand small{color:#99a7af;font-size:10px;font-weight:500;margin-left:5px}
+.mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#52a9dd,#217bb8);color:white;font-size:17px;display:grid;place-items:center}
+.kicker{margin:43px 0 12px;color:#71a1bf;font-size:9px;letter-spacing:1.7px;font-weight:700}
+.intro h1{font-size:30px;line-height:1.42;margin:0;color:#253f51}
+.intro h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:12px;line-height:1.85;color:#7d8d98;margin:14px 0 24px;max-width:285px}
+.flow{display:grid;gap:11px}
+.flow>div{display:flex;align-items:center;gap:11px;padding:11px 12px;background:#ffffffc9;border:1px solid #e5edf2;border-radius:14px}
+.flow i{width:31px;height:31px;border-radius:10px;background:#eaf5fc;color:#3289ba;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.flow b,.flow small{display:block}
+.flow b{font-size:11px;margin-bottom:3px}
+.flow small{font-size:9px;color:#97a4ac}
+.footnote{display:block;margin-top:22px;color:#9eabb3;font-size:9px}
+.guide{justify-self:start}
+.guide-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.guide-check{width:30px;height:30px;border-radius:10px;background:#e9f7f1;color:#3e9c7f;display:grid;place-items:center;font-size:14px;font-weight:700}
+.guide-title b,.guide-title small{display:block}
+.guide-title b{font-size:12px;color:#405a6a}
+.guide-title small{margin-top:3px;font-size:9px;color:#97a4ac}
+.guide-list{display:grid;gap:9px}
+.guide-item{padding:11px 12px;background:#ffffffbf;border:1px solid #e5edf2;border-radius:13px}
+.guide-item b{display:block;font-size:10px;color:#496171}
+.guide-item small{display:block;margin-top:5px;font-size:9px;line-height:1.6;color:#929fa7}
+.phone{width:390px;height:min(844px,calc(100vh - 48px));min-height:600px;position:relative;overflow:hidden;border-radius:32px;background:var(--bg);box-shadow:0 24px 70px #264d6826;border:1px solid #ffffffd9}
+.status{height:28px;background:#2686c7;color:#fff;display:flex;justify-content:space-between;padding:5px 18px 0;font-size:10px;letter-spacing:.2px}
+.status span{font-size:9px}
+.home{height:24px;background:#fff;display:flex;align-items:center;justify-content:center}
+.home span{width:104px;height:4px;border-radius:8px;background:#26323a}
+#app{height:calc(100% - 52px);position:relative}
+.screen{height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.header{height:58px;flex:none;display:grid;grid-template-columns:45px 1fr 45px;align-items:center;padding:0 14px;color:#fff;background:linear-gradient(110deg,#2686c7,#2b94ce)}
+.header h2{margin:0;text-align:center;font-size:16px;font-weight:700}
+.header-copy{min-width:0;text-align:center}
+.header-copy small{display:none}
+.header-edit-action{width:64px;height:32px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;border:1px solid #ffffff46;border-radius:10px;background:#ffffff18;color:#fff;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+.header-edit-action[hidden]{display:none}
+.header-edit-action svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.edit-mode-badge{display:none}
+.edit-mode-badge[hidden],.header-copy small[hidden]{display:none}
+.icon-button{width:38px;height:38px;border:0;border-radius:12px;background:#ffffff22;color:white;display:grid;place-items:center}
+.icon-button svg,.edit-button svg,.row-icon svg,.notice-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.content{flex:1;min-height:0;overflow:auto;padding:14px 15px 12px;scrollbar-width:thin;scrollbar-color:#d1dfe7 transparent}
+.content::-webkit-scrollbar{width:4px}
+.content::-webkit-scrollbar-thumb{background:#d3e0e7;border-radius:8px}
+.preview-state{display:flex;align-items:center;gap:6px;width:max-content;margin:0 2px 11px;padding:5px 9px;border:1px solid #dcefe7;border-radius:20px;background:#f3fbf7;color:#558876;font-size:9px;font-weight:600}
+.preview-state i{width:6px;height:6px;border-radius:50%;background:#45ab85}
+.card{background:#fff;border:1px solid #edf1f4;border-radius:15px;box-shadow:0 5px 17px #30546d0a}
+.info-card{padding:12px;margin-bottom:10px}
+.info-card .section-head{margin-bottom:9px}
+.info-card .info-row>.row-icon{display:none}
+.info-card .info-row{min-height:48px;display:flex;align-items:center;gap:9px;margin-top:6px;padding:8px 9px;border:1px solid #edf1f4;border-radius:10px;background:#fbfcfd}
+.profile-input{width:100%;height:30px;border:1px solid #e4edf2;border-radius:8px;padding:0 8px;background:#fff;color:#2c4252;font-size:12px;font-weight:600;outline:0}
+.profile-input.store-name{height:32px;font-size:14px}
+.profile-input:focus,.description-editor:focus{border-color:#67acd4;box-shadow:0 0 0 3px #2686c719;background:#fff}
+.required-mark{color:#d45656;font-style:normal}
+.info-card .edit-button{min-width:48px;min-height:30px;justify-content:center;padding:0 9px;border:1px solid #d8e7ef;border-radius:8px;background:#f7fbfd;color:#267da3;font-size:9px;font-weight:700}
+.info-card .edit-button:hover{background:#edf6fb;border-color:#bfd9e6}
+.row-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px;background:#eef7fc;color:#3889b8}
+.row-icon.green{background:#eff8f4;color:#43a381}
+.row-body{flex:1;min-width:0}
+.row-label{display:block;color:#92a0a8;font-size:8px;line-height:1.2;margin-bottom:4px}
+.row-value{display:block;color:#334b5a;font-size:11px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.store-name{font-size:15px;line-height:1.3}
+.edit-button{min-width:58px;min-height:40px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding:0 1px;border:0;background:transparent;color:#4388ad;font-size:9px;font-weight:700}
+.edit-button svg{width:14px;height:14px}
+.section-card{padding:12px;margin-bottom:10px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+.section-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#425a68}
+.section-title .mini-symbol{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#f2f7fa;color:#5384a0}
+.section-title .mini-symbol svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.photo-wrap{height:218px;position:relative;overflow:hidden;border-radius:11px;background:#edf2f5}
+.photo-wrap img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%;transform:scaleX(1.5)}
+.photo-wrap img.user-photo{transform:none;object-position:center}
+.photo-caption{position:absolute;left:9px;bottom:8px;padding:5px 8px;border-radius:7px;background:#152e3e9c;color:white;font-size:8px;backdrop-filter:blur(8px)}
+.address-region{margin:0 1px 4px;color:#91a0a8;font-size:9px}
+.address-name{margin:0 1px 10px;color:#344e5e;font-size:12px;font-weight:700}
+.map{width:100%;height:130px;display:block;border-radius:10px;overflow:hidden;background:#e9eef0}
+.map text{font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif}
+.description{margin:0;padding:10px 11px;border-radius:10px;background:#f3f7fc;color:#536a79;font-size:10px;line-height:1.75}
+.description-editor{width:100%;min-height:132px;display:block;border:1px solid #e3ebf1;border-radius:10px;padding:10px 11px;background:#f7f9fc;color:#405766;font:400 10px/1.75 "Microsoft YaHei","Noto Sans SC",Arial,sans-serif;resize:vertical;outline:0}
+.profile-file-input{display:none}
+.save-footer{flex:none;padding:9px 15px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e8eef2;background:#fff;box-shadow:0 -6px 18px #24445d0a}
+.save-profile-button{width:100%;height:46px;border:0;border-radius:11px;background:linear-gradient(105deg,#2686c7,#2b93ce);color:#fff;font-size:13px;font-weight:700;box-shadow:0 5px 13px #2686c72c}
+.save-profile-button:hover{filter:brightness(1.03)}
+.address-input{display:block;margin:0 0 7px}
+.address-input.region{height:28px;padding:0 7px;color:#718591;font-size:9px;font-weight:500}
+.address-input.detail{height:32px;margin:0;font-size:11px}
+.address-field{display:grid;gap:5px;margin:0 0 8px}
+.address-field>span{color:#7d8e98;font-size:8px;font-weight:700}
+.address-detail-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.address-pick-button{height:32px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;border:1px solid #d8e7ef;border-radius:8px;background:#f7fbfd;color:#287da3;font-size:9px;font-weight:700;white-space:nowrap}
+.address-pick-button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.address-map-note{margin:-1px 1px 8px;color:#97a5ad;font-size:8px;line-height:1.5}
+.map[data-address-picker]{cursor:pointer}
+.location-search-label{margin:0 0 7px;color:#657b88;font-size:9px;line-height:1.6}
+.location-search{margin-bottom:9px}
+.location-map-frame{position:relative;margin:0 0 10px;overflow:hidden;border-radius:10px}
+.location-map-frame .map{height:116px}
+.location-map-frame:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border:3px solid #fff;border-radius:50% 50% 50% 0;background:#2686c7;box-shadow:0 2px 8px #274b5d55;transform:translate(-50%,-70%) rotate(-45deg);pointer-events:none}
+.location-suggestion{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e4edf2;border-radius:10px;background:#fbfcfd;text-align:left;color:#425a68}
+.location-suggestion small{display:block;margin-bottom:3px;color:#96a4ac;font-size:8px}
+.location-suggestion b{font-size:10px}
+.location-suggestion em{color:#388bb5;font-size:9px;font-style:normal;font-weight:700;white-space:nowrap}
+.location-tip{margin:8px 0 0;color:#95a3ab;font-size:8px;line-height:1.55}
+.logo-change{min-width:58px;min-height:30px;display:flex;align-items:center;justify-content:center;gap:3px;flex:none;padding:0 9px;border:1px solid #d8e7ef;border-radius:8px;background:#f7fbfd;color:#267da3;font-size:9px;font-weight:700}
+.logo-change svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo-change:hover{background:#edf6fb;border-color:#bfd9e6}
+.logo-row{align-items:center}
+.logo-thumb{width:64px;height:64px;flex:none;border:1px solid #e8eef2;border-radius:10px;background:#edf2f5;box-shadow:none}
+.logo-row-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.logo-tip{color:#9aa8b0;font-size:8px}
+.description-editor{font-family:inherit}
+.description-count{margin-top:5px;text-align:right;color:#9aa8b0;font-size:8px}
+.screen.is-preview .profile-input,.screen.is-preview .description-editor,.screen.is-preview .description-count,.screen.is-preview .address-edit-fields,.screen.is-preview .address-map-note{display:none}
+.screen.is-editing .preview-value,.screen.is-editing .address-preview{display:none}
+.screen.is-preview .required-mark,.screen.is-preview .staff-action,.screen.is-preview .staff-row-actions,.screen.is-preview .logo-change{display:none}
+.screen.is-preview .staff-row{grid-template-columns:auto minmax(0,1fr)}
+.screen.is-preview .map[data-address-picker]{cursor:default}
+.screen.is-preview .section-card{padding:13px;border-radius:17px;box-shadow:0 8px 22px #31546c0d}
+.screen.is-preview.has-initial-edit .header{grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;padding:0 14px}
+.screen.is-preview.has-initial-edit .save-footer{display:none}
+.screen.is-preview .section-head{margin-bottom:10px}
+.screen.is-preview .section-title{color:#365467}
+.screen.is-preview .optional-label{display:none}
+.screen.is-preview .info-card{padding:13px;background:linear-gradient(145deg,#fff 55%,#f8fbfd);border-color:#eaf0f4}
+.screen.is-preview .preview-store-summary{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid #e5eef3;border-radius:13px;background:linear-gradient(120deg,#eef7fb 0%,#f8fbfd 75%);overflow:hidden}
+.screen.is-editing .preview-store-summary,.screen.is-editing .preview-contact-grid{display:none}
+.screen.is-preview .info-card>.info-row{display:none}
+.preview-store-logo{width:64px;height:64px;display:block;object-fit:cover;object-position:center 72%;border:1px solid #e4edf2;border-radius:11px;background:#eaf0f3;box-shadow:0 3px 9px #30546c12}
+.preview-store-logo.user-photo{object-position:center}
+.preview-store-kicker{display:block;color:#8296a1;font-size:9px;line-height:1.3;font-weight:600}
+.preview-store-title{margin:5px 0 0;color:#263f4f;font-size:16px;line-height:1.4;font-weight:750;overflow-wrap:anywhere}
+.preview-contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:8px;margin-top:9px}
+.preview-contact-tile{min-width:0;min-height:43px;padding:9px 10px;border:1px solid #edf2f5;border-radius:11px;background:#fbfcfd}
+.preview-contact-tile span{display:block;margin-bottom:4px;color:#8c9ca5;font-size:8px;line-height:1.3}
+.preview-contact-tile strong{display:block;color:#385364;font-size:10px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.screen.is-preview .info-card .info-row:not(.logo-row){min-height:38px;margin:0 2px;padding:8px 2px;border:0;border-bottom:1px solid #edf2f5;border-radius:0;background:transparent}
+.screen.is-preview .info-card .row-body:not(.logo-row-body){display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px}
+.screen.is-preview .info-card .row-label{margin:0;color:#8b9ca6;font-size:9px}
+.screen.is-preview .info-card .row-value{color:#344d5c;font-size:12px;font-weight:650}
+.screen.is-preview .info-card .store-name-row{padding-top:4px!important;padding-bottom:10px!important}
+.screen.is-preview .info-card .store-name-row .row-body{grid-template-columns:1fr;gap:4px}
+.screen.is-preview .info-card .store-name-row .row-label{font-size:9px}
+.screen.is-preview .info-card .store-name-row .row-value{color:#243f50;font-size:17px;letter-spacing:.1px}
+.screen.is-preview .info-card .logo-row{min-height:0;margin:10px 0 0;padding:9px;border:1px solid #edf2f5;border-radius:12px;background:#f7fafc}
+.screen.is-preview .info-card .logo-row-body{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.screen.is-preview .info-card .logo-row .row-label{color:#748995;font-size:9px;font-weight:600}
+.screen.is-preview .logo-thumb{width:62px;height:62px;border-radius:10px}
+.screen.is-preview .address-preview{margin:0 0 10px;padding:11px 12px;border:1px solid #e8eff3;border-radius:12px;background:linear-gradient(135deg,#f8fbfd,#f1f7fa)}
+.screen.is-preview .address-region{margin:0 0 5px;color:#8b9ca5;font-size:9px}
+.screen.is-preview .address-name{margin:0;color:#304d5d;font-size:13px;line-height:1.5}
+.screen.is-preview .map{display:none}
+.screen.is-preview .address-preview{margin-bottom:0}
+.screen.is-preview .description{padding:12px 13px;border:1px solid #eaf0f4;border-radius:12px;background:#f7f9fc;color:#4d6371;font-size:11px;line-height:1.85}
+.screen.is-preview .staff-row{padding:10px 11px;border-color:#eaf0f4;border-radius:11px;background:#fbfcfd}
+.screen.is-preview .staff-row-copy b{color:#334f60;font-size:11px}
+.screen.is-preview .staff-row-copy small{color:#6c8290;font-size:10px}
+.screen.is-preview .staff-role{padding:6px 8px;background:#eaf4f8;color:#357c9d}
+.screen.is-editing .header{height:58px;grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;padding:0 14px;background:linear-gradient(110deg,#2686c7,#2b94ce);box-shadow:none}
+.screen.is-editing .header-copy{text-align:center}
+.screen.is-editing .header h2{text-align:center;font-size:16px;letter-spacing:0}
+.screen.is-editing .header-copy small{display:none}
+.screen.is-editing .icon-button{width:38px;height:38px;border:0;border-radius:12px;background:#ffffff22}
+.screen.is-editing .edit-mode-badge{width:64px;height:32px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border:1px solid #ffffff46;border-radius:10px;background:#ffffff18;color:#fff;font-size:8px;font-weight:700;white-space:nowrap}
+.screen.is-editing .edit-mode-badge:before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#b8f0d9;box-shadow:0 0 0 3px #ffffff16}
+.preview-note{display:flex;align-items:flex-start;gap:7px;padding:8px 4px 2px;color:#98a6ae;font-size:8px;line-height:1.6}
+.notice-icon{width:15px;height:15px;flex:none;color:#68a0bd}
+.dialog-overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:#142b3b70}
+.dialog-overlay[hidden]{display:none}
+.dialog{width:100%;max-width:360px;max-height:92%;overflow:auto;background:white;border-radius:18px;box-shadow:0 18px 48px #132c3d40;animation:dialog-in .18s ease-out}
+@keyframes dialog-in{from{transform:translateY(12px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.dialog-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid #edf1f4;background:#fff}
+.dialog-header h3{margin:0;color:#304958;font-size:13px}
+.close-button{width:34px;height:34px;border:0;border-radius:50%;background:#f2f6f8;color:#637782;font-size:19px;line-height:1}
+.dialog-content{padding:13px 15px 6px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field-label{font-size:10px;font-weight:700;color:#596f7d}
+.control{width:100%;height:42px;border:1px solid #e2eaf0;border-radius:10px;padding:0 11px;background:#fbfcfd;color:#314959;font-size:12px;outline:0}
+.control:focus{border-color:#67acd4;box-shadow:0 0 0 3px #2686c719;background:white}
+textarea.control{height:148px;padding:9px 11px;resize:vertical;line-height:1.65}
+.help-text{margin:-4px 0 11px;color:#93a2aa;font-size:8px;line-height:1.5}
+.address-map{height:112px;margin:0 0 6px}
+.photo-editor{display:grid;grid-template-columns:110px 1fr;gap:11px;align-items:center;margin-bottom:12px}
+.photo-editor .photo-wrap{height:82px;border-radius:9px}
+.photo-editor .photo-wrap img{transform:scaleX(1.5)}
+.photo-editor .photo-wrap img.user-photo{transform:none}
+.upload-button{min-height:42px;padding:0 12px;border:1px solid #d7e7ef;border-radius:10px;background:#f6fbfd;color:#3d7f9e;font-size:10px;font-weight:700}
+.upload-button input{display:none}
+.upload-hint{display:block;margin-top:6px;color:#95a4ac;font-size:8px;line-height:1.4}
+.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 15px 15px}
+.action-button{height:42px;border:1px solid #e2eaf0;border-radius:10px;background:#f8fbfd;color:#587080;font-size:11px;font-weight:700}
+.action-button.primary{border:0;background:linear-gradient(105deg,#2686c7,#2b93ce);color:#fff;box-shadow:0 5px 13px #2686c72c}
+.dialog-message{margin:0;padding:4px 0 10px;color:#70828d;font-size:10px;line-height:1.7}
+.toast{position:absolute;z-index:35;left:50%;bottom:42px;transform:translate(-50%,10px);opacity:0;pointer-events:none;padding:9px 13px;border-radius:20px;background:#263f50e8;color:#fff;font-size:10px;white-space:nowrap;transition:opacity .18s,transform .18s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:980px){
+.layout{width:100%;min-height:100vh;padding:0;display:flex;justify-content:center;align-items:stretch}
+.intro,.guide{display:none}
+.phone{width:min(100vw,430px);height:100vh;height:100dvh;min-height:580px;border-radius:0;border:0;box-shadow:none}
+}
+@media(max-height:680px) and (min-width:981px){
+.layout{padding-top:12px;padding-bottom:12px}
+.phone{height:calc(100vh - 24px);min-height:560px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Small readability adjustments. */
+.row-label{font-size:9px;color:#748793}
+.row-value{font-size:12px;color:#2c4252}
+.store-name{font-size:15px}
+.edit-button{font-size:10px}
+.section-title{font-size:11px}
+.photo-wrap{height:140px}
+.map{height:138px}
+.description{font-size:11px;color:#4f6472}
+.staff-card .section-head{margin-bottom:7px}
+.optional-label,.guide-optional{display:inline-flex;align-items:center;padding:3px 6px;border-radius:10px;background:#f1f5f7;color:#80919b;font-size:8px;font-weight:500}
+.staff-action{min-width:54px;justify-content:flex-end;gap:3px}
+.staff-action svg{width:14px;height:14px}
+.staff-empty{margin-top:6px;padding:12px 10px;border:1px dashed #dfe8ed;border-radius:10px;background:#fbfcfd;color:#8998a2;text-align:center;font-size:9px;line-height:1.6}
+.staff-list{display:grid;gap:6px}
+.staff-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 9px;border:1px solid #edf1f4;border-radius:10px;background:#fbfcfd}
+.staff-row-actions{display:flex;align-items:center;gap:5px;flex:none}
+.staff-row-delete{width:54px;min-width:54px;min-height:30px;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 6px;border:1px solid #f0dddd;border-radius:8px;background:#fff8f7;color:#b36f6a;font-size:9px;font-weight:700}
+.staff-row-delete svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.staff-row-delete:hover{background:#fff0ee;border-color:#e8c8c5}
+.action-button.danger{border-color:#eedad8;background:#fff7f6;color:#ad6c67}
+.action-button.danger:hover{background:#fff0ee;border-color:#e8c8c5}
+.staff-role{padding:5px 7px;border-radius:7px;background:#edf6fb;color:#377fa4;font-size:9px;font-weight:700;white-space:nowrap}
+.staff-row-copy{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.staff-row-copy b{overflow:hidden;color:#405966;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.staff-row-copy small{color:#71838e;font-size:9px;white-space:nowrap}
+.staff-editor-note{margin:0 0 11px;color:#788b96;font-size:9px;line-height:1.6}
+.staff-editor-empty{padding:11px;border:1px dashed #dfe8ed;border-radius:10px;background:#fafcfd;color:#8999a2;text-align:center;font-size:9px;line-height:1.55}
+.staff-edit-row{margin-bottom:9px;padding:10px 10px 2px;border:1px solid #e8eef2;border-radius:12px;background:#fbfcfd}
+.staff-edit-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.staff-edit-top b{color:#526976;font-size:10px}
+.staff-remove{min-height:30px;padding:0 6px;border:0;background:transparent;color:#a27b78;font-size:9px}
+.staff-edit-row .field{margin-bottom:9px}
+.staff-edit-row .field-label{font-size:9px}
+.staff-edit-row .control{height:34px;font-size:10px}
+.staff-form-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:8px}
+.staff-add-button{width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #b8d2e0;border-radius:10px;background:#f8fbfd;color:#367da0;font-size:10px;font-weight:700}
+.staff-add-button span{font-size:16px;line-height:1}.staff-row{grid-template-columns:auto minmax(0,1fr) auto}
+.staff-row-edit{min-width:44px;min-height:36px;padding:0 4px;border:0;border-radius:8px;background:transparent;color:#4388ad;font-size:9px;font-weight:700}
+.staff-row-edit:hover{background:#f1f7fa}
+.staff-single-note{margin:0 0 12px;color:#788b96;font-size:9px;line-height:1.6}.staff-row-edit{min-width:48px;min-height:30px;padding:0 9px;border:1px solid #d8e7ef;border-radius:8px;background:#f7fbfd;color:#267da3;font-size:9px;font-weight:700}
+.staff-row-edit:hover{background:#edf6fb;border-color:#bfd9e6}.info-card-title{margin:1px 0 4px;color:#526a78;font-size:10px;line-height:1.4;font-weight:700}
+.info-card .edit-button,.staff-row-edit{width:58px;min-width:58px;height:30px;min-height:30px;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 7px;border:1px solid #d8e7ef;border-radius:8px;background:#f7fbfd;color:#267da3;font-size:9px;line-height:1;font-weight:700}
+.info-card .edit-button svg,.staff-row-edit svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info-card .edit-button:hover,.staff-row-edit:hover{background:#edf6fb;border-color:#bfd9e6}
+.logo-row{margin-top:6px;padding:7px 9px;border:1px solid #edf1f4;border-radius:10px;background:#fbfcfd}
+.logo-thumb{width:64px;height:64px;flex:none;border:1px solid #e8eef2;border-radius:10px;background:#edf2f5;box-shadow:none}
+.logo-thumb img{transform:scale(2.4);object-position:center 72%}
+.logo-row-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+html.is-embedded,html.is-embedded body{width:100%;height:100%;min-height:100%;overflow:hidden;background:#f2f5f8}html.is-embedded .layout{display:block;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0}html.is-embedded .intro,html.is-embedded .guide{display:none}html.is-embedded .phone{width:100%;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}html.is-embedded .status{display:none}html.is-embedded #app{height:calc(100% - 24px)}html.is-embedded .header{position:relative;isolation:isolate;overflow:hidden;height:60px;grid-template-columns:68px minmax(0,1fr) 68px;gap:8px;padding:10px 14px;background:radial-gradient(circle at 96% -12%,rgba(118,199,255,.24),transparent 40%),linear-gradient(145deg,#1c567f,#1e6fa9 58%,#2e8dcc)}html.is-embedded .header::after{content:"";position:absolute;z-index:-1;right:-58px;bottom:-96px;width:210px;height:210px;border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}html.is-embedded .header>*{position:relative;z-index:1}html.is-embedded .icon-button{width:68px;height:40px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.1);font-size:13px;white-space:nowrap}html.is-embedded .icon-button svg{width:16px;height:16px;flex:none}html.is-embedded .header-copy h2{margin:0;color:#fff;font-size:16px;font-weight:600;line-height:1.4}html.is-embedded .header-edit-action{width:68px;height:34px;border-color:rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.1);font-size:10px}
+html.is-embedded .screen.is-editing .header{position:relative;isolation:isolate;overflow:hidden;height:60px;grid-template-columns:68px minmax(0,1fr) 68px;gap:8px;padding:10px 14px;background:radial-gradient(circle at 96% -12%,rgba(118,199,255,.24),transparent 40%),linear-gradient(145deg,#1c567f,#1e6fa9 58%,#2e8dcc);box-shadow:none}html.is-embedded .screen.is-editing .header::after{content:"";position:absolute;z-index:-1;right:-58px;bottom:-96px;width:210px;height:210px;border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}html.is-embedded .screen.is-editing .header>*{position:relative;z-index:1}html.is-embedded .screen.is-editing .icon-button{width:68px;height:40px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.1);font-size:13px;white-space:nowrap}html.is-embedded .screen.is-editing .icon-button svg{width:16px;height:16px;flex:none}html.is-embedded .screen.is-editing .header h2{margin:0;color:#fff;text-align:center;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:0}html.is-embedded .screen.is-editing .edit-mode-badge{width:68px;height:34px;padding:0 7px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:9px}
+</style>
+<script>if(new URLSearchParams(window.location.search).get("embedded")==="1")document.documentElement.classList.add("is-embedded");</script>
+</head>
+<body>
+<div class="layout">
+<aside class="intro">
+  <div class="brand"><span class="mark">集</span><b>集道管家 <small>店铺端原型</small></b></div>
+   <p class="kicker">商户资料管理</p>
+    <h1>店铺资料<br><em>先预览，再去编辑</em></h1>
+    <p class="lead">进入页面先查看店铺当前资料，点击底部按钮进入编辑；保存后回到预览。</p>
+  <div class="flow">
+      <div><i>01</i><span><b>预览店铺资料</b><small>查看名称、联系信息和店铺介绍</small></span></div>
+      <div><i>02</i><span><b>点击底部进入编辑</b><small>编辑店铺信息和店员联系方式</small></span></div>
+      <div><i>03</i><span><b>保存并返回预览</b><small>整页资料一次提交</small></span></div>
+  </div>
+  <small class="footnote">店铺资料 · 独立交互原型</small>
+</aside>
+
+<section class="phone" aria-label="店铺资料手机端原型">
+  <div class="status"><b>9:41</b><span>◉　◆　▮▮　99%</span></div>
+  <div id="app">
+     <section class="screen is-preview">
+      <header class="header">
+        <button class="icon-button" type="button" aria-label="返回" data-back>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>返回</span>
+        </button>
+        <div class="header-copy"><h2 id="pageTitle">店铺基本信息</h2><small id="pageSubtitle" hidden>修改后点击底部保存</small></div>
+        <button class="header-edit-action" id="repeatEditAction" type="button" aria-label="再次编辑店铺资料" data-repeat-edit hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>编辑</button>
+        <span class="edit-mode-badge" id="editModeBadge" hidden>编辑中</span>
+        </header>
+      <main class="content" id="previewContent">
+
+        <section class="card section-card info-card" aria-label="基本信息卡片">
+          <div class="section-head">
+            <div class="section-title"><span class="mini-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4.5A1.5 1.5 0 0 1 5.5 3h13A1.5 1.5 0 0 1 20 4.5V21M2 21h20M8 7h2m4 0h2M8 11h2m4 0h2M9 21v-5h6v5"/></svg></span>基本信息卡片</div>
+          </div>
+          <div class="preview-store-summary"><img id="previewStoreLogo" class="preview-store-logo" alt="店铺Logo"><div><span class="preview-store-kicker">店铺名称</span><h3 class="preview-store-title" data-preview-field="storeName"></h3></div></div>
+          <div class="preview-contact-grid"><div class="preview-contact-tile"><span>店铺联系人</span><strong data-preview-field="contact"></strong></div><div class="preview-contact-tile"><span>联系电话</span><strong data-preview-field="phone"></strong></div></div>
+          <div class="info-row store-name-row">
+            <span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7M7 10h.01M17 10h.01"/></svg></span>
+            <span class="row-body"><span class="row-label">店铺名称 <em class="required-mark">*</em></span><strong class="row-value store-name preview-value" data-preview-field="storeName"></strong><input class="profile-input store-name" data-profile-field="storeName" aria-label="店铺名称" placeholder="请输入店铺名称" maxlength="40"></span>
+          </div>
+          <div class="info-row">
+            <span class="row-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span>
+            <span class="row-body"><span class="row-label">店铺联系人</span><strong class="row-value preview-value" data-preview-field="contact"></strong><input class="profile-input" data-profile-field="contact" aria-label="店铺联系人" placeholder="请输入联系人姓名" maxlength="20"></span>
+          </div>
+          <div class="info-row">
+            <span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4l-3 2-3-2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span>
+            <span class="row-body"><span class="row-label">联系电话 <em class="required-mark">*</em></span><strong class="row-value preview-value" data-preview-field="phone"></strong><input class="profile-input" data-profile-field="phone" aria-label="联系电话" type="tel" placeholder="请输入联系电话" maxlength="20"></span>
+          </div>
+        <div class="info-row logo-row"><span class="row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg></span><div class="row-body logo-row-body"><span class="row-label">店铺Logo</span><div class="photo-wrap logo-thumb" role="img" aria-label="店铺Logo照片">
+            <img id="storePhoto" src="../member/assets/draw/real/giftbox.png" alt="">
+          </div></div><button class="logo-change" type="button" data-photo-trigger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>更换</button><input type="file" id="photoFile" class="profile-file-input" accept="image/jpeg,image/png,image/webp"></div>
+        </section>
+        <section class="card section-card staff-card">
+          <div class="section-head">
+            <div class="section-title">
+              <span class="mini-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M17 5.5a3 3 0 0 1 0 5.8M18.5 14a5.5 5.5 0 0 1 3 4.8V20"/></svg></span>
+              <span>店员联系方式</span><span class="optional-label">选填</span>
+            </div>
+            <button class="edit-button staff-action" id="staffAction" type="button" data-add-staff aria-label="添加一位店员">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="staffActionText">添加</span>
+            </button>
+          </div>
+          <div id="staffPreview" class="staff-preview"></div>
+        </section>
+
+
+
+        <section class="card section-card">
+          <div class="section-head">
+            <div class="section-title"><span class="mini-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>门店地址</div>
+          </div>
+          <div class="address-preview"><p class="address-region" data-preview-field="region"></p><p class="address-name" data-preview-field="address"></p></div>
+          <div class="address-edit-fields">
+            <label class="address-field"><span>所在区域</span><input class="profile-input address-input region" data-profile-field="region" aria-label="所在区域" placeholder="省、市、区"></label>
+            <div class="address-field"><span>详细地址</span><div class="address-detail-line"><input class="profile-input address-input detail" data-profile-field="address" aria-label="详细地址" placeholder="请输入街道和门牌号"><button class="address-pick-button" type="button" data-address-picker><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>地图选点</button></div></div>
+            <p class="address-map-note">地图仅作位置示意，可通过“地图选点”更新详细地址</p>
+          </div>
+          <svg class="map" data-address-picker role="img" viewBox="0 0 380 150" aria-label="门店位置地图示意">
+            <rect width="380" height="150" fill="#edf0ef"/>
+            <path d="M0 18h100l22 28h60l18-24h180M-8 74h94l25 26h100l22-21h153M8 140l56-56 44-15 51-56M235 0l-17 36 17 35-14 35 25 44M328 -5l-25 40 17 33-26 33 20 50" fill="none" stroke="#fff" stroke-width="9"/>
+            <path d="M0 18h100l22 28h60l18-24h180M-8 74h94l25 26h100l22-21h153M8 140l56-56 44-15 51-56M235 0l-17 36 17 35-14 35 25 44M328 -5l-25 40 17 33-26 33 20 50" fill="none" stroke="#d3d8d7" stroke-width="1.2"/>
+            <path d="M-10 132c48-26 95-12 133-37s60-44 100-33 77 24 167-12" fill="none" stroke="#b9def1" stroke-width="12"/>
+            <path d="M-10 132c48-26 95-12 133-37s60-44 100-33 77 24 167-12" fill="none" stroke="#f8fcfd" stroke-width="2"/>
+            <rect x="264" y="9" width="78" height="30" rx="4" fill="#d9ecd9"/>
+            <text x="277" y="29" font-size="12" fill="#67936b" font-weight="700">世昌广场</text>
+            <text x="31" y="54" font-size="10" fill="#798286">杨芳路</text>
+            <text x="228" y="120" font-size="10" fill="#798286" transform="rotate(-51 228 120)">建材街</text>
+            <text x="110" y="121" font-size="10" fill="#9b804b">金阳商业广场</text>
+            <g transform="translate(192 53)">
+              <circle r="16" fill="#2888c7" opacity=".17"/>
+              <circle r="10" fill="#fff" stroke="#2686c7" stroke-width="2"/>
+              <path d="M0 4s-5.5-5.4-5.5-9.2a5.5 5.5 0 1 1 11 0C5.5-1.4 0 4 0 4Z" fill="#2686c7"/>
+              <circle cy="-5.2" r="1.7" fill="#fff"/>
+            </g>
+            <rect x="8" y="8" width="72" height="19" rx="9" fill="#ffffffde"/>
+            <text x="19" y="21" font-size="8" fill="#60737c">位置示意</text>
+          </svg>
+        </section>
+
+        <section class="card section-card">
+          <div class="section-head">
+            <div class="section-title"><span class="mini-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13M8 7h8M8 11h9M8 15h7"/></svg></span>店铺介绍</div>
+          </div>
+          <p class="description preview-value" data-preview-field="description"></p>
+          <textarea class="description-editor" data-profile-field="description" aria-label="店铺介绍" maxlength="500" placeholder="介绍店铺特色、服务或主营商品"></textarea>
+          <div class="description-count"><span id="descriptionCount">0</span>/500</div>
+        </section>
+      </main>
+      <footer class="save-footer"><button class="save-profile-button" type="button" data-mode-action>编辑店铺资料　→</button></footer>
+    </section>
+    <div class="dialog-overlay" id="dialogOverlay" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="dialog-header"><h3 id="dialogTitle"></h3><button class="close-button" type="button" aria-label="关闭" data-cancel>×</button></div>
+        <div class="dialog-content" id="dialogContent"></div>
+        <div class="dialog-actions" id="dialogActions"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="home"><span></span></div>
+</section>
+
+<aside class="guide">
+  <div class="guide-title"><span class="guide-check">✓</span><span><b>店铺资料预览</b><small>先查看，再统一编辑</small></span></div>
+  <div class="guide-list">
+    <div class="guide-item"><b>基本信息卡片</b><small>查看店铺名称、联系人和联系电话。</small></div>
+    <div class="guide-item"><b>店铺Logo</b><small>查看门店图片，进入编辑后可更换。</small></div>
+    <div class="guide-item"><b>门店位置</b><small>查看所在区域和详细地址。</small></div>
+    <div class="guide-item"><b>店员联系方式 <span class="guide-optional">选填</span></b><small>进入编辑后可维护职务和店员电话。</small></div><div class="guide-item"><b>店铺介绍</b><small>查看店铺介绍，点击底部进入编辑。</small></div>
+  </div>
+</aside>
+</div>
+<script>
+(function(){
+  'use strict';
+  var PHOTO_DEFAULT='../member/assets/draw/real/giftbox.png';
+  var STORAGE_KEY='store-profile-prototype-v1';
+  var initial={
+    storeName:'松桃胭脂堂美妆',
+    contact:'林小满',
+    phone:'13900001055',
+    region:'示例市示例区',
+    address:'示例路 1 号体验中心',
+    description:'本店已经经营18年之久，一直秉承诚信经营，用心服务好每一个顾客。店内经营产品质量保证正品，严厉打压伪劣商品，让顾客买得放心、用得安心。店内经营品牌有奥洛菲、佰草集、果本、韩雅、玉兰油、依琳娜等；彩妆品牌有凯芙兰、深蓝彩妆、MCC。',
+    staff:[],
+    photo:PHOTO_DEFAULT,
+    userPhoto:false,
+    initialEditCompleted:false
+  };
+  var data=readSaved();
+  var overlay=document.getElementById('dialogOverlay');
+  var dialogTitle=document.getElementById('dialogTitle');
+  var dialogContent=document.getElementById('dialogContent');
+  var dialogActions=document.getElementById('dialogActions');
+  var toast=document.getElementById('toast');
+  var screen=document.querySelector('.screen');
+  var contentArea=document.getElementById('previewContent');
+  var appMode='preview';
+  var activeEditor='';
+  var draftPhoto='';
+  var activeStaffIndex=-1;
+  var toastTimer=0;
+  function readSaved(){
+    try{
+      var raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw)return JSON.parse(JSON.stringify(initial));
+      var saved=JSON.parse(raw);
+      var merged=Object.assign({},initial,saved);
+      if(!Array.isArray(merged.staff))merged.staff=[];
+      if(typeof merged.photo!=='string'||merged.photo.indexOf('data:image/')!==0)merged.photo=PHOTO_DEFAULT;
+      return merged;
+    }catch(e){return JSON.parse(JSON.stringify(initial))}
+  }
+  function persist(){
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return true;}
+    catch(e){return false;}
+  }
+  function setMode(mode){
+    appMode=mode==='edit'?'edit':'preview';
+    screen.classList.toggle('is-editing',appMode==='edit');
+    screen.classList.toggle('is-preview',appMode==='preview');
+    var pageTitle=document.getElementById('pageTitle');
+    var pageSubtitle=document.getElementById('pageSubtitle');
+    var editModeBadge=document.getElementById('editModeBadge');
+    if(pageTitle)pageTitle.textContent=appMode==='edit'?'编辑店铺资料':'店铺基本信息';
+    if(pageSubtitle)pageSubtitle.hidden=appMode!=='edit';
+    if(editModeBadge)editModeBadge.hidden=appMode!=='edit';
+    var action=document.querySelector('[data-mode-action]');
+    var repeatEditAction=document.getElementById('repeatEditAction');
+    screen.classList.toggle('has-initial-edit',!!data.initialEditCompleted);
+    if(repeatEditAction)repeatEditAction.hidden=appMode!=='preview'||!data.initialEditCompleted;
+    if(action){
+      action.hidden=appMode==='preview'&&!!data.initialEditCompleted;
+      action.textContent=appMode==='edit'?'保存并返回预览':'编辑店铺资料　→';
+      action.setAttribute('aria-label',appMode==='edit'?'保存店铺资料并返回预览':'编辑店铺资料');
+    }
+    var map=document.querySelector('.map[data-address-picker]');
+    if(map){
+      map.setAttribute('role',appMode==='edit'?'button':'img');
+      map.setAttribute('aria-label',appMode==='edit'?'点击地图选择门店位置':'门店位置地图示意');
+      if(appMode==='edit')map.setAttribute('tabindex','0');else map.removeAttribute('tabindex');
+    }
+    if(contentArea)contentArea.scrollTop=0;
+  }
+  function render(){
+    document.querySelectorAll('[data-profile-field]').forEach(function(input){
+      var key=input.getAttribute('data-profile-field');
+      input.value=data[key]||'';
+    });
+    document.querySelectorAll('[data-preview-field]').forEach(function(value){
+      var key=value.getAttribute('data-preview-field');
+      value.textContent=data[key]||'';
+    });
+    var descriptionCount=document.getElementById('descriptionCount');
+    if(descriptionCount)descriptionCount.textContent=String((data.description||'').length);
+    renderStaffPreview();
+    var staffActionText=document.getElementById('staffActionText');
+    if(staffActionText)staffActionText.textContent='添加';
+    var photo=document.getElementById('storePhoto');
+    photo.src=data.photo;
+    photo.classList.toggle('user-photo',!!data.userPhoto);
+    var previewPhoto=document.getElementById('previewStoreLogo');
+    if(previewPhoto){previewPhoto.src=data.photo;previewPhoto.classList.toggle('user-photo',!!data.userPhoto);}
+  }
+  function esc(value){
+    return String(value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]});
+  }
+  function field(label,key,value,placeholder,type){
+    return '<label class="field"><span class="field-label">'+label+'</span><input class="control" data-field="'+key+'" type="'+(type||'text')+'" value="'+esc(value)+'" placeholder="'+placeholder+'"></label>';
+  }
+  function actions(primary){
+    return '<button type="button" class="action-button" data-cancel>取消</button><button type="button" class="action-button primary" data-save>'+primary+'</button>';
+  }
+  function renderStaffPreview(){
+    var host=document.getElementById('staffPreview');
+    if(!host)return;
+    if(!data.staff||!data.staff.length){
+      host.innerHTML='<div class="staff-empty">暂无设置</div>';
+      return;
+    }
+    host.innerHTML='<div class="staff-list">'+data.staff.map(function(person,index){
+      return '<div class="staff-row"><span class="staff-role">'+esc(person.role||'')+'</span><span class="staff-row-copy"><b>'+esc(person.name||'未填写姓名')+'</b><small>'+esc(person.phone||'')+'</small></span><span class="staff-row-actions"><button class="staff-row-edit" type="button" data-edit-staff="'+index+'" aria-label="编辑'+esc(person.role||'店员')+'联系方式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>编辑</button><button class="staff-row-delete" type="button" data-delete-staff="'+index+'" aria-label="删除'+esc(person.role||'店员')+'联系方式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>删除</button></span></div>';
+    }).join('')+'</div>';
+  }
+  function openStaffEditor(index){
+    activeEditor='staff';
+    activeStaffIndex=index;
+    draftPhoto='';
+    var person=index>=0&&data.staff[index]?data.staff[index]:{role:'',name:'',phone:''};
+    dialogTitle.textContent=index>=0?'修改店员信息':'添加店员';
+    dialogContent.innerHTML=''+field('职务','staffRole',person.role||'','例如：美容师、负责人、化妆师')+field('姓名（选填）','staffName',person.name||'','请输入姓名')+field('联系电话','staffPhone',person.phone||'','请输入手机号或座机','tel');
+    dialogActions.innerHTML=actions(index>=0?'保存修改':'添加人员');
+    showDialog();
+    var first=dialogContent.querySelector('input');
+    if(first)first.focus();
+  }
+  function openStaffDeleteConfirm(index){
+    var person=data.staff[index];
+    if(!person)return;
+    activeEditor='staff-delete';
+    activeStaffIndex=index;
+    dialogTitle.textContent='删除店员';
+    dialogContent.innerHTML='<p class="dialog-message">确定删除“'+esc(person.name||person.role||'这位店员')+'”的联系方式吗？</p>';
+    dialogActions.innerHTML='<button type="button" class="action-button" data-cancel>取消</button><button type="button" class="action-button danger" data-delete-staff-confirm>确认删除</button>';
+    showDialog();
+  }
+  function openAddressPicker(){
+    activeEditor='address-picker';
+    var regionInput=document.querySelector('[data-profile-field="region"]');
+    var addressInput=document.querySelector('[data-profile-field="address"]');
+    var region=regionInput?regionInput.value.trim():'';
+    var address=addressInput?addressInput.value.trim():'';
+    var map=document.querySelector('.map[data-address-picker]');
+    var mapClone=map?map.cloneNode(true):null;
+    if(mapClone){mapClone.removeAttribute('data-address-picker');mapClone.removeAttribute('tabindex');mapClone.setAttribute('role','img');mapClone.setAttribute('aria-label','地图位置示意')}
+    dialogTitle.textContent='选择门店位置';
+    dialogContent.innerHTML='<p class="location-search-label">'+esc(region||'请先填写所在区域')+' · 搜索门店、街道或门牌号</p><input class="control location-search" id="locationSearch" aria-label="搜索门店位置" placeholder="请输入详细地址" value="'+esc(address)+'"><div class="location-map-frame">'+(mapClone?mapClone.outerHTML:'')+'</div>'+(address?'<button class="location-suggestion" type="button" data-use-address="'+esc(address)+'"><span><small>当前填写的地址</small><b>'+esc(address)+'</b></span><em>使用此地址</em></button>':'')+'<p class="location-tip">这是原型中的位置示意。输入或选择地址后，点击“应用位置”，最后仍需点击页面底部保存。</p>';
+    dialogActions.innerHTML='<button type="button" class="action-button" data-cancel>取消</button><button type="button" class="action-button primary" data-apply-address>应用位置</button>';
+    showDialog();
+    var search=dialogContent.querySelector('#locationSearch');
+    if(search){search.focus();search.select()}
+  }
+  function useSuggestedAddress(button){
+    var search=dialogContent.querySelector('#locationSearch');
+    if(search){search.value=button.getAttribute('data-use-address')||'';search.focus()}
+  }
+  function applyPickedAddress(){
+    var search=dialogContent.querySelector('#locationSearch');
+    var value=search?search.value.trim():'';
+    if(!value){showToast('请输入或选择详细地址');if(search)search.focus();return}
+    var addressInput=document.querySelector('[data-profile-field="address"]');
+    if(addressInput)addressInput.value=value;
+    closeDialog();
+    showToast('门店地址已更新，点击底部保存提交');
+  }
+  function deleteStaff(){
+    if(activeStaffIndex<0||!data.staff[activeStaffIndex])return;
+    data.staff.splice(activeStaffIndex,1);
+    renderStaffPreview();
+    closeDialog();
+    showToast('店员已移除，保存后生效');
+  }
+  function openEditor(key){
+    activeEditor=key;
+    draftPhoto='';
+    var title='',content='',primary='保存修改';
+    if(key==='storeName'){
+      title='修改店铺名称';
+      content=field('店铺名称','storeName',data.storeName,'请输入店铺名称');
+    }else if(key==='contact'){
+      title='修改店铺联系人';
+      content=field('店铺联系人','contact',data.contact,'请输入联系人姓名');
+    }else if(key==='phone'){
+      title='修改联系电话';
+      content=field('联系电话','phone',data.phone,'请输入联系电话','tel');
+    }else if(key==='photo'){
+      title='更换店铺Logo';
+      content='<div class="photo-editor"><div class="photo-wrap"><img id="draftPhotoPreview" class="'+(data.userPhoto?'user-photo':'')+'" src="'+esc(data.photo)+'" alt="当前门头照片"></div><div><label class="upload-button">选择图片<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"></label><small class="upload-hint">支持 JPG、PNG、WebP 图片，建议使用门店实景照片。</small></div></div>';
+    }else if(key==='address'){
+      title='修改门店地址';
+      content=field('所在区域','region',data.region,'例如：省 · 市 · 区')+field('详细地址','address',data.address,'请输入街道、门牌号')+'<svg class="map address-map" viewBox="0 0 380 150" role="img" aria-label="地图位置示意"><rect width="380" height="150" fill="#edf0ef"/><path d="M0 18h100l22 28h60l18-24h180M-8 74h94l25 26h100l22-21h153M8 140l56-56 44-15 51-56M235 0l-17 36 17 35-14 35 25 44M328 -5l-25 40 17 33-26 33 20 50" fill="none" stroke="#fff" stroke-width="9"/><path d="M-10 132c48-26 95-12 133-37s60-44 100-33 77 24 167-12" fill="none" stroke="#b9def1" stroke-width="12"/><circle cx="192" cy="53" r="12" fill="#2686c7" opacity=".2"/><circle cx="192" cy="53" r="6" fill="#2686c7"/><text x="17" y="23" font-size="9" fill="#617782">位置示意</text></svg>';
+    }else if(key==='description'){
+      title='修改店铺介绍';
+      content='<label class="field"><span class="field-label">店铺介绍</span><textarea class="control" data-field="description" maxlength="500" placeholder="介绍店铺特色、服务或主营商品">'+esc(data.description)+'</textarea></label><p class="help-text">向顾客介绍店铺特色，最多 500 字。</p>';
+    }else if(key==='staff'){
+      title='店员联系方式';
+      primary='保存人员信息';
+      staffDraft=(data.staff||[]).map(function(person){return {role:person.role||'',name:person.name||'',phone:person.phone||''};});
+      content='<p class="staff-editor-note">选填。职务由你自定义，例如美容师、负责人、化妆师；可添加多位店员和联系电话。</p><div id="staffEditorRows">'+staffEditorRows(staffDraft)+'</div><button type="button" class="staff-add-button" data-add-staff><span aria-hidden="true">＋</span>添加一位</button>';    }else if(key==='help'){
+      title='资料说明';
+      content='<p class="dialog-message">这里展示顾客可见的店铺基本资料。点击某一项旁边的“修改”，只编辑这一项；保存后会回到资料预览。</p>';
+      primary='知道了';
+      dialogTitle.textContent=title;
+      dialogContent.innerHTML=content;
+      dialogActions.innerHTML='<button type="button" class="action-button" data-cancel>关闭</button><button type="button" class="action-button primary" data-cancel>知道了</button>';
+      showDialog();
+      return;
+    }
+    dialogTitle.textContent=title;
+    dialogContent.innerHTML=content;
+    dialogActions.innerHTML=actions(primary);
+    showDialog();
+    var first=dialogContent.querySelector('input:not([type=file]),textarea,select');
+    if(first)first.focus();
+  }
+  function showDialog(){overlay.hidden=false;document.body.style.overflow='hidden';}
+  function closeDialog(){overlay.hidden=true;document.body.style.overflow='';activeEditor='';draftPhoto='';activeStaffIndex=-1;}
+  function showToast(message){
+    toast.textContent=message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+  function saveEditor(){
+    if(activeEditor==='staff'){
+      var role=dialogContent.querySelector('[data-field="staffRole"]').value.trim();
+      var name=dialogContent.querySelector('[data-field="staffName"]').value.trim();
+      var phone=dialogContent.querySelector('[data-field="staffPhone"]').value.trim();
+      if(!role){showToast('请填写职务');dialogContent.querySelector('[data-field="staffRole"]').focus();return}
+      if(!phone){showToast('请填写联系电话');dialogContent.querySelector('[data-field="staffPhone"]').focus();return}
+      var staffEntry={role:role,name:name,phone:phone};
+      if(activeStaffIndex>=0&&data.staff[activeStaffIndex])data.staff[activeStaffIndex]=staffEntry;
+      else data.staff.push(staffEntry);
+      renderStaffPreview();
+      closeDialog();
+      showToast('店员信息已暂存，保存后生效');
+      return;
+    }else if(activeEditor==='storeName'||activeEditor==='contact'||activeEditor==='phone'||activeEditor==='address'||activeEditor==='description'){
+      var input=dialogContent.querySelector('[data-field="'+activeEditor+'"]');
+      if(activeEditor==='address'){
+        var region=dialogContent.querySelector('[data-field="region"]').value.trim();
+        var address=dialogContent.querySelector('[data-field="address"]').value.trim();
+        if(!region||!address){showToast('请填写完整的门店地址');return}
+        data.region=region;
+        data.address=address;
+      }else{
+        var value=input.value.trim();
+        if(!value){showToast('内容不能为空');input.focus();return}
+        data[activeEditor]=value;
+      }
+    }else if(activeEditor==='photo'&&draftPhoto){
+      data.photo=draftPhoto;
+      data.userPhoto=true;
+    }
+    persist();
+    render();
+    closeDialog();
+    showToast('资料已保存');
+  }
+  function saveProfile(){
+    var fields={};
+    document.querySelectorAll('[data-profile-field]').forEach(function(input){fields[input.getAttribute('data-profile-field')]=input.value.trim()});
+    var required=[['storeName','请填写店铺名称'],['phone','请填写联系电话'],['region','请填写所在区域'],['address','请填写详细地址']];
+    for(var i=0;i<required.length;i++){
+      var key=required[i][0];
+      if(!fields[key]){
+        showToast(required[i][1]);
+        var target=document.querySelector('[data-profile-field="'+key+'"]');
+        if(target)target.focus();
+        return;
+      }
+    }
+    Object.keys(fields).forEach(function(key){data[key]=fields[key]});
+    if(draftPhoto){data.photo=draftPhoto;data.userPhoto=true;draftPhoto=''}
+    var wasInitialEditCompleted=data.initialEditCompleted;
+    data.initialEditCompleted=true;
+    if(!persist()){data.initialEditCompleted=wasInitialEditCompleted;showToast('浏览器暂未保存本地记录');return}
+    render();
+    setMode('preview');
+    showToast('店铺资料已保存');
+  }
+  document.addEventListener('click',function(event){
+    if(event.target.closest('[data-repeat-edit]')){
+      if(appMode==='preview'){setMode('edit');showToast('已进入店铺编辑');}
+      return;
+    }
+    if(event.target.closest('[data-mode-action]')){
+      if(appMode==='preview'){setMode('edit');showToast('已进入店铺编辑');}
+      else saveProfile();
+      return;
+    }
+    if(event.target.closest('[data-photo-trigger]')){document.getElementById('photoFile').click();return}
+    if(event.target.closest('[data-address-picker]')){if(appMode==='edit')openAddressPicker();return}
+    var useAddress=event.target.closest('[data-use-address]');
+    if(useAddress){useSuggestedAddress(useAddress);return}
+    if(event.target.closest('[data-apply-address]')){applyPickedAddress();return}
+    var staffDelete=event.target.closest('[data-delete-staff]');
+    if(staffDelete){openStaffDeleteConfirm(Number(staffDelete.getAttribute('data-delete-staff')));return}
+    var staffEdit=event.target.closest('[data-edit-staff]');
+    if(staffEdit){openStaffEditor(Number(staffEdit.getAttribute('data-edit-staff')));return}
+    if(event.target.closest('[data-add-staff]')){openStaffEditor(-1);return}
+    var edit=event.target.closest('[data-edit]');
+    if(edit){openEditor(edit.getAttribute('data-edit'));return}
+    if(event.target.closest('[data-more]')){openEditor('help');return}
+    if(event.target.closest('[data-back]')){if(new URLSearchParams(window.location.search).get('embedded')==='1'){window.parent.postMessage('store-profile-return',window.location.origin);return}showToast('已在店铺资料编辑页');return}
+    if(event.target.closest('[data-cancel]')){closeDialog();return}
+    if(event.target.closest('[data-delete-staff-confirm]')){deleteStaff();return}
+    if(event.target.closest('[data-save]')){if(activeEditor==='help'){closeDialog();return}saveEditor();return}
+    if(event.target===overlay){closeDialog()}
+  });
+  document.addEventListener('change',function(event){
+    if(event.target.id==='photoFile'&&event.target.files&&event.target.files[0]){
+      var file=event.target.files[0];
+      if(file.size>5*1024*1024){showToast('图片不能超过 5 MB');event.target.value='';return}
+      if(!/^image\/(jpeg|png|webp)$/.test(file.type)){showToast('请选择 JPG、PNG 或 WebP 图片');event.target.value='';return}
+      var reader=new FileReader();
+      reader.onload=function(){draftPhoto=String(reader.result||'');data.photo=draftPhoto;data.userPhoto=true;var preview=document.getElementById('storePhoto');if(preview){preview.src=draftPhoto;preview.classList.add('user-photo')}showToast('Logo已更新，点击底部保存后生效')};
+      reader.readAsDataURL(file);
+    }
+  });
+  document.addEventListener('input',function(event){
+    if(event.target.matches('[data-profile-field="description"]')){
+      var counter=document.getElementById('descriptionCount');
+      if(counter)counter.textContent=String(event.target.value.length);
+    }
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&!overlay.hidden)closeDialog();
+    if((event.key==='Enter'||event.key===' ')&&event.target.matches('.map[data-address-picker][role="button"]')){event.preventDefault();openAddressPicker();return}
+    if(event.key==='Enter'&&!overlay.hidden&&event.target.matches('input')){event.preventDefault();if(activeEditor==='address-picker')applyPickedAddress();else saveEditor()}
+  });
+  render();
+  setMode('preview');
+})();
+</script>
+</body>
+</html>

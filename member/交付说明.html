@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妮采抽奖记录 · 交付说明 v37</title>
+<style>
+  :root{
+    --bg:#fdf7f8;
+    --card:#ffffff;
+    --ink:#241a1e;
+    --ink-2:#6a5a60;
+    --ink-3:#a89aa0;
+    --line:#f2e2e6;
+    --line-soft:#faf1f3;
+    --pink-900:#4a1f2a;
+    --pink-700:#b03f56;
+    --pink-600:#c74d66;
+    --pink-500:#d9566f;
+    --pink-100:#fdeef1;
+    --pink-50:#fef7f9;
+    --yellow:#f7bd1c;
+    --yellow-bg:#fffaea;
+    --yellow-ink:#c07c05;
+    --red:#f52a42;
+    --red-bg:#fff0f2;
+    --red-ink:#d8112a;
+    --purple:#8b76a8;
+    --purple-bg:#f7f4fa;
+    --purple-ink:#5f4b78;
+    --gray:#aebdc2;
+    --gray-bg:#f6f9fa;
+    --gray-ink:#5d6d73;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size:14px;
+    line-height:1.72;
+  }
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+  header.top{
+    padding:56px 0 30px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:36px;
+  }
+  .kicker{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--pink-700);
+    background:var(--pink-100);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:16px;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:32px;
+    line-height:1.28;
+    letter-spacing:-.01em;
+    color:var(--pink-900);
+  }
+  .lede{
+    margin:0;
+    max-width:62ch;
+    font-size:14.5px;
+    color:var(--ink-2);
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    margin-top:20px;
+    font-size:12.5px;
+    color:var(--ink-3);
+  }
+  .meta b{ color:var(--ink-2); font-weight:600; }
+
+  .layout{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  nav.toc{
+    position:sticky;
+    top:28px;
+    font-size:12.5px;
+  }
+  nav.toc p{
+    margin:0 0 10px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.12em;
+    color:var(--ink-3);
+  }
+  nav.toc a{
+    display:block;
+    padding:5px 0 5px 12px;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-left:2px solid transparent;
+  }
+  nav.toc a:hover{
+    color:var(--pink-700);
+    border-left-color:var(--pink-300,#f0b8c4);
+    background:var(--pink-50);
+  }
+
+  section{ margin-bottom:46px; scroll-margin-top:24px; }
+  h2{
+    margin:0 0 6px;
+    font-size:19px;
+    letter-spacing:-.005em;
+    color:var(--pink-900);
+  }
+  h2 .num{
+    display:inline-block;
+    min-width:24px;
+    color:var(--pink-500);
+    font-variant-numeric:tabular-nums;
+  }
+  .sub{
+    margin:0 0 18px;
+    font-size:12.5px;
+    color:var(--ink-3);
+  }
+  h3{
+    margin:26px 0 8px;
+    font-size:14px;
+    color:var(--pink-700);
+  }
+  p{ margin:0 0 12px; }
+  ul,ol{ margin:0 0 14px; padding-left:20px; }
+  li{ margin-bottom:5px; }
+  li::marker{ color:var(--pink-500); }
+  code{
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:12.5px;
+    background:var(--pink-50);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1px 5px;
+    color:var(--pink-700);
+  }
+  strong{ font-weight:600; }
+
+  .box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin:14px 0;
+  }
+  .box.note{
+    background:var(--pink-50);
+    border-color:#f8dae1;
+  }
+  .box.warn{
+    background:#fffaf0;
+    border-color:#f6e4bd;
+  }
+  .box p:last-child,
+  .box ul:last-child,
+  .box ol:last-child{ margin-bottom:0; }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0 6px;
+    font-size:12.5px;
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  th,td{
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+  }
+  th{
+    background:var(--pink-50);
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--pink-700);
+    white-space:nowrap;
+  }
+  tr:last-child td{ border-bottom:0; }
+  td code{ font-size:11.5px; }
+
+  .swatches{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+    gap:10px;
+    margin:14px 0;
+  }
+  .sw{
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .sw .chip{ height:46px; }
+  .sw .txt{ padding:8px 10px; font-size:11px; line-height:1.55; }
+  .sw .txt b{ display:block; font-size:12px; color:var(--ink); }
+  .sw .txt span{ color:var(--ink-3); font-family:ui-monospace, Menlo, monospace; }
+
+  .state-demo{
+    display:inline-flex;
+    align-items:center;
+    gap:3.5px;
+    height:24px;
+    padding:0 10px 0 8px;
+    border:2px solid;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .sd-review{ border-color:var(--yellow); background:var(--yellow-bg); color:var(--yellow-ink); }
+  .sd-audited{ border-color:var(--red); background:var(--red-bg); color:var(--red-ink); }
+  .sd-rejected{ border-color:var(--purple); background:var(--purple-bg); color:var(--purple-ink); }
+  .sd-dead{ border-color:var(--gray); background:var(--gray-bg); color:var(--gray-ink); }
+
+  .due{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:8px 0;
+    padding:8px 10px;
+    border-radius:9px;
+    background:var(--pink-100);
+    border:1px solid #f8dae1;
+    font-size:11px;
+    font-weight:700;
+    color:#c02b44;
+    max-width:340px;
+  }
+  .due .l{ margin-left:auto; padding-left:8px; font-weight:600; color:#d4637a; }
+
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    margin:14px 0;
+  }
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:12px;
+    color:var(--ink-2);
+  }
+  .step b{
+    display:block;
+    font-size:12.5px;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .step em{
+    font-style:normal;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--pink-500);
+  }
+
+  .two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:11.5px;
+    color:var(--ink-3);
+  }
+
+  @media (max-width:860px){
+    .layout{ grid-template-columns:1fr; gap:0; }
+    nav.toc{ position:static; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    nav.toc a{ display:inline-block; padding:4px 10px 4px 0; border-left:0; }
+    .two{ grid-template-columns:1fr; }
+    h1{ font-size:25px; }
+    .wrap{ padding:0 18px 60px; }
+    table{ font-size:12px; }
+    th,td{ padding:8px 9px; }
+  }
+
+  @media print{
+    body{ background:#fff; font-size:11.5pt; }
+    nav.toc{ display:none; }
+    .layout{ grid-template-columns:1fr; }
+    section{ break-inside:avoid; margin-bottom:26px; }
+    .box,table,.step{ break-inside:avoid; }
+    a{ color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker">交付说明 · v37</span>
+    <h1>妮采抽奖记录 · 页面说明与设计规范</h1>
+    <p class="lede">这是一份给产品、设计和开发看的说明文档，配合 <code>index.html</code> 一起交付。它讲清楚这个页面有哪些状态、每种状态怎么显示、颜色和字号怎么定的、数据字段是什么，方便直接落到 Axure / Figma 或前端实现。</p>
+    <div class="meta">
+      <span><b>页面类型</b> 移动端 H5 · 可落小程序</span>
+      <span><b>状态数</b> 4 种</span>
+      <span><b>版本</b> v37</span>
+      <span><b>线上地址</b> wycrqmkcnq.page.coze.site</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <nav class="toc">
+      <p>目录</p>
+      <a href="#s1">01 页面结构</a>
+      <a href="#s2">02 四种状态</a>
+      <a href="#s3">03 审核截止提示</a>
+      <a href="#s4">04 筛选与搜索</a>
+      <a href="#s5">05 交互清单</a>
+      <a href="#s6">06 视觉规范</a>
+      <a href="#s7">07 数据字段</a>
+      <a href="#s8">08 落地建议</a>
+      <a href="#s9">09 小程序落地</a>
+      <a href="#s10">10 本次改动</a>
+    </nav>
+
+    <main>
+
+      <section id="s1">
+        <h2><span class="num">01</span>页面结构</h2>
+        <p class="sub">三个页面，一套配色：首页 → 我的抽奖记录 → 记录详情。</p>
+
+        <div class="box note">
+          <p><strong>交付文件怎么用：</strong><code>index.html</code> 是完整 Demo，首页和「我的抽奖记录」在同一个文件里用显示切换（演示环境不支持跨文件跳转，合并后点哪都不会白屏、不会 404）；<code>lottery.html</code> 是「我的抽奖记录」的独立版，方便单独查看或拆给开发。两个文件都自带数据、图片内嵌，双击即可打开，不需要联网。</p>
+        </div>
+
+        <h3>首页</h3>
+        <div class="flow">
+          <div class="step"><em>HERO</em><b>会员头卡</b>会员信息与积分展示</div>
+          <div class="step"><em>BANNER</em><b>轮播 + 公告条</b>活动 banner 与滚动公告</div>
+          <div class="step"><em>GRID</em><b>九宫格入口</b>14 项功能入口，「我的抽奖记录」是其中之一</div>
+          <div class="step"><em>GIFT</em><b>礼品大卡</b>主推奖品展示</div>
+          <div class="step"><em>RECO</em><b>精选推荐</b>商品列表</div>
+          <div class="step"><em>TABBAR</em><b>底部导航</b>五个 Tab</div>
+        </div>
+        <p>首页只做承载，视觉语言（背景色、卡片、圆角、字重）与抽奖记录页完全同源，共用一套 CSS 变量。除「我的抽奖记录」外的入口都是占位，点击提示「该页面尚未制作」。</p>
+
+        <h3>我的抽奖记录（列表页）</h3>
+        <div class="flow">
+          <div class="step"><em>TOP</em><b>顶部标题栏</b>返回、页面标题「我的抽奖记录」、右侧「规则说明」入口</div>
+          <div class="step"><em>SEARCH</em><b>搜索框</b>按奖品名、活动名或编码搜索</div>
+          <div class="step"><em>TABS</em><b>状态筛选</b>全部 / 待核销 / 已审核 / 已拒绝 / 已失效</div>
+          <div class="step"><em>DATE</em><b>时间筛选</b>已选日期、清除、按年 / 按月 / 按日</div>
+          <div class="step"><em>LIST</em><b>记录卡片</b>编码 + 状态、商品、价格、审核截止、积分与领取次数、订单信息、操作按钮</div>
+        </div>
+
+        <h3>详情页</h3>
+        <p>不是弹层，是整页切换，返回键回到列表。页面按语义分成三段，段与段之间留 8px 露出背景色，形成分节而不是一张卡片：</p>
+        <div class="flow">
+          <div class="step"><em>SECTION 1</em><b>奖品</b>编码与状态、商品图、名称、价格、描述、本次积分 / 领取次数</div>
+          <div class="step"><em>SECTION 2</em><b>订单信息</b>活动名称、下单时间、领取时间、领奖门店、店铺地址、联系人、联系电话</div>
+          <div class="step"><em>SECTION 3</em><b>操作</b>分享好友、导航到店</div>
+          <div class="step"><em>FOOTER</em><b>页脚说明</b>领取规则、资格要求、核销方式</div>
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2><span class="num">02</span>四种状态</h2>
+        <p class="sub">状态决定卡片上的标签、领取时间怎么显示、以及有没有审核截止提示。</p>
+
+        <table>
+          <thead>
+            <tr><th>状态</th><th>含义</th><th>触发方式</th><th>领取时间显示</th><th>审核截止</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="state-demo sd-review">待核销</span></td>
+              <td>用户中奖并提交，等待商户审核</td>
+              <td>用户中奖后自动进入</td>
+              <td>显示可领取区间，如 <code>2026-12-05 至 2026-12-08</code></td>
+              <td><strong>显示</strong></td>
+            </tr>
+            <tr>
+              <td><span class="state-demo sd-audited">已审核</span></td>
+              <td>商户审核通过，用户已到店领取</td>
+              <td>商户端审核通过 + 店员核销</td>
+              <td>显示领取时间，后跟「已领取」标记</td>
+              <td>不显示</td>
+            </tr>
+            <tr>
+              <td><span class="state-demo sd-rejected">已拒绝</span></td>
+              <td>商户审核不通过，不予发放奖品</td>
+              <td>商户端审核时直接拒绝</td>
+              <td>显示「审核未通过」</td>
+              <td>不显示</td>
+            </tr>
+            <tr>
+              <td><span class="state-demo sd-dead">已失效</span></td>
+              <td>审核通过但超过领取期未到店</td>
+              <td>超过领取截止时间自动流转</td>
+              <td>显示「超期未领取」</td>
+              <td>不显示</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box note">
+          <p><strong>「已拒绝」和「已失效」的区别要守住。</strong>已拒绝是商户主动拒绝（审核环节终止），已失效是商户已通过但用户自己没来领（领取环节终止）。两者对用户的话术完全不同：前者是「审核未通过」，后者是「超期未领取」，不能混用。</p>
+        </div>
+
+        <h3>状态流转</h3>
+        <ol>
+          <li>用户中奖 → <strong>待核销</strong></li>
+          <li>商户审核通过 → 用户可到店，状态保持待核销直到核销</li>
+          <li>商户审核拒绝 → <strong>已拒绝</strong>（流程终止）</li>
+          <li>核销完成 → <strong>已审核</strong></li>
+          <li>审核通过但超过领取截止 → <strong>已失效</strong>（流程终止）</li>
+        </ol>
+      </section>
+
+      <section id="s3">
+        <h2><span class="num">03</span>审核截止提示</h2>
+        <p class="sub">只在「待核销」出现，是催用户去领奖的主要抓手。</p>
+
+        <p>位置固定在<strong>价格下方、商品描述上方</strong>，做成横贯卡片宽度的浅粉提示条，左侧时钟图标 + 截止时间，右侧自动计算剩余天数。</p>
+
+        <div class="due">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.2 1.9"/></svg>
+          <span>审核截止 2026-12-02 23:59</span>
+          <span class="l">还剩 3 天</span>
+        </div>
+
+        <ul>
+          <li>剩余天数按当前时间实时计算，不是写死的文案。</li>
+          <li>当天到期显示「今日截止」，已过期则不显示右侧天数。</li>
+          <li>其余三种状态（已审核 / 已拒绝 / 已失效）都不显示这条，避免已经领完的人还被催。</li>
+          <li>详情页用同一个组件，样式一致。</li>
+        </ul>
+
+        <div class="box warn">
+          <p><strong>一个待确认的产品问题：</strong>「审核截止」是商户处理审核的期限，对用户来说真正该催的是「领取截止」。如果目标是让用户尽快到店，这里换成领取截止日 + 剩余天数，转化逻辑会更直接。当前按你的要求先展示审核截止。</p>
+        </div>
+      </section>
+
+      <section id="s4">
+        <h2><span class="num">04</span>筛选与搜索</h2>
+        <p class="sub">状态筛选和日期筛选可以叠加。</p>
+
+        <h3>状态筛选（Tab）</h3>
+        <p>五个 Tab 横向排列：全部、待核销、已审核、已拒绝、已失效。选中态为白底 + 玫红加粗字，未选中为透明底 + 灰粉字。切换后列表实时过滤，顶部「订单数量」同步更新。</p>
+
+        <h3>日期筛选（三档）</h3>
+        <table>
+          <thead><tr><th>档位</th><th>选择器</th><th>存值格式</th><th>匹配规则</th></tr></thead>
+          <tbody>
+            <tr><td>按年</td><td>单列年份（近 6 年）</td><td><code>2026</code></td><td>下单时间前 4 位相等</td></tr>
+            <tr><td>按月</td><td>年 + 月 两列</td><td><code>2026-11</code></td><td>下单时间前 7 位相等</td></tr>
+            <tr><td>按日</td><td>年 + 月 + 日 三列</td><td><code>2026-11-17</code></td><td>下单日期完全相等</td></tr>
+          </tbody>
+        </table>
+        <p>已选日期以文字回填到筛选行，右侧有清除按钮。切换档位时滚轮自动定位到当前已选值。</p>
+      </section>
+
+      <section id="s5">
+        <h2><span class="num">05</span>交互清单</h2>
+        <p class="sub">Demo 里所有可点的东西，以及点了之后发生什么。</p>
+
+        <table>
+          <thead><tr><th>触发</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>点击卡片（非按钮区域）</td><td>进入详情页</td></tr>
+            <tr><td>点击编码</td><td>复制编码到剪贴板，Toast 提示</td></tr>
+            <tr><td>点击「分享好友」</td><td>Toast 提示分享链接已复制</td></tr>
+            <tr><td>点击首页「我的抽奖记录」</td><td>进入抽奖记录列表页，滚动回到顶部</td></tr>
+            <tr><td>点击产品行右侧「更多详情 ›」</td><td>进入详情页，与整卡点击等价</td></tr>
+            <tr><td>点击「导航到店」</td><td>弹出门店弹窗：店名、地址、联系人、电话、营业时间、打开地图导航（内容跟随当前记录）</td></tr>
+            <tr><td>待核销状态点「导航到店」</td><td>弹窗内出现提示条：审核通过后才能领取</td></tr>
+            <tr><td>已拒绝状态点「导航到店」</td><td>弹窗内出现红色提示条：该记录审核未通过，无法领取奖品</td></tr>
+            <tr><td>点击「规则说明」</td><td>弹出领取须知，含四条状态说明</td></tr>
+            <tr><td>详情页返回</td><td>回到列表，保留原有筛选条件；列表页返回则回到首页</td></tr>
+            <tr><td>右下角演示按钮</td><td>演示控制面板，可模拟审核通过 / 拒绝 / 超期 / 重置（仅 Demo 用）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="box">
+          <p><strong>演示控制面板</strong>是给演示场景用的，正式环境必须移除。它可以让同一条记录在四种状态间流转，方便现场讲解状态差异。</p>
+        </div>
+      </section>
+
+      <section id="s6">
+        <h2><span class="num">06</span>视觉规范</h2>
+        <p class="sub">全站颜色由一组 CSS 变量控制，改一处全站生效。</p>
+
+        <h3>页面与中性色</h3>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#fce4ea"></div><div class="txt"><b>页面背景</b><span>#fce4ea</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fffcfd;border-bottom:1px solid #f2e2e6"></div><div class="txt"><b>卡片底色</b><span>#fffcfd</span></div></div>
+          <div class="sw"><div class="chip" style="background:#ffffff;border-bottom:1px solid #f2e2e6"></div><div class="txt"><b>详情区块底色</b><span>#ffffff</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fdf3f5;border-bottom:1px solid #f2e2e6"></div><div class="txt"><b>页面浅底</b><span>#fdf3f5</span></div></div>
+          <div class="sw"><div class="chip" style="background:#241a1e"></div><div class="txt"><b>正文</b><span>#241a1e</span></div></div>
+          <div class="sw"><div class="chip" style="background:#6a5a60"></div><div class="txt"><b>次要文字</b><span>#6a5a60</span></div></div>
+          <div class="sw"><div class="chip" style="background:#a89aa0"></div><div class="txt"><b>弱化文字</b><span>#a89aa0</span></div></div>
+          <div class="sw"><div class="chip" style="background:#f5ebee"></div><div class="txt"><b>分割线</b><span>#f5ebee</span></div></div>
+        </div>
+
+        <h3>品牌与强调色</h3>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#b03f56"></div><div class="txt"><b>品牌深</b><span>#b03f56</span></div></div>
+          <div class="sw"><div class="chip" style="background:#c74d66"></div><div class="txt"><b>品牌主色</b><span>#c74d66</span></div></div>
+          <div class="sw"><div class="chip" style="background:#d9566f"></div><div class="txt"><b>品牌浅</b><span>#d9566f</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fdeef1"></div><div class="txt"><b>品牌浅底</b><span>#fdeef1</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fbf1e2"></div><div class="txt"><b>金色浅底</b><span>#fbf1e2</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fdf1c8"></div><div class="txt"><b>导航按钮底</b><span>#fdf1c8</span></div></div>
+        </div>
+
+        <h3>状态色</h3>
+        <p>四种状态统一遵循「浅底 + 2px 粗色描边 + 深色加粗字」的公式，保证一眼能分清。</p>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#fffaea;border-bottom:1px solid #f6e4bd"></div><div class="txt"><b>待核销</b><span>边 #f7bd1c / 底 #fffaea / 字 #c07c05</span></div></div>
+          <div class="sw"><div class="chip" style="background:#fff0f2;border-bottom:1px solid #f8d0d6"></div><div class="txt"><b>已审核</b><span>边 #f52a42 / 底 #fff0f2 / 字 #d8112a</span></div></div>
+          <div class="sw"><div class="chip" style="background:#f7f4fa;border-bottom:1px solid #e4dcee"></div><div class="txt"><b>已拒绝</b><span>边 #8b76a8 / 底 #f7f4fa / 字 #5f4b78</span></div></div>
+          <div class="sw"><div class="chip" style="background:#f6f9fa;border-bottom:1px solid #e2e8ea"></div><div class="txt"><b>已失效</b><span>边 #aebdc2 / 底 #f6f9fa / 字 #5d6d73</span></div></div>
+        </div>
+
+        <h3>字号与圆角</h3>
+        <table>
+          <thead><tr><th>元素</th><th>字号</th><th>字重</th></tr></thead>
+          <tbody>
+            <tr><td>商品名（列表）</td><td>16px</td><td>700</td></tr>
+            <tr><td>商品名（详情）</td><td>17px</td><td>700</td></tr>
+            <tr><td>更多详情入口</td><td>11.5px</td><td>400</td></tr>
+            <tr><td>到手价</td><td>16px / 详情 18px</td><td>700</td></tr>
+            <tr><td>状态标签</td><td>11.5px</td><td>700</td></tr>
+            <tr><td>信息行正文</td><td>12.5px / 详情 12.5px</td><td>400，加粗项 600</td></tr>
+            <tr><td>审核截止提示</td><td>11px / 详情 12px</td><td>700</td></tr>
+            <tr><td>商品描述</td><td>11px / 详情 12px</td><td>400</td></tr>
+            <tr><td>页脚说明</td><td>11.5px</td><td>400</td></tr>
+          </tbody>
+        </table>
+        <p>圆角：卡片 18px，内嵌色块 10–12px，状态标签全圆角 999px，按钮 10px。</p>
+      </section>
+
+      <section id="s7">
+        <h2><span class="num">07</span>数据字段</h2>
+        <p class="sub">一条记录需要后端返回的字段，也是 Figma / Axure 里做变量绑定的依据。</p>
+
+        <table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>number</td><td>记录唯一 ID</td></tr>
+            <tr><td><code>code</code></td><td>string</td><td>领取编码，可复制</td></tr>
+            <tr><td><code>state</code></td><td>enum</td><td><code>review</code> / <code>audited</code> / <code>rejected</code> / <code>dead</code></td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>奖品名称</td></tr>
+            <tr><td><code>desc</code></td><td>string</td><td>奖品描述</td></tr>
+            <tr><td><code>origin</code></td><td>number</td><td>原价，显示为划线价</td></tr>
+            <tr><td><code>tone</code></td><td>enum</td><td><code>blue</code> / <code>green</code>，决定商品插画配色</td></tr>
+            <tr><td><code>campaign</code></td><td>string</td><td>所属活动名称</td></tr>
+            <tr><td><code>points</code></td><td>number</td><td>本次消耗积分</td></tr>
+            <tr><td><code>claimTimes</code></td><td>number</td><td>累计领取次数</td></tr>
+            <tr><td><code>orderTime</code></td><td>string</td><td>下单时间，<code>YYYY-MM-DD HH:mm:ss</code></td></tr>
+            <tr><td><code>auditDue</code></td><td>string</td><td>审核截止时间，仅待核销状态展示</td></tr>
+            <tr><td><code>claimStart</code> / <code>claimEnd</code></td><td>string</td><td>可领取区间，待核销状态展示</td></tr>
+            <tr><td><code>claimedAt</code></td><td>string</td><td>实际领取时间，已审核状态展示</td></tr>
+            <tr><td><code>auditTime</code></td><td>string</td><td>商户审核通过时间</td></tr>
+            <tr><td><code>reason</code></td><td>string</td><td>拒绝原因，已拒绝状态展示</td></tr>
+            <tr><td><code>failAt</code></td><td>string</td><td>失效 / 拒绝发生时间</td></tr>
+            <tr><td><code>store</code> / <code>addr</code></td><td>string</td><td>领奖门店与地址</td></tr>
+            <tr><td><code>contact</code></td><td>string</td><td>门店联系人，含职务，如 <code>王莉 · 店长</code></td></tr>
+            <tr><td><code>phone</code></td><td>string</td><td>门店联系电话，详情页与门店弹窗共用</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s8">
+        <h2><span class="num">08</span>落地建议</h2>
+        <p class="sub">如果要在 Axure 或 Figma 里重建。</p>
+
+        <h3>画布</h3>
+        <p>宽度按 375pt 建，内容最大宽度 480，左右安全边距 14。顶部标题栏高度 48（不含状态栏），卡片内边距 13。</p>
+
+        <h3>状态怎么做成可切换</h3>
+        <p>把「状态标签 + 领取时间文案 + 审核截止提示」这三处做成同一组的状态变体，四个状态各一套。因为这三处是联动的，单独改某一件容易漏。</p>
+
+        <h3>颜色用变量而不是硬填</h3>
+        <p>本页所有颜色都从一组变量取值。在 Figma 里建同名 Color Styles，在 Axure 里用全局样式，后续调整粉色深浅只需要改一处。</p>
+
+        <div class="box note">
+          <p><strong>不要单独给某个元素改色。</strong>这次迭代里出现过两次问题：卡片内部残留灰绿色和粉色背景不协调、弹窗按钮还是旧品牌绿。根源都是某个元素被单独写死了一个颜色，没有跟着变量走。</p>
+        </div>
+      </section>
+
+      <section id="s9">
+        <h2><span class="num">09</span>小程序落地</h2>
+        <p class="sub">H5 demo 用来定视觉和交互，落到小程序时按页面拆分，样式和数据可以整套搬过去。</p>
+
+        <h3>页面怎么拆</h3>
+        <p>demo 里列表和详情是同一个 HTML 的两个视图，小程序里是两个独立页面，通过路由跳转：</p>
+        <table>
+          <thead><tr><th>demo 视图</th><th>小程序文件</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>列表页</td><td><code>pages/records/list</code></td><td>四个文件：.wxml / .wxss / .js / .json</td></tr>
+            <tr><td>详情页</td><td><code>pages/records/detail</code></td><td>同上，通过 <code>?id=</code> 接收记录 ID</td></tr>
+          </tbody>
+        </table>
+
+        <h3>建议拆出的组件</h3>
+        <table>
+          <thead><tr><th>组件</th><th>对应 demo 元素</th><th>为什么值得拆</th></tr></thead>
+          <tbody>
+            <tr><td><code>status-chip</code></td><td>卡片和详情页的状态标签</td><td>四套配色 + 图标，两页共用，改一处全生效</td></tr>
+            <tr><td><code>record-card</code></td><td>列表卡片</td><td>列表页唯一重复单元，含价格、审核截止、操作按钮</td></tr>
+            <tr><td><code>due-tip</code></td><td>审核截止提示条</td><td>只在待核销出现，含剩余天数计算，两页共用</td></tr>
+            <tr><td><code>store-sheet</code></td><td>领奖门店弹窗</td><td>底部弹层，含门店地址、导航按钮、不可领取提示</td></tr>
+            <tr><td><code>rules-modal</code></td><td>规则说明弹窗</td><td>纯文案，可做成静态组件</td></tr>
+          </tbody>
+        </table>
+
+        <h3>样式怎么搬</h3>
+        <p>本页所有颜色、圆角、字号都集中在 <code>:root</code> 的变量里，小程序支持 CSS 变量，直接写进 <code>app.wxss</code> 的 <code>page</code> 节点即可，无需逐个改色值。</p>
+        <div class="box">
+          <p><strong>尺寸换算：</strong>设计稿按 375 宽，<code>1px = 2rpx</code>。字号 11.5px → 23rpx，卡片内边距 13px → 26rpx，圆角 18px → 36rpx。</p>
+          <p><strong>1px 分割线：</strong>小程序里建议用 <code>1rpx</code> 或 <code>transform:scaleY(.5)</code> 的伪元素，直接写 1px 在高清屏上会偏粗。</p>
+        </div>
+
+        <h3>交互差异对照</h3>
+        <table>
+          <thead><tr><th>demo 里的行为</th><th>小程序对应实现</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>点击卡片进详情</td><td><code>wx.navigateTo({ url: '/pages/records/detail?id=' + id })</code></td><td>转场动画由系统提供，不要自己写</td></tr>
+            <tr><td>复制编码</td><td><code>wx.setClipboardData({ data: code })</code></td><td>成功后有系统 toast，不用自己再弹</td></tr>
+            <tr><td>分享好友</td><td><code>&lt;button open-type="share"&gt;</code> + <code>onShareAppMessage</code></td><td>普通 button 无法唤起分享</td></tr>
+            <tr><td>导航到店</td><td><code>wx.openLocation({ latitude, longitude, name, address })</code></td><td>需要门店经纬度，接口要补这两个字段</td></tr>
+            <tr><td>按日筛选</td><td><code>&lt;picker mode="date"&gt;</code></td><td>原生支持，最省事</td></tr>
+            <tr><td>按年 / 按月筛选</td><td><code>&lt;picker mode="multiSelector"&gt;</code> 或 <code>picker-view</code> 自绘</td><td>原生没有「年月」模式，要自己组列</td></tr>
+            <tr><td>弹窗</td><td><code>view</code> + 遮罩自绘，或 <code>wx.showModal</code></td><td>门店弹窗内容多，建议自绘</td></tr>
+            <tr><td>列表刷新</td><td><code>onPullDownRefresh</code> / <code>onReachBottom</code></td><td>demo 未做，小程序建议补上</td></tr>
+          </tbody>
+        </table>
+
+        <h3>数据对接</h3>
+        <p>字段定义见第 07 章，列表和详情用同一份数据结构。<code>state</code> 是枚举值，建议接口直接返回 <code>review / audited / rejected / dead</code> 四个值，前端只负责映射成中文标签和配色，不要在前端判断业务状态。</p>
+        <p>审核截止 <code>auditDue</code> 由商户端审核时限决定，建议由接口下发，前端只做展示和剩余天数计算，避免前后端算出不同的截止时间。</p>
+
+        <div class="box note">
+          <p><strong>一个容易踩的坑：</strong>小程序的页面跳转是真实的页面栈，返回时列表页不会重新初始化，筛选状态和滚动位置天然保留。所以不要在列表页 <code>onShow</code> 里无条件重新请求接口，否则用户从详情返回会被刷回顶部。</p>
+        </div>
+      </section>
+
+      <section id="s10">
+        <h2><span class="num">10</span>本次改动（v17 – v37）</h2>
+        <p class="sub">v16 是已上线的基线版本，以下是之后每一轮迭代的累计结果。</p>
+        <ol>
+          <li><strong>新增首页</strong>：会员头卡、轮播与公告、九宫格 14 项入口、礼品大卡、精选推荐、底部导航，与抽奖记录页共用同一套配色和变量。</li>
+          <li><strong>两页合并为单文件</strong>：首页与「我的抽奖记录」在同一个 <code>index.html</code> 内切换，避免演示环境跨文件跳转失败；另出 <code>lottery.html</code> 独立版。</li>
+          <li><strong>列表卡片改版</strong>：产品行右侧新增「更多详情 ›」入口，朝右箭头、与商品名齐顶；去掉卡片底部重复的「查看详情」按钮，整卡仍可点进详情。</li>
+          <li><strong>详情页补门店联系信息</strong>：订单信息新增「联系人」「联系电话」两行；「导航到店」弹窗同步展示联系人，地址与电话跟随当前记录，不再是写死的示例值。</li>
+          <li><strong>宽度统一</strong>：列表页与详情页在窄屏满宽、宽屏居中于 480，切换 Tab 不再出现宽度跳变。</li>
+          <li><strong>补齐内嵌页的 CSS 变量</strong>：抽奖记录页并入单文件后，订单信息区块、Tab 选中色、卡片圆角依赖的变量必须一并声明，否则会出现「区块背景变透明」这类问题。</li>
+          <li><strong>清理早期主题残留</strong>：日期选择弹框的年 / 月 / 日 Tab 从灰绿底改为页面主背景色，全站不再有旧品牌绿。</li>
+        </ol>
+      </section>
+
+      <footer>
+        <p>妮采抽奖记录 Demo · 交付说明 v37 · 配合 index.html / lottery.html 使用。文档本身可直接用浏览器打开，也可以用浏览器「打印 → 另存为 PDF」导出成 PDF 分发。</p>
+      </footer>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

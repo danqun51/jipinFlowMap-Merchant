@@ -1,0 +1,52 @@
+/* 活动二维码 / 转发（activity-link.js）—— 12-07 重做
+   入口：小号胶囊（二维码图标 + 字），半透明白底，放在活动头图上也不突兀
+   弹窗：一张「活动海报」—— 上面主色渐变带（活动主图 + 名称），中间白底二维码，下面一个主按钮 + 一个次按钮，右上角 × 关闭 */
+.aq-actions{ display:flex; gap:8px; align-items:center; justify-content:flex-end; margin:0 0 10px; }
+.activity-qr{ display:inline-flex; align-items:center; gap:5px; height:30px; margin:6px 0 0; padding:0 12px 0 10px; border:0; border-radius:15px; cursor:pointer;
+  font:inherit; font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--brand-700,#b03f56);
+  background:rgba(255,255,255,.86); box-shadow:inset 0 0 0 1px var(--brand-200,#f5cbd5), 0 4px 10px -6px rgba(120,40,60,.35);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); -webkit-tap-highlight-color:transparent; }
+.activity-qr::before{ content:""; width:15px; height:15px; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1.2'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1.2'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1.2'/%3E%3Cpath d='M14 14h2.5v2.5H14zM17 17h3v3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1.2'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1.2'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1.2'/%3E%3Cpath d='M14 14h2.5v2.5H14zM17 17h3v3'/%3E%3C/svg%3E") center/contain no-repeat; }
+.activity-qr:active{ transform:scale(.95); }
+
+/* 海报弹窗 */
+.aq-pop{ box-sizing:border-box; width:min(330px,calc(100% - 36px)); max-height:calc(100dvh - 32px); overflow:auto; padding:0 0 16px; border:0; border-radius:24px; color:var(--ink,#2e2227);
+  background:#fff; box-shadow:0 28px 60px -20px rgba(40,10,20,.55); }
+.aq-pop[open]{ animation:aq-in .32s cubic-bezier(.34,1.3,.64,1) both; }
+@keyframes aq-in{ from{ opacity:0; transform:translateY(16px) scale(.96); } }
+.aq-pop::backdrop{ background:rgba(32,10,20,.5); }
+.aq-x{ position:absolute; right:12px; top:12px; z-index:2; width:30px; height:30px; padding:0; border:0; border-radius:50%; cursor:pointer; background:rgba(255,255,255,.22); }
+.aq-x::before, .aq-x::after{ content:""; position:absolute; left:8px; top:14px; width:14px; height:2px; border-radius:1px; background:#fff; transform:rotate(45deg); }
+.aq-x::after{ transform:rotate(-45deg); }
+.aq-poster{ margin:0; }
+.aq-top{ position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; padding:22px 18px 46px; color:#fff;
+  background:linear-gradient(135deg,var(--brand-400,#e07a92) 0%,var(--brand-600,#c74d66) 55%,var(--brand-800,#8f2f45) 100%); }
+.aq-top::after{ content:""; position:absolute; right:-50px; top:-70px; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.26),transparent 66%); pointer-events:none; }
+.aq-art{ position:relative; z-index:1; flex:none; display:flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:18px;
+  background:radial-gradient(circle at 50% 60%,#fff 0,#fbeef1 80%); box-shadow:0 10px 20px -10px rgba(40,0,12,.6); }
+.aq-art img{ width:52px; height:52px; object-fit:contain; }
+.aq-head{ position:relative; z-index:1; min-width:0; display:flex; flex-direction:column; }
+.aq-head em{ font-style:normal; font-size:11px; opacity:.88; letter-spacing:.04em; }
+.aq-pop .aq-head h2{ margin:3px 0 0; font-size:20px; font-weight:800; line-height:1.25; letter-spacing:.04em; color:#fff; }
+.aq-head small{ margin-top:2px; font-size:12px; opacity:.9; }
+.aq-qrbox{ position:relative; z-index:1; margin:-30px 18px 0; padding:14px 14px 10px; border-radius:18px; text-align:center; background:#fff;
+  box-shadow:0 12px 26px -14px rgba(90,30,50,.45), inset 0 0 0 1px #f3e4e8; }
+.aq-qr{ box-sizing:content-box; display:block; margin:0 auto; padding:6px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px #f0e4e8; image-rendering:pixelated; }
+.aq-qrbox p{ margin:8px 0 0; font-size:12px; color:var(--ink-3,#6b5961); }
+/* 链接输入框不显示，只在复制失败时让系统长按复制用 */
+.aq-link{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.aq-link input{ width:200px; }
+.aq-pop .aq-status{ min-height:18px; margin:10px 18px 0; text-align:center; font-size:12px; color:var(--brand-700,#b03f56); }
+.aq-buttons{ display:flex; gap:10px; margin:4px 18px 0; }
+.aq-buttons button{ flex:1; height:44px; border:0; border-radius:22px; cursor:pointer; font:inherit; font-size:14px; font-weight:700;
+  color:var(--brand-700,#b03f56); background:var(--brand-50,#fdf3f5); box-shadow:inset 0 0 0 1px var(--brand-200,#f5cbd5); }
+.aq-buttons button.is-main{ color:#fff; background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); box-shadow:0 10px 18px -10px var(--brand-700,#b03f56); }
+.aq-buttons button:active{ transform:scale(.97); }
+
+/* 签到页头图上的「转发」按钮扫光（沿用） */
+.aq-shine{ position:relative; overflow:hidden; }
+.aq-shine::after{ content:""; position:absolute; inset:0; width:37%; pointer-events:none; background:linear-gradient(95deg,transparent,#fff9,transparent); transform:translateX(-116%) skewX(-18deg); animation:aq-sweep 4.8s ease-in-out infinite; }
+@keyframes aq-sweep{ 0%,58%{ transform:translateX(-116%) skewX(-18deg); } 84%,100%{ transform:translateX(400%) skewX(-18deg); } }
+@media (prefers-reduced-motion:reduce){ .aq-shine::after, .aq-pop[open]{ animation:none; } }

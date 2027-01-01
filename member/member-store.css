@@ -1,0 +1,104 @@
+/* 店铺资料（member-store.js）：门店名片 + 快捷操作 → 基本信息 → 店员联系方式 → 门店地址；会员只读
+   和首页同一套：玫瑰渐变头卡、白色圆角卡片、柔和阴影；颜色取主题变量 --brand-* / --bg-page / --ink* */
+#pageStore{ width:100%; min-width:0; background:var(--bg-page, #fce4ea); color:var(--ink, #241a1e); }
+#pageStore button{ font-family:inherit; cursor:pointer; }
+.so-app{ display:flex; flex-direction:column; min-height:100dvh; }
+.so-nav{ position:relative; display:flex; align-items:center; justify-content:space-between; height:52px; padding:0 12px; }
+.so-nav h1{ position:absolute; left:50%; transform:translateX(-50%); margin:0; font-size:17px; font-weight:600; }
+.so-back{ display:flex; align-items:center; justify-content:center; width:34px; height:34px; padding:0; border:0; border-radius:10px; background:#fff; color:inherit; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.so-back svg{ width:18px; height:18px; }
+.so-body{ flex:1; padding:0 12px 28px; }
+
+/* ---------- 门店名片 ---------- */
+.so-hero{ position:relative; padding:16px 16px 14px; border-radius:22px; overflow:hidden; color:#fff;
+  background:linear-gradient(135deg,var(--brand-400) 0%,var(--brand-600) 58%,var(--brand-700) 100%); box-shadow:0 14px 28px -16px color-mix(in srgb,var(--brand-800) 75%,transparent); }
+.so-hero-glow{ position:absolute; right:-60px; top:-80px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.32),transparent 66%); pointer-events:none; }
+.so-hero-ring{ position:absolute; left:-50px; bottom:-110px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(255,255,255,.16); pointer-events:none; }
+.so-hero-top{ position:relative; display:flex; align-items:center; gap:12px; }
+.so-logo{ flex:none; width:56px; height:56px; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.3), 0 8px 16px -8px rgba(60,10,25,.6); }
+.so-logo img{ width:100%; height:100%; object-fit:cover; }
+.so-hero-main{ flex:1; min-width:0; }
+.so-hero h2{ display:flex; align-items:baseline; gap:6px; margin:0; font-size:20px; line-height:26px; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+.so-hero h2 small{ overflow:hidden; text-overflow:ellipsis; font-size:13px; font-weight:600; letter-spacing:.02em; opacity:.9; }
+.so-hero-main p{ display:flex; align-items:center; gap:7px; margin:6px 0 0; font-size:12px; opacity:.95; white-space:nowrap; }
+.so-open{ display:inline-flex; align-items:center; gap:4px; padding:0 7px; border-radius:8px; font-style:normal; font-size:10.5px; font-weight:700; line-height:18px; color:#1b7f4c; background:#e7f6ee; }
+.so-open i{ width:5px; height:5px; border-radius:50%; background:#22a565; box-shadow:0 0 0 2px rgba(34,165,101,.2); }
+.so-hero-addr{ position:relative; display:flex; align-items:center; gap:5px; margin:12px 0 0; font-size:12.5px; opacity:.92; }
+.so-hero-addr svg{ flex:none; width:14px; height:14px; }
+.so-hero-addr span{ overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.so-quick{ position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+.so-q{ display:flex; flex-direction:column; align-items:center; gap:5px; padding:10px 0 9px; border:0; border-radius:14px; text-decoration:none; color:#fff; font-size:12px;
+  background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.so-q i{ display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#fff; color:var(--brand-600,#c74d66); box-shadow:0 4px 10px -5px rgba(60,10,25,.6); }
+.so-q svg{ width:16px; height:16px; }
+.so-q span{ font-weight:600; letter-spacing:.04em; }
+.so-q:active{ transform:scale(.96); }
+
+/* ---------- 卡片 ---------- */
+.so-card{ margin-top:12px; padding:14px 14px 12px; border-radius:20px; background:#fff; box-shadow:0 2px 12px -6px rgba(140,60,80,.16), inset 0 0 0 .5px color-mix(in srgb,var(--brand-600) 8%,transparent); }
+.so-h{ display:flex; align-items:center; gap:8px; margin:0 0 4px; font-size:15px; font-weight:700; }
+.so-h i{ display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:9px; background:linear-gradient(140deg,var(--brand-100),var(--brand-200)); color:var(--brand-600,#c74d66); }
+.so-h i svg{ width:16px; height:16px; }
+.so-h em{ padding:0 7px; border-radius:7px; font-style:normal; font-size:11px; font-weight:500; line-height:18px; color:var(--ink-4); background:var(--brand-50); }
+
+/* 基本信息：左标签、右内容，细分隔线 */
+.so-rows{ margin-top:4px; }
+.so-row{ display:flex; align-items:center; gap:10px; min-height:46px; padding:6px 2px; }
+.so-row + .so-row{ border-top:1px solid var(--brand-200); }
+.so-row > span{ flex:none; width:76px; font-size:13px; color:var(--ink-4); }
+.so-row > b{ flex:1; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:6px; font-size:14.5px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.so-role{ padding:0 6px; border-radius:6px; font-style:normal; font-size:10.5px; font-weight:600; line-height:17px; color:var(--brand-700,#b03f56); background:var(--brand-100,#fdeef1); }
+.so-mini{ flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; color:#fff;
+  background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); box-shadow:0 4px 10px -5px var(--brand-700,#b03f56); }
+.so-mini svg{ width:14px; height:14px; }
+.so-intro{ margin:8px 0 2px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:20px; color:var(--ink-3); background:var(--brand-50); }
+.so-intro span{ display:block; margin-bottom:2px; font-size:11.5px; font-weight:700; color:var(--brand-600,#c74d66); }
+
+/* 店员 */
+.so-staff{ margin-top:2px; }
+.so-mate{ display:flex; align-items:center; gap:10px; padding:10px 2px; }
+.so-mate + .so-mate{ border-top:1px solid var(--brand-200); }
+.so-ava{ flex:none; display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; font-style:normal; font-size:15px; font-weight:700; }
+.so-ava.a0{ background:linear-gradient(140deg,var(--brand-100),var(--brand-200)); color:var(--brand-600); }
+.so-ava.a1{ background:linear-gradient(140deg,#f3eefb,#e7ddf6); color:#8264b0; }
+.so-ava.a2{ background:linear-gradient(140deg,#e9f6f0,#d6ede3); color:#3f8f70; }
+.so-mate-main{ flex:1; min-width:0; }
+.so-mate-main b{ display:flex; align-items:center; gap:6px; font-size:14.5px; white-space:nowrap; }
+.so-mate-main b em{ padding:0 6px; border-radius:6px; font-style:normal; font-size:10.5px; font-weight:600; line-height:17px; color:var(--brand-700,#b03f56); background:var(--brand-100,#fdeef1); }
+.so-mate-main small{ display:block; margin-top:2px; font-size:12px; color:var(--ink-4); font-variant-numeric:tabular-nums; }
+.so-chip{ flex:none; display:inline-flex; align-items:center; gap:3px; height:28px; padding:0 10px; border:0; border-radius:14px; font-size:12px; font-weight:600; text-decoration:none;
+  color:var(--brand-700,#b03f56); background:var(--brand-100); box-shadow:inset 0 0 0 1px var(--brand-200); }
+.so-chip.is-solid{ color:#fff; background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); box-shadow:0 4px 10px -5px var(--brand-700,#b03f56); }
+.so-chip svg{ width:13px; height:13px; }
+.so-chip:active{ transform:scale(.95); }
+
+/* 地址 */
+.so-map{ position:relative; display:block; width:100%; height:136px; margin-top:8px; padding:0; border:0; border-radius:14px; overflow:hidden; background:#EEF0EC; }
+.so-map-bg{ position:absolute; inset:0; width:100%; height:100%; }
+.so-pin{ position:absolute; left:50%; top:50%; display:flex; flex-direction:column; align-items:center; transform:translate(-50%, -78%); color:var(--brand-600,#c74d66); }
+.so-pin svg{ width:34px; height:34px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+.so-pin b{ order:-1; margin-bottom:2px; padding:3px 9px; border-radius:10px; background:#fff; color:var(--ink,#241a1e); font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+.so-addr{ margin-top:10px; padding:0 2px; }
+.so-addr small{ display:block; font-size:12px; color:var(--ink-4); }
+.so-addr b{ display:block; margin-top:2px; font-size:15px; font-weight:700; }
+.so-btns{ display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:12px; }
+.so-btns button{ display:flex; align-items:center; justify-content:center; gap:5px; height:42px; border:0; border-radius:21px; font-size:14.5px; font-weight:700; color:#fff;
+  background:linear-gradient(135deg,var(--brand-500,#d9566f),var(--brand-700,#b03f56)); box-shadow:0 8px 16px -8px var(--brand-700,#b03f56); }
+.so-btns button.ghost{ color:var(--brand-700,#b03f56); background:var(--brand-100,#fdeef1); box-shadow:none; }
+.so-btns svg{ width:15px; height:15px; }
+.so-btns button:active{ transform:scale(.97); }
+
+/* 客服微信二维码 */
+.so-qr-box{ display:flex; align-items:center; gap:14px; margin-top:8px; padding:12px; border-radius:16px; background:var(--brand-50); }
+.so-qr{ position:relative; flex:none; width:104px; height:104px; padding:8px; border-radius:14px; background:#fff; box-shadow:0 6px 14px -8px rgba(0,0,0,.3), inset 0 0 0 1px var(--line); }
+.so-qr svg{ display:block; width:100%; height:100%; }
+.so-qr i{ position:absolute; left:50%; top:50%; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin:-13px 0 0 -13px; border:2px solid #fff; border-radius:8px;
+  font-style:normal; font-size:12px; font-weight:800; color:#fff; background:linear-gradient(135deg,var(--brand-500),var(--brand-700)); }
+.so-qr-info{ flex:1; min-width:0; }
+.so-qr-info b{ display:flex; align-items:center; gap:6px; font-size:15px; }
+.so-qr-info b em{ padding:0 6px; border-radius:6px; font-style:normal; font-size:10.5px; font-weight:600; line-height:17px; color:var(--brand-700); background:#fff; }
+.so-qr-info small{ display:block; margin-top:3px; font-size:12px; color:var(--ink-3); }
+.so-qr-info p{ margin:6px 0 0; font-size:11.5px; line-height:1.6; color:var(--ink-4); }
+.so-kefu .so-btns{ display:grid; grid-template-columns:1fr 1.3fr; gap:10px; margin-top:12px; }
+.so-kefu .so-btns button{ height:40px; border:0; border-radius:20px; font-size:14px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--brand-500),var(--brand-700)); box-shadow:0 8px 16px -8px var(--brand-700); }
+.so-kefu .so-btns button.ghost{ color:var(--brand-700); background:var(--brand-100); box-shadow:none; }

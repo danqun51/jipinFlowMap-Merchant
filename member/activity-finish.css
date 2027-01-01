@@ -1,0 +1,24 @@
+dialog.reward-invite{position:fixed;inset:0;margin:auto;padding:0 20px 18px;overflow:auto;width:min(84vw,330px);border:0;box-sizing:border-box;max-height:92dvh;border-radius:25px;background:linear-gradient(white,#fff5f6);text-align:center;box-shadow:0 23px 60px #43092840;color:#4a1725;font:14px/1.6 system-ui}
+.reward-invite::backdrop{background:#280e1e99;backdrop-filter:blur(3px)}
+.reward-invite[open]{animation:ri-pop .48s cubic-bezier(.26,1.42,.58,1)}
+.reward-invite .ri-banner{margin:0 -20px 28px;height:102px;background:radial-gradient(ellipse at 50% 85%,#ffdab1,#ee8797 46%,#bc3459);border-radius:0 0 50% 50%/0 0 25% 25%}
+.reward-invite img{height:110px;margin-top:13px;filter:drop-shadow(0 6px 9px #6c1c4530);animation:ri-gift .65s ease-in-out 2}
+.reward-invite button{border:none;cursor:pointer;padding:0;background:none}
+.reward-invite [data-dismiss]{position:absolute;right:10px;top:10px;background:#ffffff40;color:white;font-size:20px;line-height:32px;width:32px;height:32px;border-radius:50%}
+.reward-invite h2{font-size:20px;font-weight:750;line-height:1.4;margin:8px 0;overflow-wrap:anywhere}
+.reward-invite p{margin:8px auto 17px;color:#81505d;font-size:14px}
+.reward-invite .ri-primary{width:100%;height:46px;font-size:16px;font-weight:700;color:white;background:linear-gradient(125deg,#df738d,#b63755);border-radius:24px;animation:ri-gift .48s ease .55s 2}
+.reward-invite nav{display:flex;margin-top:16px;justify-content:space-around}
+.reward-invite nav :is(a,button){color:#873a55;font:13px/1.6 system-ui;text-decoration:none}
+.reward-invite input{max-width:100%}
+@keyframes ri-pop{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ri-gift{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.reward-invite[open],.reward-invite *{animation:none!important}}
+.reward-invite.presale-ticket{background:linear-gradient(165deg,#772642,#c35a62 48%,#fff6e9 48%);padding:0 18px 20px;max-width:min(88vw,340px);overflow:visible}
+.presale-ticket .ri-banner{background:radial-gradient(ellipse,#ffcf8f6b,transparent 70%);height:185px;display:grid;place-items:center}
+.presale-ticket .ri-banner:before,.presale-ticket .ri-banner:after{display:none}
+.presale-ticket .ri-banner span{color:#fff0d6;font-size:12px;letter-spacing:3px;margin-top:15px}
+.reward-invite.presale-ticket .ri-banner img{width:146px;height:137px;object-fit:contain;position:static;transform:none;filter:drop-shadow(0 14px 9px #712b4133)}
+.reward-invite.presale-ticket h2{background:white;padding:17px 8px 6px;margin:0;border-radius:16px 16px 0 0;color:#752744}
+.reward-invite.presale-ticket p{margin:0 0 14px;padding:4px 0 18px;background:white;border-radius:0 0 16px 16px;border-bottom:1px dashed #d6a698;color:#a95739}
+.reward-invite.presale-ticket .ri-primary{width:100%;margin:0;background:linear-gradient(100deg,#cb5350,#a22647)}

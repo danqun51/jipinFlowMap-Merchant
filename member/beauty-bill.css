@@ -1,0 +1,125 @@
+/* 项目详情和付款弹窗共用一份账单。可展开时才展示金额拆分及逐期安排。 */
+#planSheet .sh{max-height:min(88%,88dvh)}
+#planSheet header{padding-bottom:4px}
+#planReview{padding-bottom:6px}
+#planReview>.pay-project{margin:0 0 16px;color:#76565b;font-size:14px;overflow-wrap:anywhere}
+#planReview .tier-total{margin:-7px 0 13px;line-height:1.35}
+.tier-total>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.tier-total span,.tier-total small{color:#795e5d}
+.tier-total strong{font-weight:500;color:#923440}
+.tier-total strong b{font-size:22px;letter-spacing:-.03em}
+.tier-total em{white-space:nowrap;font:500 12px var(--f-ui);padding:2px 6px;background:#f8e6e6;color:#8c3444;border-radius:5px}
+.tier-total small{display:block;font-size:12px;margin-top:2px}
+#planReview .bx-pay{margin:0}
+#planReview .tier{margin:0 0 14px;color:#705457;font-size:13px;letter-spacing:.03em}
+#planReview .tier button{
+  min-height:44px;white-space:normal;overflow-wrap:anywhere;
+  letter-spacing:0;color:#68434a;background:#fffefd;
+  border-color:#e8d6cf;box-shadow:none;font-size:14px
+}
+#planReview .tier button[aria-pressed=true]{
+  color:#fff;background:#823949;border-color:#823949;
+  box-shadow:0 4px 9px -6px #6a112793
+}
+#planReview .tier>div[aria-label="定金"]{margin-top:7px}
+#planReview .tier>div[aria-label="定金"] button{font-variant-numeric:tabular-nums;font-weight:600}
+#planReview .deposit-options{padding-top:10px;border-top:1px solid #eadcd6}
+#planReview .deposit-options button:focus-visible{outline:2px solid #823949;outline-offset:2px}
+#planSheet footer{gap:12px;flex-wrap:wrap}
+#planSheet footer .dk-btn{max-width:100%;min-height:46px;height:auto;white-space:normal}
+#planSheet footer b{font-variant-numeric:tabular-nums}
+.payment-rule{margin:6px 0 12px;font-size:12.5px;color:#79404b;line-height:1.55}
+.bill-view{font-size:13px;line-height:1.5;min-width:0}
+#projectBill{margin:8px 0 0;padding-right:10px;border-block:1px solid var(--bs-hair)}
+#planBreakdown{border-top:1px solid #eadcd6}
+.bill-view summary{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 0;min-height:46px;cursor:pointer;list-style:none
+}
+.bill-view summary::-webkit-details-marker{display:none}
+.bill-view summary strong{font-weight:500;color:#533b36}
+.bill-view summary>span{display:flex;align-items:center;gap:8px;flex:none;color:#873b4c}
+.bill-view summary>span:after{
+  content:"";display:block;width:6px;height:6px;margin:-3px 3px 0 0;
+  border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg)
+}
+.bill-view[open] summary>span:after{margin-top:3px;transform:rotate(225deg)}
+.bill-view:not([open]) .bill-open,.bill-view[open] .bill-closed{display:none}
+.bill-view[open]{padding-bottom:10px}
+.bill-view .bill-total,#planReview #payDue{
+  color:#62444a;background:#f7ede9;padding:11px 12px;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:12px;margin:0
+}
+.bill-view:not([open]) .bill-total,#planReview .bill-view:not([open]) #payDue{display:none}
+.bill-total p,#planReview #payDue p{margin:0;text-align:left;font-size:12px}
+.bill-total p:only-of-type{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between}
+.bill-total b{display:block;color:#452d2a;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.bill-total>div{grid-column:1/-1;border-top:1px solid #ead7d7;padding-top:7px;font-size:12.5px}
+.bill-view .bx-sched .money,.bill-view .bill-total b{font-variant-numeric:tabular-nums}
+.bill-view .bx-sched li{gap:5px;overflow-wrap:anywhere}
+.bill-view .bx-sched li.is-dep{padding-inline:4px}
+.bill-view .bx-sched .bx-pd,.bill-view .bx-bill-h span{color:#765f56}
+.tone-star .bx-gcopy b{flex-wrap:wrap;gap:3px 6px}
+.tone-star .bx-gcopy{overflow-wrap:anywhere}
+.tone-star .bx-gcopy em{color:#833b4d}
+.tone-star .bx-gopen .bx-gcopy>span{color:#795f57}
+.tone-star .bx-gbtn:disabled{color:#695c57;background:#efe8e3}
+@media(max-width:360px){
+  #planReview .tier button{font-size:13px}
+  .bill-view .bx-sched li{font-size:12px;gap:4px}
+  .bill-total b{font-size:14px}
+  .bill-view .bill-total,#planReview #payDue{padding-inline:9px}
+  .tone-star .bx-glist li:has(.bx-gbtn),.tone-star .bx-glist li:has(.bx-gst){grid-template-columns:1fr}
+  .tone-star .bx-glist li>:is(.bx-gbtn,.bx-gst){justify-self:end}
+}
+
+/* 限时抢单的剩余秒数跟随可点击入口，避免滚动后丢失。 */
+.tone-star #mainBtn[data-clock]{display:flex;align-items:center;justify-content:center;gap:8px;padding-inline:16px 10px}
+#mainBtn[data-clock]:after,.pick-offer strong[data-clock]:after{
+  content:attr(data-clock);font:500 13px/1.6 var(--f-ui);font-variant-numeric:tabular-nums;
+  min-width:3em;border-radius:16px;text-align:center;color:#fff1c5;background:#ffffff24;letter-spacing:0}
+.pick-offer strong[data-clock]:after{font-size:11px;min-width:2.55em;margin:0 5px}
+#mainBtn[data-urgent]:after,.pick-offer strong[data-urgent]:after{background:#ffe7a9;color:#74213c}
+@media(max-width:350px){
+  .tone-star #mainBtn[data-clock]{gap:4px;font-size:14px;padding-inline:10px 6px}
+  #mainBtn[data-clock]:after{font-size:12px}
+  .pick-offer strong[data-clock]:after{margin:0 3px}
+}
+.hold-time{display:flex;align-items:center;justify-content:center;gap:.48em;
+  font-size:13px;line-height:1.35;color:#833748;letter-spacing:.015em;white-space:nowrap}
+.hold-time[hidden]{display:none}
+.hold-time b{font:650 17px/1.35 "Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;
+  letter-spacing:.035em;color:#a4293f}
+.plan-dock .hold-time,#planSheet .hold-time{
+  background:linear-gradient(90deg,transparent,#ffe8d5 45%,#ffe8d5 55%,transparent);padding:5px 0}
+.plan-dock .hold-time{flex:0 0 100%;margin:-6px 0 1px}
+#planSheet .hold-time{flex:none;margin:0 0 8px}
+#planSheet:has(.hold-time:not([hidden])) #planLaunch{font-size:12px;color:#876252;margin-bottom:5px}
+#planSheet:has(.hold-time:not([hidden])) #planLaunch:after{content:"预告体验";margin-left:auto}
+#planLaunch{flex:none;display:flex;align-items:center;gap:6px;margin:3px 18px 9px;
+  color:#8b3e4c;font-size:13px;line-height:1.55;font-weight:500;font-variant-numeric:tabular-nums}
+#planLaunch[hidden]{display:none}
+#planLaunch:before{content:"";width:13px;height:13px;box-sizing:border-box;border:1.4px solid;border-radius:50%;
+  background:linear-gradient(currentColor,currentColor) 50% 32%/1px 4px,linear-gradient(currentColor,currentColor) 74% 54%/3px 1px;
+  background-repeat:no-repeat}
+#backBtn[aria-label="更多优惠项目"]{font-size:13px;letter-spacing:0;padding-inline:5px 10px;gap:0}
+@media(max-width:360px){
+  #backBtn[aria-label="更多优惠项目"]{font-size:12px;padding-inline:2px 6px}
+  .tone-star:has(.sx-detail.on) .top h1{letter-spacing:.04em;font-size:16px}
+}
+
+/* 首次到店期限与分期账单、疗程服务有效期分别列示。 */
+.sx-detail .visit-terms{font-size:13px;line-height:1.65;color:#855437;margin:12px 0}
+.visit-notice{padding:13px 16px;margin:12px 0;border-radius:14px;background:#f9ede3;color:#6c4331;line-height:1.6}
+.visit-notice strong,.visit-notice span,.visit-notice small{display:block}
+.visit-notice strong{font-size:15px;color:#85364a}
+.visit-notice span{font-size:14px;font-variant-numeric:tabular-nums}
+.visit-notice small{font-size:12px;color:#785747}
+@media(prefers-reduced-motion:reduce){
+  .ok-mark .ck-c,.ok-mark .ck-p{animation:none;stroke-dashoffset:0}
+}
+
+.project-limits{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.project-slots{display:inline-block;font:600 13px/1.6 var(--f-ui, sans-serif);letter-spacing:0;color:#a32d4c;font-variant-numeric:tabular-nums}
+.project-list .project-slots{font-size:12px;color:#a8442d}
+.ok .project-slots{margin-top:8px}

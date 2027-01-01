@@ -1,0 +1,40 @@
+/* 抽奖链接 · 中奖详情页 + 抽奖编号（member-draw-detail.js） */
+.dt-hero{ display:flex; align-items:center; gap:12px; margin-bottom:12px; padding:16px; border-radius:16px; background:#fff; }
+.dt-hero img{ width:64px; height:64px; padding:6px; border-radius:14px; background:var(--t-soft, #EFEAFD); object-fit:contain; }
+.dt-hero div{ flex:1; min-width:0; }
+.dt-hero b{ display:block; font-size:17px; color:#1F2430; }
+.dt-hero small{ display:block; margin-top:4px; font-size:12.5px; color:#868B96; }
+.dt-hero em{ flex:none; padding:3px 10px; border-radius:11px; background:var(--t-soft, #EFEAFD); color:var(--brand-700, #7656D6); font-size:12px; font-style:normal; font-weight:600; }
+.dt-card{ margin-bottom:12px; }
+.dt-card h4{ margin:0 0 10px; font-size:13px; color:#9298A6; font-weight:500; }
+.dt-card > p{ display:flex; justify-content:space-between; gap:16px; margin:0; padding:9px 0; font-size:14px; color:#868B96; }
+.dt-card > p b{ color:#1F2430; font-weight:500; text-align:right; }
+.dt-shop{ flex-direction:column; gap:4px !important; }
+.dt-shop b{ text-align:left !important; font-size:15px; font-weight:600 !important; }
+.dt-shop small{ font-size:13px; line-height:19px; }
+.dt-foot{ display:flex; gap:10px; }
+.dt-foot .df-btn{ flex:1; margin:0; }
+
+/* 编号 + 复制（详情页大号；中奖记录行里小号） */
+.dt-no{ display:flex; align-items:center; gap:8px; }
+.dt-no b{ font-family:"SF Mono", Menlo, monospace; font-size:20px; letter-spacing:1px; color:#1F2430; }
+.dt-no button{ display:inline-flex; align-items:center; gap:3px; height:26px; padding:0 10px; border:1px solid color-mix(in srgb, var(--t-accent, #8B6FE0) 40%, transparent); border-radius:13px;
+  background:#fff; color:var(--brand-700, #7656D6); font:inherit; font-size:12px; cursor:pointer; }
+.dt-no button svg{ width:12px; height:12px; }
+.dz-record .dt-no{ margin-top:2px; }
+.dz-record .dt-no b{ font-size:12px; letter-spacing:0; color:#5B6170; font-weight:500; }
+.dz-record .dt-no button{ height:20px; padding:0 7px; font-size:11px; }
+.dz-record{ cursor:pointer; }
+
+.dt-foot .df-btn.ghost{ margin:0; background:#fff; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--t-accent, #8B6FE0) 45%, transparent); color:var(--brand-700, #7656D6); }
+.dt-price{ display:flex; align-items:baseline; gap:6px; margin-top:4px; color:#E5484D; font-size:13px; font-weight:600; }
+.dt-price strong{ font-size:20px; }
+.dt-price s{ color:#9298A6; font-size:12.5px; font-weight:400; }
+.dt-contact{ display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid #F0F0F3; }
+.dt-ava{ flex:none; width:40px; height:40px; border-radius:50%; background:var(--t-soft, #EFEAFD); color:var(--brand-700, #7656D6); font-size:16px; font-weight:600; line-height:40px; text-align:center; }
+.dt-contact p{ flex:1; margin:0; }
+.dt-contact b{ display:block; font-size:15px; color:#1F2430; }
+.dt-contact small{ display:block; margin-top:2px; font-size:13px; color:#868B96; letter-spacing:.5px; }
+.dt-contact a{ display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 12px; border-radius:15px; background:var(--t-soft, #EFEAFD); color:var(--brand-700, #7656D6); font-size:13px; font-weight:600; text-decoration:none; }
+.dt-contact a svg{ width:14px; height:14px; }
+.dt-activity{ display:block; width:100%; margin-top:12px; padding:6px 0; border:0; background:none; color:var(--deep, #7656D6); font:inherit; font-size:14px; cursor:pointer; }

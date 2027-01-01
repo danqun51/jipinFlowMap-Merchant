@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<script src="./member-frame.js?v=1215f"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c22">
+<title>十二月会员礼 · 妮采</title>
+<!-- 会员免费领取 · 单独直链（12-11 客户：做成独立链接，开场要惊艳、博眼球）
+     主题「星夜香槟」：深夜蓝 + 流动极光 + 香槟金；开场拆礼盒 → 礼遇卡选礼 → 「就选它」交给 claim.html 走领取流程 -->
+<link rel="stylesheet" href="./gift.css?v=m1215smooth">
+<script>
+/* 有开场资格（没选过礼品、没领过、领取条件正常）→ 首帧就是开场，活动页一帧都不露；和 claim.js 的 pickable() 一致 */
+(function(){try{var s=JSON.parse(localStorage.getItem('nicai_claim_v3')||'{}'),c=s.cond||'login';
+if(!s.gift&&!s.claimed&&['login','logout','none'].indexOf(c)>=0)document.documentElement.className+=' gf-pre';}catch(e){}})();
+</script>
+<link rel="stylesheet" href="./gift-map.css?v=drawer1216">
+</head>
+<body class="night">
+
+<!-- 共用夜空：极光 + 星点（活动页背景） -->
+<div class="gf-sky" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="gf-stars"></i></div>
+
+<!-- ================= 活动首页 ================= -->
+<main class="gf-page" id="gfPage">
+  <header class="gf-bar">
+    <a class="gf-back" href="index.html" aria-label="返回会员中心"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1>会员免费领取</h1>
+    <button class="gf-rule-btn" type="button" data-gf="rules">领取须知</button>
+  </header>
+
+  <section class="gf-hero">
+    <p class="gf-eyebrow">NICAI MEMBER GIFT · DEC</p>
+    <h2 class="gf-title"><span>十二月</span>会员礼</h2>
+    <p class="gf-lede"><b id="gfCount">5</b> 款好礼任选 1 · 到店 <b>0</b> 元领</p>
+    <div class="gf-fan" id="gfFan" aria-hidden="true"></div>
+    <dl class="gf-stats">
+      <div><dt>礼品价值</dt><dd id="gfWorth">—</dd></div>
+      <div><dt>领取价</dt><dd class="gold">¥0</dd></div>
+      <div><dt>本期剩余</dt><dd><b>12</b><small>/50</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="gf-sec">
+    <div class="gf-sec-hd"><h3>本期礼遇</h3><span>点卡片直接挑选</span></div>
+    <div class="gf-rail" id="gfRail"></div>
+  </section>
+
+  <section class="gf-sec">
+    <div class="gf-sec-hd"><h3>三步领取</h3><span>全程约 1 分钟</span></div>
+    <ol class="gf-steps">
+      <li><i>01</i><b>拆礼选礼</b><span>拆开礼盒，挑一份心仪的</span></li>
+      <li><i>02</i><b>选接待店员</b><span>店员为你备好礼品</span></li>
+      <li><i>03</i><b>到店刷脸核销</b><span>报手机号，刷脸即领</span></li>
+    </ol>
+  </section>
+
+  <section class="gf-sec">
+    <div class="gf-sec-hd"><h3>领取门店</h3><span class="gf-open-tag">营业中</span></div>
+    <div class="gf-shop">
+      <img src="assets/gift/shop.jpg" width="76" height="76" alt="集逍美妆门店">
+      <div>
+        <b>集逍美妆 · 白云旗舰店</b>
+        <p>广东省广州市白云区谢家庄和邱七巷 8 号</p>
+        <p>营业时间 10:00 – 22:00 · 陈宇 133 1040 2862</p>
+      </div>
+    </div>
+    <div class="gf-shop-acts">
+      <button type="button" data-gf="call">联系门店</button>
+      <button type="button" data-gf="nav">导航到店</button>
+    </div>
+  </section>
+
+  <section class="gf-sec gf-rules" id="gfRules">
+    <div class="gf-sec-hd"><h3>领取须知</h3></div>
+    <ul>
+      <li>每位会员每个周期可领取 1 份，礼品 5 款任选其一。</li>
+      <li>选好礼品后需选择接待店员，礼品由门店为你保留。</li>
+      <li>请于 <b>2026.12.31</b> 前到店，报手机号刷脸核销领取。</li>
+      <li>礼品数量有限，领完即止；仅限本人到店领取。</li>
+    </ul>
+  </section>
+
+  <p class="gf-foot">妮采会员中心 · 集逍美妆</p>
+
+  <div class="gf-dock">
+    <div class="gf-dock-l"><span>领取价</span><b>¥0</b></div>
+    <button class="gf-cta" type="button" id="gfCta" data-gf="cta"><span>拆礼物 · 免费领</span></button>
+  </div>
+</main>
+
+<!-- ================= 开场：拆礼盒 → 选礼遇卡 ================= -->
+<div class="gf-open" id="gfOpen" role="dialog" aria-modal="true" aria-labelledby="goTitle" hidden>
+  <div class="go-sky" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="gf-stars"></i>
+    <i class="go-rays"></i><i class="go-flash"></i></div>
+
+  <canvas id="gfSkyFx" aria-hidden="true"></canvas>
+  <!-- 12-15 开场爆点：金币雨（DOM，参考每日签到成功的金币雨） -->
+  <div class="go-rain" id="goRain" aria-hidden="true"></div>
+  <header class="go-top">
+    <button class="go-snd" type="button" data-gf="sound" aria-label="音效开关"><i></i></button>
+    <span class="go-brand">NICAI · 会员礼</span>
+    <button class="go-home" type="button" data-gf="home">活动首页<span aria-hidden="true">›</span></button>
+  </header>
+
+  <!-- 第 1 屏：礼盒降临 -->
+  <section class="go-s1">
+    <div class="go-head">
+      <p class="go-kick">NICAI · 12 月会员礼</p>
+      <h2 id="goTitle" class="go-words">有一份惊喜礼物待拆开</h2>
+      <p class="go-sub" id="goSub">5 款好礼，拆开挑一份带走</p>
+    </div>
+    <div class="go-stage">
+      <i class="go-beam"></i>
+      <i class="go-circle c1"></i><i class="go-circle c2"></i><i class="go-plinth"></i>
+      <i class="go-shock"></i><i class="go-shock s2"></i>
+      <svg class="go-charge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/></svg>
+      <!-- A 方案：立体礼盒（12-12 第三轮：盒面不再单独放「拆」，入口移到底部金色大按钮；整盒仍可点） -->
+      <button class="go-box" type="button" data-gf="open" aria-label="拆开礼盒">
+        <i class="go-glow"></i>
+        <i class="go-light"></i>
+        <span class="go-body"><i class="go-band"></i></span>
+        <span class="go-lid">
+          <svg class="go-bow" viewBox="0 0 180 88" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowSilk" x1="0" y1="0" x2=".7" y2="1">
+                <stop stop-color="#ca9144"/><stop offset=".43" stop-color="#fff4c4"/>
+                <stop offset=".72" stop-color="#ffe9ac"/><stop offset="1" stop-color="#bd8641"/>
+              </linearGradient>
+              <radialGradient id="bowKnot" cx=".4" cy=".35" r=".72">
+                <stop stop-color="#fffade"/><stop offset=".6" stop-color="#ffecb3"/><stop offset="1" stop-color="#c18d42"/>
+              </radialGradient>
+              <g id="bowLoop">
+                <path d="M90 54C78 26 40 -3 19 5C3 10 -1 33 17 44C32 54 59 57 90 54Z" fill="url(#bowSilk)" stroke="#b5803f" stroke-width="1.5"/>
+                <path d="M29 16Q60 27 82 49" stroke="#b77c31" stroke-opacity=".61" stroke-linecap="round" stroke-width="2.4" fill="none"/>
+              </g>
+            </defs>
+            <path d="M80 54L63 83L79 81L90 57L101 81L117 83L100 54Z" fill="url(#bowSilk)"/>
+            <use href="#bowLoop"/><use href="#bowLoop" transform="translate(180 0) scale(-1 1)"/>
+            <ellipse cx="90" cy="53" rx="15.5" ry="13" fill="url(#bowKnot)" stroke="#ad7834" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <i class="go-rib r1"></i><i class="go-rib r2"></i><i class="go-rib r3"></i><i class="go-rib r4"></i>
+      </button>
+      <!-- B 方案：精致邀请函，金色封印就是「拆」，点了展开 -->
+      <button class="go-env" type="button" data-gf="open" aria-label="拆开邀请函">
+        <i class="go-glow"></i>
+        <span class="ge-back"></span>
+        <span class="ge-card"><em>MEMBER GIFT</em><b>会员礼 · 邀请函</b><small>5 款好礼 任选其一</small></span>
+        <span class="ge-front"><em>To · 尊敬的妮采会员</em></span>
+        <span class="ge-flap"></span>
+        <span class="go-seal ge-seal" aria-hidden="true"><b>妮</b></span>
+      </button>
+    </div>
+    <div class="go-foot">
+      <p class="go-hint" id="goHint">点礼盒或下方按钮，打开你的惊喜</p>
+      <button class="go-cta" type="button" data-gf="open"><span>立即拆礼</span></button>
+      <p class="go-tip" id="goTip1"></p>
+    </div>
+  </section>
+
+  <!-- 第 2 屏：礼遇卡选礼 -->
+  <section class="go-s2" aria-live="polite">
+    <div class="go-head">
+      <p class="go-kick">✦ 恭喜拆到 ✦</p>
+      <h2 class="go-h2">本月会员礼 · 挑一份带走</h2>
+    </div>
+    <div class="go-orbwrap">
+      <div class="go-orb"><img id="goImg" alt=""></div>
+    </div>
+    <div class="go-info">
+      <h3 id="goName"></h3><p class="go-spec" id="goSpec"></p>
+      <p class="go-price"><span>价值 <b>¥<em id="goVal">0</em></b></span><i class="go-stamp">0元领</i></p>
+    </div>
+    <div class="go-nav">
+      <button type="button" class="go-prev" data-gf="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>上一个</button>
+      <span class="go-no" id="goNo"></span>
+      <button type="button" class="go-next" data-gf="next">下一个<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="go-foot">
+      <button class="go-ok" type="button" data-gf="ok"><span>就选它，免费领</span></button>
+      <p class="go-tip">仅限本人到店领取 · 截止 2026.12.31</p>
+    </div>
+  </section>
+</div>
+
+<!-- 拆礼前依次确认定位、手机号和会员资料 -->
+<div class="gf-auth" id="gfLocation" hidden>
+  <div class="ga-mask" data-gf="locNo"></div>
+  <div class="ga-sheet" role="dialog" aria-modal="true" aria-labelledby="gfLocTitle">
+    <div class="ga-app"><i>妮</i><b>妮采会员中心</b><span>申请</span></div>
+    <p class="ga-title" id="gfLocTitle">获取你的位置信息</p>
+    <p class="ga-desc">用于匹配附近的领取门店和到店导航</p>
+    <div class="ga-acts"><button type="button" data-gf="locNo">拒绝</button><button type="button" class="ok" data-gf="locYes">允许</button></div>
+  </div>
+</div>
+<div class="gf-auth" id="gfAuth" hidden>
+  <div class="ga-mask" data-gf="authNo"></div>
+  <div class="ga-sheet" role="dialog" aria-labelledby="gaTitle">
+    <div class="ga-app"><i>妮</i><b>妮采会员中心</b><span>申请</span></div>
+    <p class="ga-title" id="gaTitle">获取你的手机号</p>
+    <p class="ga-desc">用于登录会员、领取礼品与到店核销</p>
+    <div class="ga-phone"><div><b>138****8000</b><span>微信绑定号码</span></div><i aria-hidden="true">✓</i></div>
+    <p class="ga-other">使用其他手机号码</p>
+    <div class="ga-acts"><button type="button" data-gf="authNo">拒绝</button><button type="button" class="ok" data-gf="authOk">允许</button></div>
+  </div>
+</div>
+
+<!-- 头像昵称（手机号授权之后、公众号之前；已有资料自动带入，缺哪项补哪项） -->
+<div class="gf-prof" id="gfProf" hidden>
+  <div class="gfp-mask" data-gf="profNo"></div>
+  <div class="gfp-sheet" role="dialog" aria-labelledby="gfpTitle">
+    <p class="gfp-title" id="gfpTitle">完善会员资料</p>
+    <p class="gfp-sub">昵称用于展示，姓名用于到店核对</p>
+    <button class="gfp-av" type="button" data-gf="avPick"><span class="gfp-av-img" id="gfpAv"></span><em id="gfpAvTip">点击选择头像</em></button>
+    <label class="gfp-row"><span>昵称</span><input id="gfpNick" type="text" maxlength="12" placeholder="请输入昵称" autocomplete="nickname"></label>
+    <button class="gfp-wx" type="button" data-gf="wxNick">使用微信昵称「小满」</button>
+    <label class="gfp-row"><span>姓名</span><input id="gfpName" type="text" maxlength="12" placeholder="请输入姓名或门店备注名" autocomplete="name"></label>
+    <div class="gfp-row"><span>性别</span><div class="gfp-gender" role="radiogroup" aria-label="性别">
+      <label><input type="radio" name="giftSex" value="female"><b>女</b></label>
+      <label><input type="radio" name="giftSex" value="male"><b>男</b></label>
+    </div></div>
+    <p class="gfp-error" role="alert" id="gfpError"></p>
+    <button class="gfp-ok" type="button" data-gf="profOk">完成，继续</button>
+  </div>
+</div>
+<div class="gf-avs" id="gfAvs" hidden>
+  <div class="gfa-mask" data-gf="avNo"></div>
+  <div class="gfa-sheet">
+    <button type="button" data-gf="avWx">用微信头像</button>
+    <button type="button" data-gf="avAlbum">从相册选择</button>
+    <button type="button" data-gf="avAlbum">拍照</button>
+    <i></i>
+    <button type="button" data-gf="avNo">取消</button>
+  </div>
+</div>
+
+<!-- 场景演示（演示环境用，跟 claim.html 的演示抽屉同一份本机数据） -->
+<div class="gf-demo" id="gfDemo" hidden>
+  <div class="gf-demo-mask" data-gf="demoClose"></div>
+  <div class="gf-demo-sheet" role="dialog" aria-label="领取场景演示">
+    <div class="gf-demo-hd"><b>领取场景演示</b><em>SCENARIO</em><button type="button" data-gf="demoClose" aria-label="关闭">×</button></div>
+    <p class="gf-demo-sub">切换条件与会员身份，页面实时响应。</p>
+    <h4>领取条件</h4>
+    <div class="gf-demo-grid" id="gfDemoCond">
+      <button type="button" data-gf="demoCond" data-v="logout"><i>01</i>未登录</button>
+      <button type="button" data-gf="demoCond" data-v="login"><i>02</i>已登录 · 未领取</button>
+      <button type="button" data-gf="demoCond" data-v="drawn"><i>03</i>已抽中 · 待领取</button>
+      <button type="button" data-gf="demoCond" data-v="ok"><i>04</i>已领取</button>
+      <button type="button" data-gf="demoCond" data-v="soldout"><i>05</i>已领完</button>
+      <button type="button" data-gf="demoCond" data-v="lost"><i>06</i>未中奖</button>
+    </div>
+    <h4>会员身份</h4>
+    <div class="gf-demo-grid three" id="gfDemoMember">
+      <button type="button" data-gf="demoMember" data-v="senior">老客户</button>
+      <button type="button" data-gf="demoMember" data-v="zombie">僵尸账户</button>
+      <button type="button" data-gf="demoMember" data-v="new">新客</button>
+    </div>
+    <h4>开场样式</h4>
+    <div class="gf-demo-grid two" id="gfDemoStyle">
+      <button type="button" data-gf="demoStyle" data-v="box">A · 立体礼盒（推荐）</button>
+      <button type="button" data-gf="demoStyle" data-v="env">B · 精致邀请函</button>
+    </div>
+    <h4>其它</h4>
+    <div class="gf-demo-grid two">
+      <button type="button" class="is-main" data-gf="demoReplay">重看拆礼开场</button>
+      <button type="button" data-gf="demoReset">清除本机登录与资料</button>
+    </div>
+  </div>
+</div>
+
+<canvas class="gf-fx" id="gfFx" aria-hidden="true"></canvas>
+<div class="gf-toast" id="gfToast" role="status"></div>
+
+<script src="./gift-map.js?v=drawer1216"></script>
+<script src="./follow-mp.js?v=zoom1216"></script>
+<script src="activity-location.js?v=1215sim"></script>
+<script src="./gift.js?v=chimeonly1216"></script>
+<script src="./gift-switch.js?v=m1215switch"></script>
+</body>
+</html>

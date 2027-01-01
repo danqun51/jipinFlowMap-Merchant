@@ -1,0 +1,93 @@
+.gift-details,.stock-live,.purchase-rule,.quota-stock{padding:12px;background:white;border:1px solid #dfebf2;border-radius:12px;margin:10px 0;font-size:14px;color:#233d50}
+.gift-details small,.stock-live label,.purchase-rule small,.quota-stock label{color:#536d80;font-size:12px}
+.gift-shots,.stock-live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.gift-shots div,.gift-shots label{position:relative;display:grid;place-items:center;background:#f1f8fc;color:#1579ab;aspect-ratio:1;border-radius:9px;overflow:hidden;cursor:pointer}
+.gift-shots img{width:100%;height:100%;object-fit:cover;position:absolute}
+.gift-shots label{place-content:center;gap:4px;border:1px dashed #9dc8df;background:#f6fbfe;color:#3788b7}
+.gift-shots label>span{font-size:20px;line-height:1}
+.gift-shots label>b{font-size:10px;font-weight:600}
+.gift-shots button{position:absolute;top:0;right:0;width:28px;height:28px;background:#183a50c9;border-radius:50%;border:none;color:white}
+.stock-live{grid-template-columns:repeat(2,minmax(0,1fr));background:#f7fafc}
+.stock-live input,.purchase-rule input[type=number],.quota-stock input{box-sizing:border-box;width:100%;display:block;background:white;color:#325063;border:1px solid #d9e6ee;border-radius:8px;padding:10px;font-size:15px;margin-top:5px}
+.stock-live input{background:#ecf2f6}
+.stock-help{display:block;color:#647e8d;font-size:10px;line-height:1.5}
+
+/* “全部”和七个会员等级共两行，数量不同也不改变列宽。 */
+.member-preview-section .member-level-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+}
+.member-level-tabs .member-level-tab{
+  min-width:0;
+  min-height:36px;
+  justify-content:center;
+  padding:6px 2px;
+  gap:3px;
+  font-size:clamp(9px,2.65vw,11px);
+  white-space:nowrap;
+}
+.member-level-tabs .member-level-tab .tab-count{font-size:9px;min-width:15px;height:15px}
+
+/* 输入和统计共用同一列宽，说明文字只在对应字段下方展开。 */
+.gift-editor-fields,.birthday-stock-fields,.product-inventory-fields,.gift-add-grid{
+  align-items:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:8px;
+}
+:is(.gift-editor-fields,.birthday-stock-fields,.product-inventory-fields)+.stock-live{
+  padding:0;
+  gap:8px;
+  border:0;
+  background:transparent;
+  margin:4px 0 10px;
+}
+:is(.gift-editor-fields,.birthday-stock-fields,.product-inventory-fields)+.stock-live label{
+  display:grid;
+  min-width:0;
+  gap:5px;
+  color:#566b79;
+  font-size:10px;
+  font-weight:600;
+}
+:is(.gift-editor-fields,.birthday-stock-fields,.product-inventory-fields) .field input[type=number],
+:is(.gift-editor-fields,.birthday-stock-fields,.product-inventory-fields)+.stock-live input{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:38px;
+  min-height:38px;
+  margin:0;
+  padding:0 10px;
+  font-size:12px;
+  font-weight:400;
+  border-radius:9px;
+  font-variant-numeric:tabular-nums;
+}
+.purchase-rule label{display:flex;align-items:center;gap:9px;font-weight:600}
+.purchase-rule input[type=checkbox]{margin-left:auto;width:20px;height:20px;accent-color:#168ccd}
+.purchase-rule small{display:block;margin:7px 0}
+.purchase-percent{position:relative}
+.purchase-percent input[type=number]{padding-right:44px;appearance:textfield}
+.purchase-percent input::-webkit-inner-spin-button{appearance:none}
+.purchase-percent span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#405e70;pointer-events:none}
+.purchase-settings small{line-height:1.5}
+:is([data-purchase="project"],[data-purchase="lottery"]) .purchase-percent ~ small{font-size:11px;line-height:16px;margin:0}
+:is([data-purchase="project"],[data-purchase="lottery"]) .purchase-percent + small{margin-top:5px}
+.purchase-settings [role=status]{font-size:11px}
+.purchase-settings:has(input:invalid) [role=status]{color:#b24920}
+.quota-stock[hidden],.purchase-rule [hidden]{display:none!important}
+
+[data-purchase="lottery"] .purchase-settings{display:grid;grid-template-columns:minmax(0,1fr) 98px;column-gap:12px;align-items:center;margin-top:8px}
+[data-purchase="lottery"] .purchase-percent input[type=number]{margin:0;padding:7px 30px 7px 11px;height:36px;font-size:14px}
+[data-purchase="lottery"] .purchase-percent span{font-size:13px;right:10px}
+[data-purchase="lottery"] .purchase-percent ~ small{grid-column:1/-1}
+
+.store-code,.store-lightbox{border:none;background:white;margin:auto;text-align:center;max-width:90vw;padding:15px;border-radius:16px}
+.store-code::backdrop,.store-lightbox::backdrop{background:#0c263ab0}
+.store-code img{display:block;margin:auto;width:215px}
+.store-code small{display:block;color:#5b7587;font-size:11px;margin-bottom:12px}
+.store-code a,.store-code button,.store-lightbox button,[data-show-code],[data-remove-campaign]{display:inline-block;background:#e4f5f2;color:#087b6a;border:none;border-radius:7px;font:600 11px/1.4 sans-serif;padding:6px 8px}
+[data-remove-campaign]{color:#b53446;background:#fff0f1}
+.store-lightbox img{max-width:80vw;max-height:75dvh;display:block;object-fit:contain}
+.activity-quick,.activity-actions,.activity-quick-actions,.quick-actions{flex-wrap:wrap}

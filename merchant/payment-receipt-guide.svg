@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520">
+<rect width="360" height="520" rx="18" fill="#f7f8fc"/><rect x="12" y="12" width="336" height="496" rx="14" fill="#fff" stroke="#e7e9ef"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle"><text x="180" y="54" fill="#363843" font-size="21" font-weight="700">付款截图上传指引</text><rect x="96" y="86" width="168" height="256" rx="20" fill="#f5faff" stroke="#d2e4ef" stroke-width="3"/><rect x="112" y="112" width="136" height="200" rx="8" fill="#fff"/>
+<circle cx="180" cy="158" r="20" fill="#e4f7f0"/><path d="m169 158 8 8 15-17" stroke="#2cad83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="205" font-size="17" fill="#353944" font-weight="700">付款成功</text><path d="M130 224H230M130 243H230M130 262H212" stroke="#e7ebf1" stroke-width="5" stroke-linecap="round"/>
+<text x="180" y="379" fill="#646b7b" font-size="15">1. 保存完整付款成功截图</text><text x="180" y="410" fill="#646b7b" font-size="15">2. 从手机相册选择并上传</text><text x="180" y="441" fill="#646b7b" font-size="15">3. 核对金额与收付款信息</text><text x="180" y="480" fill="#1b9ef0" font-size="15" font-weight="700">请勿上传收款二维码作为凭证</text></g>
+</svg>

@@ -1,0 +1,55 @@
+#merchant-screen-set .mcr-tabs { display:flex; border-radius:12px; padding:3px; gap:4px; background:#e8f1f7; margin-top:10px }
+#merchant-screen-set .mcr-tabs button { flex:1; padding:8px 2px; min-height:40px; border:0; border-radius:10px; color:#456279; font-size:13px; background:transparent }
+#merchant-screen-set .mcr-tabs button[aria-pressed=true] { background:white; color:#16688a; font-weight:700; box-shadow:0 2px 6px #23486314 }
+#merchant-screen-set .mcr-tabs button:disabled { opacity:.48 }
+#merchant-screen-set .mcr-options article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; border-top:1px solid #e4edf4; margin-top:14px; padding-top:14px; overflow-wrap:anywhere }
+#merchant-screen-set .mcr-options small { display:block; color:#587388; margin-top:5px }
+#merchant-screen-set .mcr-options p { font-size:13px; line-height:1.55; margin:6px 0; color:#4e6572; white-space:pre-line }
+#merchant-screen-set .mcr-options strong { color:#176882; font-size:15px }
+#merchant-screen-set .mcr-options button { border:0; min-height:42px; color:white; background:#197ca7; border-radius:10px; padding:0 15px }
+#merchant-screen-set .mcr { display:grid; gap:12px; }
+#merchant-screen-set .mcr .mss-admin-card { margin:0; }
+#merchant-screen-set .mcr .mss-admin-card>header { display:flex; gap:10px; justify-content:space-between; }
+#merchant-screen-set .mcr header>div { display:grid; gap:5px; }
+#merchant-screen-set .mcr header small { color:#8498a5; font-size:11px; }
+#merchant-screen-set .mcr-status { display:flex; gap:12px; justify-content:space-between; align-items:center; }
+#merchant-screen-set .mcr-status>div { display:grid; gap:7px; }
+#merchant-screen-set .mcr-status small,#merchant-screen-set .mcr-status span { color:#8398a5; font-size:11px; }
+#merchant-screen-set .mcr-status strong { color:#2a8c74; font-size:21px; }
+#merchant-screen-set .mcr-status [data-mcr-cooperation-status="expiring"],#merchant-screen-set .mcr-status [data-mcr-cooperation-status="expired"] { color:#bc7a36; }
+#merchant-screen-set .mcr-status>b { max-width:90px; font-size:11px; color:#b78345; }
+#merchant-screen-set .mcr-demo { padding:7px 10px; margin:0; border-radius:8px; background:#fff7e5; color:#a48b56; font-size:10px; }
+#merchant-screen-set .mcr-offers { display:grid; gap:9px; }
+#merchant-screen-set .mcr-offers>button { display:flex; gap:9px; align-items:center; width:100%; min-height:76px; padding:12px; border:1px solid #dce8ef; border-radius:12px; background:#f8fbfd; color:#355c70; font:inherit; text-align:left; cursor:pointer; }
+#merchant-screen-set .mcr-offers>button>span { flex:1; min-width:0; display:grid; gap:6px; }
+#merchant-screen-set .mcr-offers small { color:#8b9da7; font-size:10px; font-weight:400; }
+#merchant-screen-set .mcr-offers strong { display:grid; gap:3px; color:#348eac; font-size:15px; text-align:right; }
+#merchant-screen-set .mcr-offers svg { flex:none; width:15px; }
+#merchant-screen-set .mcr .mss-admin-primary,#merchant-screen-set .mcr .mss-admin-soft-button { margin-top:10px; min-height:44px; }
+#merchant-screen-set .mcr-record { display:flex; justify-content:space-between; gap:10px; width:100%; padding:12px 0; border:0; border-bottom:1px solid #edf1f4; background:#fff; color:#52768a; font:inherit; text-align:left; cursor:pointer; }
+#merchant-screen-set .mcr-record>span { display:grid; gap:6px; min-width:0; }
+#merchant-screen-set .mcr-record>span:last-child { text-align:right; }
+#merchant-screen-set .mcr-record small { color:#96a6af; font-size:10px; overflow-wrap:anywhere; }
+#merchant-screen-set .mcr-steps { padding:10px; background:#ebf6fb; border-radius:9px; font-size:11px; color:#5a91a9; line-height:1.6; }
+#merchant-screen-set .mcr-items { display:grid; gap:10px; margin:14px 0; }
+#merchant-screen-set .mcr-items>div { display:flex; justify-content:space-between; gap:12px; font-size:12px; }
+#merchant-screen-set .mcr-items span { min-width:0; overflow-wrap:anywhere; }
+#merchant-screen-set .mcr-description { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.8; }
+#merchant-screen-set .mcr-consent { display:flex; gap:8px; align-items:center; font-size:12px; line-height:1.7; }
+#merchant-screen-set .mcr-consent input { width:18px; height:18px; flex:none; }
+#merchant-screen-set .mcr [data-mcr-error] { margin:0; color:#bd6073; font-size:12px; }
+
+#merchant-screen-set .mcr textarea {box-sizing:border-box;width:100%;padding:10px;border:1px solid #dce5eb;border-radius:10px;font:inherit;color:inherit;}
+
+#merchant-screen-set .mcr-offers .cr-plan-heading>strong {font-size:12px;color:#355c70;text-align:left;}
+#merchant-screen-set .mcr-demo-scenes>div {display:flex;gap:8px;margin-top:8px;}
+#merchant-screen-set .mcr-demo-scenes button {flex:1;min-width:0;min-height:40px;padding:8px;border:1px solid #dce8ef;border-radius:9px;background:#f4fafc;color:#47758a;font:inherit;font-size:11px;cursor:pointer;}
+#merchant-screen-set .mcr,#merchant-screen-set .mcr>* {min-width:0;max-width:100%;box-sizing:border-box;}
+#merchant-screen-set .mcr .mss-admin-card {min-width:0;box-sizing:border-box;}
+
+#merchant-screen-set .mcr-materials { grid-column:1/-1; padding:4px 10px; background:#f3f8fc; border-radius:12px; font-size:13px; }
+#merchant-screen-set .mcr-materials summary { cursor:pointer; padding:10px 0; font-weight:600; color:#236b88; }
+#merchant-screen-set .mcr-materials details div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; color:#415c71; }
+#merchant-screen-set .mcr-materials details b { white-space:nowrap; }
+#merchant-screen-set .mcr-materials details div:last-child { border-top:1px dashed #cedfe8; }
+#merchant-screen-set .mcr-materials button { width:100%; text-align:left; border-radius:0; border-top:1px solid #dce9f1; background:transparent; padding:8px 0; color:#176882; font-size:13px; overflow-wrap:anywhere; }

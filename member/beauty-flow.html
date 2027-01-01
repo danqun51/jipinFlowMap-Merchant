@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf7">
+<title>最惠变美 · 客户端交互图</title>
+<link rel="stylesheet" href="beauty-flow.css?v=1221map">
+<link rel="stylesheet" href="beauty-project-copy.css?v=1221map">
+</head>
+<body id="device">
+<header class="bar">
+  <div class="bar-inner">
+    <h1><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><path id="petal" d="M17 17C7 17 2 13 3 4 12 3 17 7 17 17Z"/><use href="#petal" transform="rotate(90 18 18)"/><use href="#petal" transform="rotate(180 18 18)"/><use href="#petal" transform="rotate(270 18 18)"/></g></svg>最惠变美<span>客户端交互图</span></h1>
+    <div class="actions">
+      <button class="tool" id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>商户配置演示</button>
+      <button class="play" id="start"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.4q0-.8.8-.4l9 5.5q.8.5 0 1l-9 5.5q-.8.4-.8-.4Z"/></svg>从头体验</button>
+    </div>
+  </div>
+  <nav aria-label="跳到流程阶段">
+    <a href="#stage1">开场与抢单</a><a href="#stage2">确认与下单</a><a href="#stage3">订单与履约</a>
+    <button type="button" id="compact" aria-pressed="false" title="切换缩略图大小"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>总览</button>
+  </nav>
+</header>
+<main>
+  <div class="context">
+    <button id="scenario"><i></i><b></b><span></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6 4 5 5-5 5"/></svg></button>
+    <p>点击缩略图，从该页开始体验<span> · 缩略图为示例</span></p>
+  </div>
+  <div id="canvas">
+    <svg id="lines" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9Z" fill="#b06a80"/></marker></defs><g></g></svg>
+    <div id="stages"></div>
+  </div>
+  <footer>集逍会员 · 最惠变美<span>仅供交互演示，不会真实下单或扣款</span></footer>
+</main>
+<dialog id="player" aria-labelledby="nodeTitle">
+  <div class="player-bar"><button id="leave" aria-label="返回交互图">‹ 交互图</button><b id="nodeTitle"></b><button id="reload">重看</button></div>
+  <div id="screen"></div>
+  <div class="player-foot"><button id="prev">‹ 上一节点</button><span>模拟体验 · 不扣款</span><button id="next">下一节点 ›</button></div>
+</dialog>
+<dialog id="config" aria-labelledby="configTitle">
+  <header class="topbar"><button type="button" class="back-button" id="cancel" aria-label="返回交互图">‹</button>
+    <h2 id="configTitle">项目活动</h2><button id="project-template" type="button">模板设置</button></header>
+  <div class="config-body">
+    <div class="context-note"><b>商户配置演示</b><p>切换条件查看会员端的对应流程。设置只用于本张交互图。</p></div>
+    <form id="conditions"></form>
+  </div>
+  <div class="config-footer"><button class="secondary" id="reset">恢复默认</button><button class="primary" id="apply" type="submit" form="conditions">更新交互图</button></div>
+</dialog>
+<script src="beauty-copy.js?v=service1"></script>
+<script src="beauty-project-copy.js?v=service1"></script>
+<script src="beauty-flow.js?v=terms4"></script>
+</body></html>

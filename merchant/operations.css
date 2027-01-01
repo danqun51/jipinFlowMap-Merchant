@@ -1,0 +1,99 @@
+.ops-window{padding:0;border:none;border-radius:18px;width:min(92vw,390px);max-height:82dvh;background:#f5f8fc;color:#193750;font:14px/1.5 system-ui;margin:auto;overscroll-behavior:contain}
+.ops-window::backdrop{background:#19374f88;backdrop-filter:blur(3px)}
+.ops-window header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:white;position:sticky;top:0;z-index:1;font-size:16px}
+.ops-window button,.ops-row button{border:0;color:#226b9d;background:#eaf4fc;border-radius:9px;padding:8px 10px;font-size:13px;cursor:pointer}
+.ops-window header button{width:32px;height:32px;font-size:19px;line-height:1;padding:0}
+.ops-window header [data-close]{margin-left:auto}
+.ops-window main{padding:12px 14px}
+.ops-window .ops-row,.ops-window .ops-order{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e7edf5;width:100%;box-sizing:border-box;padding:13px 10px;justify-content:space-between;color:#173650;text-align:left;margin-bottom:9px;border-radius:13px}
+.ops-window .ops-order{display:block}
+.ops-window small,.ops-window p{display:block;color:#516982;margin:5px 0;font-size:12px}
+.ops-window .ops-primary,.ops-demo{padding:12px;text-align:center;width:100%;border:0;background:#2386c0;color:white;border-radius:11px;margin-block:8px}
+.ops-window h4{margin:14px 0 6px}
+#merchant-screen-set .ops-demo{background:#e4f4ff;color:#145e8e;margin:5px 0;font-size:13px;cursor:pointer}
+#merchant-screen-set .ops-tools{display:flex;gap:4px;flex:none}
+#merchant-screen-set .ops-tools button{background:#ffffff28;color:#fff;border:1px solid #ffffff58;white-space:nowrap;border-radius:8px;padding:6px;font:500 11px system-ui}
+#merchant-screen-set.mss-interactive .mss-freegift-summary:has(.ops-tools){display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#merchant-screen-set.mss-interactive .mss-freegift-summary:has(.ops-tools)>div:first-of-type{flex:1;min-width:90px}
+#merchant-screen-set .ops-tools{margin-left:auto}
+#merchant-screen-set.mss-interactive .ops-head{display:grid;grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;gap:6px}
+#merchant-screen-set.mss-interactive .ops-head :is(.mss-freegift-more,[data-po-more]){grid-column:2;grid-row:1;justify-self:end;margin:0}
+#merchant-screen-set.mss-interactive .ops-head .ops-type{grid-row:1;grid-column:1}
+#merchant-screen-set.mss-interactive .ops-head .mss-activity-card-head-meta{justify-self:end}
+#merchant-screen-set .ops-type,#merchant-screen-set .ops-rp>span,#merchant-screen-set .ops-local{display:inline-flex;border-radius:6px;padding:4px 7px;background:#e5f3ff;color:#1a628b;font-size:11px;font-weight:600}
+#merchant-screen-set .ops-rp{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#merchant-screen-set .ops-local{background:#def7ea;color:#166546}
+#merchant-screen-set .ops-rp .ops-low,.ops-order .ops-low{background:#fff0cb;color:#734c10}
+#merchant-screen-set .ops-red-tabs{display:flex;gap:4px;background:#e2eff9;border-radius:11px;padding:4px;margin-bottom:9px}
+#merchant-screen-set .ops-red-tabs button{flex:1;background:transparent;color:#325270;border:0;border-radius:8px;padding:9px 0;font:600 13px system-ui}
+#merchant-screen-set .ops-red-tabs [aria-pressed=true]{background:#fff;color:#176ca6}
+#merchant-screen-set .ops-phone,#merchant-screen-set .ops-order-btn{color:#196b9b;background:#e9f6ff;border:0;font-size:11px;padding:4px 7px;border-radius:6px;cursor:pointer}
+#merchant-screen-set .ops-order-btn{display:block;margin:0 0 7px auto;padding:6px 11px}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four{padding-block:4px;row-gap:1px}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four>div{padding-block:4px;min-height:0}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four dd{margin:1px 0}
+#merchant-screen-set .mss-drawer-menu button[hidden],#merchant-screen-set .mss-cao-wallet[hidden],#merchant-screen-set .mss-metrics div[hidden]{display:none!important}
+#merchant-screen-set .mss-profile-status-options.is-locality label:last-child{grid-column:auto}
+
+#merchant-screen-set.mss-interactive .mss-freegift-card .mss-freegift-card-head.ops-head{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;grid-template-rows:auto auto;align-items:center;min-height:0;gap:4px 8px}
+#merchant-screen-set.mss-interactive .mss-freegift-card .ops-head .ops-type{grid-column:1/3}
+#merchant-screen-set.mss-interactive .mss-freegift-card .ops-head .mss-freegift-more{grid-column:3;grid-row:1}
+#merchant-screen-set.mss-interactive .mss-freegift-card .ops-head .mss-freegift-state{grid-column:1;grid-row:2}
+#merchant-screen-set.mss-interactive .mss-freegift-card .ops-head>:is(.mss-activity-card-head-meta,small){grid-column:2/4;grid-row:2;justify-self:start}
+#merchant-screen-set.mss-interactive .mss-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#merchant-screen-set.mss-interactive .mss-selected-grid button{min-height:56px;padding-inline:6px;grid-template-columns:9px 28px minmax(0,1fr);gap:5px}
+#merchant-screen-set.mss-interactive .mss-selected-grid button>span{width:28px;height:28px}
+#merchant-screen-set.mss-interactive .mss-selected-grid button>b{font-size:12px}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four:has([data-activity-summary-query])>div{padding:5px 0;min-height:0}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four:has([data-activity-summary-query]) dd b{font-size:16px;line-height:1.15}
+#merchant-screen-set.mss-interactive .mss-freegift-totals.is-four:has([data-activity-summary-query]) dd{margin:1px 0;line-height:1}
+#merchant-screen-set.mss-interactive .mss-work-manager .mss-metrics{grid-template-columns:repeat(3,1fr)}
+#merchant-screen-set.mss-interactive .mss-freegift-body .team-badge{margin-left:5px;vertical-align:middle;font-size:10px}
+#merchant-screen-set.mss-interactive .ops-tools{max-width:126px}
+#merchant-screen-set.mss-interactive [data-activity-menu][hidden]{display:none!important}
+
+#merchant-screen-set .mss-freegift-summary .ops-tools button[hidden]{display:none}
+#merchant-screen-set.mss-interactive .mss-freegift-hero .mss-freegift-summary .ops-tools{display:flex;flex-flow:row wrap;gap:4px;min-width:0}
+#merchant-screen-set.mss-interactive .mss-freegift-hero .mss-freegift-summary .ops-tools button{flex:0 0 auto}
+
+#merchant-screen-set.mss-interactive .audit-regions .audit-map{background:#e7effe;color:#285899;display:inline-flex;gap:4px;align-items:center}
+#merchant-screen-set .audit-map:before{content:'';width:12px;height:12px;background:currentColor;clip-path:polygon(0 13%,32% 0,66% 14%,100% 1%,100% 87%,66% 100%,32% 86%,0 99%,0 13%,30% 5%,30% 80%,38% 82%,38% 7%,61% 16%,61% 92%,70% 90%,70% 11%,0 13%)}
+#merchant-screen-set .audit-regions [data-edit-area]{background:#e5f7ef!important;color:#195c49!important}
+#merchant-screen-set .mss-freegift-member-tags>.is-type{order:-3}
+#merchant-screen-set .ops-rp>.ops-type{order:-4;align-self:flex-start}
+#merchant-screen-set .ops-phone{white-space:nowrap;cursor:pointer}
+
+#merchant-screen-set .ops-demo{display:block;position:absolute;top:14px;left:52px;width:auto;white-space:nowrap;margin:0;background:#ffffff24;color:white;font-size:10px;line-height:20px;z-index:5;padding:3px 8px;border-radius:11px}
+
+
+#merchant-screen-set.mss-interactive :is(.mss-freegift-action-drawer,.mss-fq-panel:not(.is-filters),.mss-activity-action-drawer).is-open,
+#merchant-screen-set.mss-interactive .mss-fq-layer .mss-fq-panel:not(.is-filters),
+#merchant-screen-set.mss-interactive .po-sheet-layer.is-drawer .po-sheet{
+  top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0 auto!important;max-height:87%!important;height:auto!important;width:100%!important;max-width:100%!important;transform:none!important;border-radius:19px 19px 0 0!important;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);overflow-y:auto}
+#merchant-screen-set.mss-interactive .po-sheet-layer.is-drawer{align-items:flex-end;padding:0}
+#merchant-screen-set .mss-fq-layer:has(.mss-fq-panel:not(.is-filters)){display:flex;align-items:flex-end;justify-content:center;padding:0}
+#merchant-screen-set .mss-fq-layer [data-bd-year]{width:100%;padding:10px;border-radius:9px;border:1px solid #d6e5ee;background:white;font:inherit}
+.ops-window.jp-bottom{position:fixed;inset:auto 0 0;margin:auto;width:min(100%,440px);border-radius:20px 20px 0 0}
+#merchant-screen-set .jp-red-head{display:flex;align-items:center;justify-content:space-between;padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #e6eef4}
+#merchant-screen-set .jp-red-head button{background:#f7fafc;color:#627283;padding:7px;border:1px solid #e2ebf1;border-radius:9px;min-width:33px}
+#merchant-screen-set.mss-interactive .ops-head{position:relative;row-gap:18px!important}
+#merchant-screen-set.mss-interactive .ops-head:after{content:'';position:absolute;left:0;right:0;top:42px;height:1px;background:#e6edf3}
+#merchant-screen-set.mss-interactive .ops-head>.ops-type{display:inline-flex;align-items:center;min-height:24px;padding:4px 8px;font-size:11px}
+#merchant-screen-set.mss-interactive :is(.mss-freegift-member,.po-customer,.mss-lottery-member,.ah-person):has(.jp-contact){display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;align-items:start;gap:8px!important;margin:13px 0!important}
+#merchant-screen-set.mss-interactive .mss-freegift-member-name{display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.55}
+#merchant-screen-set.mss-interactive .jp-gender{display:inline-block;color:#974761;background:#ffedf3;border-radius:6px;font:600 10px/1.6 system-ui;padding:2px 6px;vertical-align:middle}
+#merchant-screen-set.mss-interactive .jp-contact{display:flex!important;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px!important;margin-top:7px!important;color:#536b7c}
+#merchant-screen-set.mss-interactive .jp-contact :is(button,.jp-dial){display:inline-flex!important;align-items:center!important;justify-content:center;gap:3px;min-height:26px!important;height:26px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 6px!important;border-radius:7px;border:1px solid #d7e9f4;color:#126085;background:#edf7fc;font-size:11px!important}
+#merchant-screen-set.mss-interactive .jp-contact .jp-dial{background:#e6f7f6;color:#246d76;border-color:#cce9e7}
+#merchant-screen-set .jp-contact .jp-dial svg{width:13px;height:13px}
+#merchant-screen-set.mss-interactive .audit-position{gap:6px;row-gap:5px;margin-block:3px 6px}
+#merchant-screen-set .ops-rp{margin:10px 0}
+#merchant-screen-set .mss-redpacket-record header{margin-top:10px}
+#merchant-screen-set .ah-item[data-record]{padding:14px;margin-bottom:12px;background:white}
+
+
+#merchant-screen-set .mss-redpacket-record .jp-gender{width:max-content!important;display:inline-flex;margin-left:6px}
+#merchant-screen-set .po-customer [data-po-sheet=level]{border:0;color:#216896;background:#e9f4fd;border-radius:6px;padding:2px 6px;font-size:11px}
+#merchant-screen-set .jp-contact .jp-dial{white-space:nowrap}
+#merchant-screen-set .mss-freegift-action-drawer{max-height:86%!important}
+#merchant-screen-set .ops-head [data-po-more]{margin-left:auto}

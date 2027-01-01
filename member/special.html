@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="assets/fonts/noto-sans-sc-ui.woff2" as="font" type="font/woff2" crossorigin>
+
+<title>集逍会员 · 特价活动</title>
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="activity-tones.css?v=c1209p">
+<script src="member-theme.js?v=c1209d"></script>
+<script src="member-campaigns.js?v=invite3"></script>
+<link rel="stylesheet" href="activity-link.css?v=c1207a">
+<script src="activity-qr-lib.js?v=1" defer></script>
+<script src="activity-link.js?v=invite4" defer></script>
+<link rel="stylesheet" href="./activity-finish.css?v=invite3"><script src="./activity-finish.js?v=invite3"></script>
+</head>
+<body class="tone-rouge">
+
+<div id="app">
+  <aside id="demo" aria-label="演示面板">
+    <div class="dm-head"><b>今日特价 · 演示</b><button type="button" class="dm-x" id="dmClose">收起</button></div>
+    <p class="dm-desc">特价付款流程：立即购买 → 选择店员 → 填写资料 → 付款 → 付款成功。</p>
+    <div class="dm-g"><div class="dm-l">直接打开某类单品（活动首页里也能点）</div><div class="dm-chips" id="dmKinds"></div></div>
+    <div class="dm-g"><div class="dm-l">转发佣金（商户端开关，奖励 ¥2）</div><div class="dm-chips" id="dmComm"><button type="button" data-comm="1">开启</button><button type="button" data-comm="0">关闭</button></div></div>
+    <div class="dm-g"><div class="dm-l">体验流程（点击后从头开始）</div><div class="dm-acts" id="dmFlows"></div></div>
+    
+    <p class="dm-foot">付款为模拟微信支付，不会真实扣款。同一会员限购 1 份，付款后再点「立即购买」会提示已购买。</p>
+  </aside>
+
+  <div id="device">
+    <main id="phone">
+      <header class="top"><div class="tl"><nav class="ncap" id="navCap" aria-label="页面导航"><button type="button" class="nc" id="backBtn" data-cl="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span id="backTxt">返回</span></button><i class="nc-sep" id="ncSep" aria-hidden="true"></i><button type="button" class="nc" id="homeBtn" data-cl="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span>首页</span></button></nav></div><h1 id="clTitle">今日特价详情</h1><div class="tr" aria-hidden="true"></div></header>
+      <div id="screens"></div>
+    </main>
+
+    <dialog class="iv" id="galleryViewer" aria-labelledby="galleryTitle">
+      <div class="iv-top">
+        <button type="button" class="iv-x" data-cl="galleryClose" aria-label="关闭大图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="iv-count" id="galleryCount" aria-live="polite"></span><span class="iv-sp" aria-hidden="true"></span>
+      </div>
+      <div class="iv-track" id="galleryTrack" tabindex="0" aria-label="图片，轻点退出，双击放大，左右滑动切换"></div>
+      <div class="iv-cap"><h2 id="galleryTitle"></h2><p id="gallerySub"></p></div>
+      <div class="iv-thumbs" id="galleryThumbs" role="tablist" aria-label="选择图片"></div>
+      <p class="iv-hint">轻点退出 · 双击放大 · 左右滑动切换</p>
+    </dialog>
+
+    <!-- 规则说明（右上角按钮） -->
+    <div class="ovl" id="rulesSheet" hidden><div class="mask" data-cl="rulesClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="ruT">
+        <p class="sh-t" id="ruT">特价说明</p><p class="sh-s">妮采会员中心 · 今日特价规则</p>
+        <ol class="notes" id="ruList"></ol>
+        <button type="button" class="btn" data-cl="rulesClose" style="margin-top:18px">知道了</button>
+      </div></div>
+
+    <!-- 导航到店（门店弹窗） -->
+    <div class="ovl" id="storeSheet" hidden><div class="mask" data-cl="storeClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="sdT">
+        <p class="sh-t" id="sdT">领取门店</p><p class="sh-s">到店报手机号，由接待店员核销领取</p>
+        <div class="store-card">
+          <p class="sc-nm"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="sdName">集逍美妆 · 白云旗舰店</span><em class="open">营业中</em></p>
+          <div class="rows" id="sdRows"></div>
+        </div>
+        <p class="store-tip">付款并经门店审核通过后，即可到店领取</p>
+        <div class="duo"><button type="button" class="btn ghost" data-cl="storeClose">关闭</button><button type="button" class="btn" data-cl="openMap">打开地图导航</button></div>
+      </div></div>
+
+    <!-- 微信原生：支付（上线调用 wx.requestPayment） -->
+    <div class="ovl wx" id="paySheet" hidden><div class="mask" data-cl="payCancel"></div>
+      <div class="wx-pay" role="dialog" aria-modal="true" aria-labelledby="wpT">
+        <div id="wpForm">
+          <div class="wp-top"><button type="button" class="wp-x" data-cl="payCancel" aria-label="关闭">×</button><span id="wpT">微信支付</span><span style="width:24px"></span></div>
+          <p class="wp-m">集逍美妆 · 妮采会员特价</p>
+          <p class="wp-amt">¥<b id="wpAmt">0.00</b></p>
+          <div class="wp-row"><span>付款方式</span><b>零钱 ›</b></div>
+          <button type="button" class="wp-pay" data-cl="payDo">支付</button>
+          <p class="wp-demo">演示：模拟微信支付，不会真实扣款</p>
+        </div>
+        <div class="wp-state" id="wpBusy" hidden><div class="wp-spin"></div><p>支付中…</p></div>
+        <div class="wp-state" id="wpDone" hidden><div class="wp-ok">✓</div><p><b>支付成功</b></p></div>
+      </div></div>
+
+    <!-- 微信原生：位置授权 -->
+    <div class="ovl wx" id="locSheet" hidden><div class="mask" data-cl="locDeny"></div>
+      <div class="wx-dlg" role="dialog" aria-modal="true" aria-labelledby="locT">
+        <div class="wx-app"><span class="wx-logo">N</span>妮采会员中心</div>
+        <p class="wx-dt" id="locT">申请获取你的位置信息</p>
+        <p class="wx-dd">用于为你匹配最近的领取门店与到店导航</p>
+        <div class="wx-acts"><button type="button" data-cl="locDeny">拒绝</button><button type="button" class="ok" data-cl="locAllow">允许</button></div>
+      </div></div>
+
+    <!-- 登录：手机号快捷填写 -->
+    <div class="ovl" id="loginSheet" hidden><div class="mask" data-cl="loginClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="lgT">
+        <p class="sh-t" id="lgT">登录妮采会员</p><p class="sh-s">登录后可参与会员专属特价</p>
+        <button type="button" class="wxphone" id="lgPhoneBtn" data-cl="getPhone"><span id="lgPhoneTxt">手机号快捷填写</span></button>
+        <p class="lg-tip" id="lgPhoneTip">使用微信绑定的手机号，用于接收订单通知</p>
+        <button type="button" class="btn" id="lgNext" data-cl="loginNext" disabled>下一步</button>
+      </div></div>
+
+    <!-- 微信原生：手机号授权 -->
+    <div class="ovl wx" id="wxAuth" hidden><div class="mask"></div>
+      <div class="wx-dlg" role="dialog" aria-modal="true" aria-labelledby="waT">
+        <div class="wx-app"><span class="wx-logo">N</span>妮采会员</div>
+        <p class="wx-dt" id="waT">申请获取并验证你的手机号</p>
+        <p class="wx-dd">用于会员登录与订单通知<br>微信绑定号码 138****6620</p>
+        <div class="wx-acts"><button type="button" data-cl="authDeny">拒绝</button><button type="button" class="ok" data-cl="authAllow">允许</button></div>
+      </div></div>
+
+    <!-- 头像昵称 -->
+    <div class="ovl" id="profileSheet" hidden><div class="mask" data-cl="profClose"></div>
+      <div class="sh pf-sh" role="dialog" aria-modal="true" aria-labelledby="pfT">
+        <p class="pf-kick">MEMBER PROFILE</p>
+        <p class="sh-t" id="pfT">完善个人信息</p><p class="sh-s">便于门店识别你的身份，到店服务更顺畅</p>
+        <div class="lg-avw"><button type="button" class="lg-av" id="lgAvatar" data-cl="chooseAvatar" aria-label="选择头像"></button><i class="lg-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3.2l1.9-2.6h5.8l1.9 2.6H20V19H4z"/><circle cx="12" cy="13.4" r="3.2"/></svg></i></div>
+        <p class="lg-avt" id="lgAvTxt">点击设置头像</p>
+        <div class="lg-grp">
+          <label class="lg-row"><span>昵称</span><input class="lg-fi" id="lgName" maxlength="12" placeholder="可直接使用微信昵称" autocomplete="nickname"></label>
+          <label class="lg-row"><span>姓名</span><input class="lg-fi" id="lgReal" maxlength="12" placeholder="请输入真实姓名" autocomplete="name"></label>
+          <div class="lg-row" role="radiogroup" aria-labelledby="lgGdL"><span id="lgGdL">性别</span><div class="lg-gd"><button type="button" role="radio" aria-checked="false" data-cl="gender" data-g="女"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>女</button><button type="button" role="radio" aria-checked="false" data-cl="gender" data-g="男"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M13.6 10.4L19 5M14.6 5H19v4.4"/></svg>男</button></div></div>
+        </div>
+        <p class="lg-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>仅用于门店识别与服务登记，不会对外展示</p>
+        <button type="button" class="btn dim" id="lgSubmit" data-cl="profileDone" aria-disabled="true">完成并继续</button>
+      </div></div>
+
+    <!-- 微信原生：选择头像 -->
+    <div class="ovl wx" id="avSheet" hidden><div class="mask" data-cl="avClose"></div>
+      <div class="wx-as" role="dialog" aria-modal="true" aria-label="选择头像">
+        <p>选择头像</p><button type="button" data-cl="avWx">使用微信头像</button><button type="button" data-cl="avAlbum">从相册选择</button><button type="button" data-cl="avCamera">拍照</button>
+        <div class="gap"></div><button type="button" data-cl="avClose">取消</button>
+      </div></div>
+
+    <!-- 接待店员 -->
+    <div class="ovl" id="staffSheet" hidden><div class="mask" data-cl="staffClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="stT">
+        <p class="sh-t" id="stT">选择接待店员</p><p class="sh-s">到店后由该店员为你核销领取</p>
+        <div class="staff" id="staffList" role="radiogroup" aria-labelledby="stT"></div>
+        <button type="button" class="btn" data-cl="staffDone">确定</button>
+      </div></div>
+
+    <!-- 生日滚轮 -->
+    <div class="ovl" id="birthSheet" hidden><div class="mask" data-cl="closeBirth"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="bdT">
+        <p class="sh-t" id="bdT">选择生日</p>
+        <div class="cal" role="radiogroup" aria-label="历法"><button type="button" role="radio" aria-checked="true" data-cl="calSolar">阳历</button><button type="button" role="radio" aria-checked="false" data-cl="calLunar">阴历</button></div>
+        <div class="wheels"><div class="wh-band"></div><div class="wh" id="wY" tabindex="0" aria-label="年，上下滑动选择"></div><div class="wh" id="wM" tabindex="0" aria-label="月，上下滑动选择"></div><div class="wh" id="wD" tabindex="0" aria-label="日，上下滑动选择"></div></div>
+        <p class="wh-hint" id="whHint"></p>
+        <div class="duo"><button type="button" class="btn ghost" data-cl="closeBirth">取消</button><button type="button" class="btn" data-cl="okBirth">确定</button></div>
+      </div></div>
+
+    <!-- 僵尸账户逐项核对 -->
+    <div class="ovl" id="askSheet" hidden><div class="mask"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+        <p class="ask-k" id="askKicker">第 1 项 / 共 3 项</p><p class="sh-t" id="askTitle">是否更改手机号</p><p class="ask-v" id="askVal">—</p>
+        <div id="askViewAsk"><p class="ask-h">当前为账号原有信息，如需修改请点「去更改」</p>
+          <div class="duo"><button type="button" class="btn ghost" data-cl="askSkip">保持不变</button><button type="button" class="btn" data-cl="askEdit">去更改</button></div></div>
+        <div id="askViewEdit" hidden><input class="lg-in" id="askInput" maxlength="40" placeholder="请输入新的信息" aria-label="新的信息">
+          <div class="duo"><button type="button" class="btn ghost" data-cl="askCancel">取消</button><button type="button" class="btn" data-cl="askSave">保存</button></div></div>
+      </div></div>
+
+    <!-- 领取条件提示 -->
+    <div class="ovl mid" id="tipSheet" hidden><div class="mask" data-cl="tipClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="tpTitle">
+        <div class="tp-ico" id="tpIco" aria-hidden="true"></div><p class="sh-t" id="tpTitle"></p><p class="sh-s" id="tpDesc" style="margin-bottom:0;line-height:1.7"></p>
+        <div class="tp-info" id="tpInfo" hidden></div>
+        <div class="next" id="tpNext" hidden><span id="tpNextLabel">下期领取周期</span><b id="tpNextVal"></b></div>
+        <div class="tp-acts" id="tpActs"><button type="button" class="btn ghost" id="tpOkBtn" data-cl="tipClose">我知道了</button><button type="button" class="btn" id="tpDetail" data-cl="tipDetail">查看详情</button></div>
+      </div></div>
+
+    <!-- 智能识别地址 -->
+    <div class="ovl" id="scanSheet" hidden><div class="mask" data-cl="closeScan"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="scT">
+        <p class="sh-t" id="scT">智能识别地址</p><p class="sh-s">把整段收货信息粘贴进来，自动拆成姓名、电话和地址</p>
+        <textarea class="scan-in" id="scanInput" aria-label="收货信息" placeholder="例如：张三 13900001001 广东省深圳市南山区科技园南路1号A座1201"></textarea>
+        <p class="scan-err" id="scanErr" hidden>没识别出有效地址，换个格式再试试</p>
+        <div class="duo"><button type="button" class="btn ghost" data-cl="closeScan">取消</button><button type="button" class="btn" data-cl="doScan">识别并填入</button></div>
+      </div></div>
+
+    <!-- 分享 -->
+    <div class="ovl" id="shareSheet" hidden><div class="mask" data-cl="shareClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
+        <p class="sh-t" id="shT">分享给好友</p><p class="sh-s">分享卡片预览</p>
+        <div class="share-card" id="shareCard"></div><p class="share-reward" id="shareReward" hidden></p>
+        <div class="share-row"><button type="button" class="share-it" data-cl="shareWx"><i class="si si-wx" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13.2 6.5C7.9 6.5 3.6 10 3.6 14.4c0 2.5 1.4 4.7 3.6 6.2l-.8 3 3.4-1.8c1.1.3 2.2.5 3.4.5h.5a7.3 7.3 0 0 1-.3-2.1c0-4.6 4.3-8.3 9.6-8.3h.4c-.9-3.1-4.6-5.4-9-5.4z" fill="#fff"/><circle cx="10" cy="12.6" r="1.2" fill="#07c160"/><circle cx="16.3" cy="12.6" r="1.2" fill="#07c160"/><path d="M22.8 13.2c-4.4 0-8 3-8 6.7s3.6 6.7 8 6.7c.9 0 1.7-.1 2.5-.4l2.8 1.5-.7-2.5c1.9-1.2 3.2-3.1 3.2-5.3 0-3.7-3.5-6.7-7.8-6.7z" fill="#fff"/><circle cx="20.1" cy="18.6" r="1" fill="#07c160"/><circle cx="25.4" cy="18.6" r="1" fill="#07c160"/></svg></i>微信好友</button><button type="button" class="share-it" data-cl="shareMoments"><i class="si si-mo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9.5"/><path d="M16 6.5l5.2 9M25.2 13.4l-10.4.1M21.2 24.7l-5.2-9M10.8 24.6l5.2-9M6.8 18.6l10.4-.1M10.8 7.3l5.2 9.1"/></svg></i>朋友圈</button><button type="button" class="share-it" data-cl="shareQr"><i class="si si-qr" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="7" width="7" height="7" rx="1.5"/><rect x="18" y="7" width="7" height="7" rx="1.5"/><rect x="7" y="18" width="7" height="7" rx="1.5"/><path d="M18 18h3v3h-3zM22 22h3v3h-3zM22 18h3M18 25h2" stroke-linecap="round"/><rect x="9.6" y="9.6" width="1.8" height="1.8" fill="#fff" stroke="none"/><rect x="20.6" y="9.6" width="1.8" height="1.8" fill="#fff" stroke="none"/><rect x="9.6" y="20.6" width="1.8" height="1.8" fill="#fff" stroke="none"/></svg></i>活动二维码</button></div>
+        <button type="button" class="btn ghost" data-cl="shareClose">取消</button>
+      </div></div>
+
+    <!-- 活动二维码 -->
+    <div class="ovl" id="qrSheet" hidden><div class="mask" data-cl="qrClose"></div>
+      <div class="sh" role="dialog" aria-modal="true" aria-labelledby="qrT">
+        <p class="sh-t" id="qrT">活动二维码</p><p class="sh-s">扫码进入妮采今日特价</p>
+        <div class="qr" id="qrBox"></div>
+        <p class="lg-tip">演示图案 · 长按识别或截图保存，分享给好友一起抢</p>
+        <div class="duo"><button type="button" class="btn ghost" data-cl="qrClose">我知道了</button><button type="button" class="btn" data-cl="saveQr">保存二维码</button></div>
+      </div></div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+</div>
+<div id="dmScrim" hidden></div>
+<button type="button" id="dmFab" aria-controls="demo">演示切换</button>
+
+<script src="follow-mp.js?v=c1209w"></script>
+<script src="activity-location.js?v=1215sim"></script>
+<script src="special.js?v=invite3"></script>
+</body>
+</html>

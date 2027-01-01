@@ -1,0 +1,507 @@
+/* 最惠变美项目 · 黑金星光（body.tone-star）
+   结构照「今日特价」（special.css + sx-* 特刊结构），由 beauty.css 换色而来；后半段是这一版的新样式。 */
+.tone-star .sk-mist{
+  --bg:#f7f6f5;--surf:#ffffff;--surf2:#f0eeed;--ink:#2e2825;--mute:#8f8b89;--line:#e6e3e1;
+  --acc:#53453e;--acc-ink:#fff;--acc2:#6a5951;--rose:#cdb88e;--rose-2:#eadfc8;
+  --rad:18px;--brad:999px;--bw:0px;--bc:transparent;--sh:0 10px 26px -18px rgba(58,48,43,.45);
+  --btn-sh:0 10px 20px -12px rgba(58,48,43,.7);--btn-ls:.12em;--btn-w:600;--disp-w:700;
+  --top-bg:rgba(247,246,245,.9);--top-bd:1px solid #e7e4e2;--dock-bg:rgba(255,255,255,.96);--band:rgba(83,69,62,.12);
+  --sheet-bg:#fff;--sheet-r:22px;--rad-dlg:20px;--sa-r:999px;
+  --hero-bg:linear-gradient(180deg,#eeebea 0%,#f7f6f5 100%);--prod-sh:rgba(58,48,43,.2)}
+.tone-star .sk-mist .e-name{font-weight:700;letter-spacing:.04em}
+.tone-star .sk-mist .e-now b,.tone-star .sk-mist .dk-price b{font-weight:700}
+.tone-star .sk-mist .sec-h{color:var(--acc);letter-spacing:.24em}
+.tone-star .mist-word{-webkit-text-stroke:1px rgba(83,69,62,.16)}
+.tone-star .mist-disc{background:radial-gradient(ellipse,rgba(58,48,43,.2),transparent 70%)}
+.tone-star .dk-btn{background:linear-gradient(120deg,#726057,#443832)}
+
+/* ---------- 特刊版式（和「今日特价」同一套 sx-* 结构） ---------- */
+.tone-star .sx-home,.tone-star .sx-detail{padding-top:0;gap:0}
+
+/* ---------- 封面（压到约一屏的五分之一，商品在第一屏就能看到） ---------- */
+.tone-star .sx-cover{position:relative;z-index:3;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px;
+  margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));padding:16px calc(var(--gr) + 6px) 30px calc(var(--gl) + 6px);color:#f4f3f2}
+.tone-star .sx-cover::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);
+  background:radial-gradient(80% 70% at 100% 0%,rgba(205,184,142,.32),transparent 62%),linear-gradient(165deg,#6a5a52 0%,#3a302b 100%)}
+.tone-star .sx-issue{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-family:"Jost",var(--f-num,sans-serif);font-size:10px;letter-spacing:.32em;color:rgba(234,223,200,.8)}
+.tone-star .sx-rule{padding:0;border:0;background:none;font:inherit;font-family:var(--f-body);font-size:12px;letter-spacing:0;color:rgba(244,243,242,.75);cursor:pointer}
+.tone-star .sx-title{grid-column:1;margin:0;font-size:27px;font-weight:800;line-height:1.2;letter-spacing:.06em;color:#fff}
+.tone-star .sx-title em{font-style:normal;color:#e3d2b0}
+.tone-star .sx-off{grid-column:2;grid-row:2 / span 3;align-self:center;display:flex;align-items:flex-start;gap:3px;margin:0;line-height:.82}
+.tone-star .sx-off b{font-family:"Jost",var(--f-num,sans-serif);font-size:66px;font-weight:200;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#f6ecd9 0%,#cdb88e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e3d2b0}
+.tone-star .sx-off span{margin-top:4px;writing-mode:vertical-rl;font-size:12px;font-weight:600;letter-spacing:.3em;color:#eadfc8}
+.tone-star .sx-desc{grid-column:1;margin:6px 0 0;font-size:12.5px;color:rgba(244,243,242,.8)}
+.tone-star .sx-cover-foot{grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:6px;font-size:11.5px;color:rgba(244,243,242,.7)}
+.tone-star .sx-cover-foot b{margin:0 1px;font-family:"Jost",var(--f-num,sans-serif);font-size:15px;font-weight:600;color:#ecdcbc}
+.tone-star .sx-live{font-size:11.5px;color:#ecdcbc}
+
+/* ---------- 目录：文字页签 ---------- */
+.tone-star .sx-filter{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 48px);z-index:12;display:flex;gap:26px;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));
+  padding:8px calc(var(--gr) + 6px) 8px calc(var(--gl) + 6px);border:0;border-radius:0;background:rgba(247,246,245,.94);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tone-star .sx-filter button{flex:none;height:auto;padding:4px 0;border:0;border-radius:0;background:none;color:var(--mute);font-size:15px;font-weight:500;letter-spacing:.06em;box-shadow:none}
+.tone-star .sx-filter button i{margin-left:2px;font-style:normal;font-family:"Jost",var(--f-num,sans-serif);font-size:11px;vertical-align:super}
+.tone-star .sx-filter button[aria-selected="true"]{background:none;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+
+/* ---------- 商品：统一「左图右文」，一件一行，不再左右交替 ---------- */
+.tone-star .sx-list{display:flex;flex-direction:column}
+.tone-star .sx-item{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr);align-items:center;gap:14px;padding:16px 2px}
+.tone-star .sx-item + .tone-star .sx-item{border-top:1px solid rgba(205,184,142,.38)}
+.tone-star .sx-item[hidden]{display:none}
+.tone-star .sx-visual{position:relative;display:grid;place-items:center;width:124px;height:144px;padding:0;border:0;border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(70% 65% at 50% 55%,#fff 0,#f1f0ef 70%,#e9e5e3 100%)}
+.tone-star .sx-visual:active{transform:scale(.97)}
+.tone-star .sx-visual svg{position:relative;z-index:1;height:118px;width:auto;filter:drop-shadow(0 12px 12px rgba(58,48,43,.2))}
+.tone-star .sx-glow{position:absolute;left:50%;top:54%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(205,184,142,.55)}
+/* 折扣印章：固定在图片右上角 */
+.tone-star .sx-stamp{position:absolute;z-index:2;right:-8px;top:-6px;display:flex;align-items:baseline;justify-content:center;width:46px;height:46px;box-sizing:border-box;padding-top:15px;border-radius:50%;
+  font-style:normal;font-family:"Jost",var(--f-num,sans-serif);font-size:16px;font-weight:600;line-height:1;color:var(--acc);background:#fff;
+  box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(83,69,62,.45),0 6px 12px -8px rgba(58,48,43,.6);transform:rotate(-12deg)}
+.tone-star .sx-stamp small{margin-left:1px;font-family:var(--f-body);font-size:9px;font-weight:700}
+.tone-star .sx-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.tone-star .sx-kind{display:flex;align-items:baseline;gap:6px;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--acc2)}
+.tone-star .sx-kind b{font-family:"Jost",var(--f-num,sans-serif);font-size:12px;font-weight:500;letter-spacing:.06em;color:#b0aba8}
+.tone-star .sx-name{margin:1px 0 0;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:.02em;color:var(--ink)}
+.tone-star .sx-spec{margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;font-size:11.5px;line-height:1.5;color:var(--mute)}
+.tone-star .sx-pricerow{display:flex;align-items:baseline;gap:8px;margin:4px 0 0}
+.tone-star .sx-price{display:inline-flex;align-items:baseline;font-family:"Jost",var(--f-num,sans-serif);color:var(--acc)}
+.tone-star .sx-price small{font-size:13px;font-weight:500}
+.tone-star .sx-price b{font-size:30px;font-weight:500;line-height:1}
+.tone-star .sx-pricerow s{font-size:12px;color:var(--mute)}
+.tone-star .sx-stock{margin:0;font-size:11px;color:var(--mute)}
+.tone-star .sx-stock i{margin-left:6px;padding:1px 7px;border-radius:999px;font-style:normal;font-size:10.5px;background:#efedec;color:var(--acc2)}
+.tone-star .sx-acts{display:flex;align-items:center;gap:14px;margin-top:6px}
+.tone-star .sx-buy{height:34px;padding:0 16px;border:0;border-radius:999px;background:linear-gradient(120deg,#726057,#443832);color:#fff;font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;box-shadow:var(--btn-sh);cursor:pointer}
+.tone-star .sx-buy span{margin-left:3px}
+.tone-star .sx-buy:active{transform:scale(.96)}
+.tone-star .sx-buy.sold{background:#c9c6cc;box-shadow:none}
+.tone-star .sx-share{padding:0;border:0;background:none;font:inherit;font-size:12px;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* 结尾的门店信息：去掉卡片外框，只留一条玫瑰金细线 */
+.tone-star .sx-end{margin-top:6px}
+.tone-star .sx-end .card{padding:18px 4px;border-radius:0;background:transparent;box-shadow:none;border-top:1px solid rgba(205,184,142,.45)}
+.tone-star .sx-home .tip{margin-top:4px}
+
+/* ---------- 详情：满屏舞台 ---------- */
+.tone-star .sx-stage{position:relative;height:300px;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));overflow:hidden;clip-path:polygon(0 0,100% 0,100% 86%,0 100%);
+  background:radial-gradient(60% 55% at 55% 48%,#fff 0,#efedec 60%,#e5e0de 100%)}
+.tone-star .sx-word{position:absolute;left:-8px;top:22px;margin:0;white-space:nowrap;font-family:"Jost",var(--f-num,sans-serif);font-size:96px;font-weight:200;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(83,69,62,.18)}
+.tone-star .sx-stage-pic{position:absolute;left:50%;top:50%;z-index:2;padding:0;border:0;background:none;transform:translate(-50%,-48%);cursor:zoom-in}
+.tone-star .sx-stage-pic > span{display:block}
+.tone-star .sx-stage-pic svg{display:block;height:212px;width:auto;filter:drop-shadow(0 22px 18px rgba(58,48,43,.22))}
+.tone-star .sx-stage .sx-glow{top:52%;width:206px;height:206px;margin:-103px 0 0 -103px}
+.tone-star .sx-stamp.is-big{right:22px;top:auto;bottom:66px;width:80px;height:80px;padding-top:26px;font-size:28px}
+.tone-star .sx-stamp.is-big small{font-size:12px}
+.tone-star .sx-stage-cap{position:absolute;left:calc(var(--gl) + 4px);bottom:50px;z-index:3;display:flex;flex-direction:column;gap:3px;margin:0;font-family:"Jost",var(--f-num,sans-serif);font-size:10px;letter-spacing:.32em;color:#a7a29f}
+.tone-star .sx-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:6px;margin-top:-18px;padding:0 4px}
+.tone-star .sx-kindrow{display:flex;justify-content:space-between;align-items:center;margin:0}
+.tone-star .sx-kindrow em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--acc2)}
+.tone-star .sx-rule-link{padding:0;border:0;background:none;font:inherit;font-size:12px;color:var(--mute);cursor:pointer}
+.tone-star .sx-dname{margin:6px 0 0;font-size:28px;font-weight:800;line-height:1.22;letter-spacing:.02em;color:var(--ink)}
+.tone-star .sx-dspec{margin:0;font-size:12.5px;letter-spacing:.04em;color:var(--mute)}
+.tone-star .sx-dprice{display:flex;align-items:flex-end;gap:16px;margin:14px 0 4px;padding:12px 0 14px;border-top:1px solid rgba(205,184,142,.5);border-bottom:1px solid rgba(205,184,142,.5)}
+.tone-star .sx-price.is-big small{font-size:20px}
+.tone-star .sx-price.is-big b{font-size:58px;font-weight:400}
+.tone-star .sx-dorig{display:flex;flex-direction:column;gap:5px;padding-bottom:9px;font-size:12px}
+.tone-star .sx-dorig s{color:var(--mute)}
+.tone-star .sx-dorig b{padding:1px 8px;border-radius:999px;font-weight:600;color:#3a302b;background:linear-gradient(90deg,#efe2c8,#cdb88e)}
+.tone-star .sx-dstock{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:12px;color:var(--mute)}
+.tone-star .sx-dstock span{flex:none}
+.tone-star .sx-dstock b{font-family:"Jost",var(--f-num,sans-serif);font-size:14px;color:var(--acc)}
+.tone-star .sx-bar{flex:1;display:block;height:4px;border-radius:4px;background:#e7e4e2;overflow:hidden}
+.tone-star .sx-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#cdb88e,#53453e)}
+.tone-star .sx-low{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--acc2)}
+.tone-star .sx-low.is-soft{font-weight:400;color:var(--mute)}
+.tone-star .sx-body .terms{margin-top:12px;padding:14px 0 4px;border-radius:0;background:transparent;box-shadow:none;border-top:1px solid rgba(205,184,142,.5)}
+/* 图片：横向滑动的大图条，从屏幕左右出血 */
+.tone-star .sx-gallery{margin:22px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl))}
+.tone-star .sx-gal-h{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:0 calc(var(--gr) + 6px) 10px calc(var(--gl) + 6px)}
+.tone-star .sx-gal-h b{font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--acc)}
+.tone-star .sx-gal-h span{font-size:11px;color:var(--mute)}
+.tone-star .sx-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(var(--gr) + 6px) 6px calc(var(--gl) + 6px);scrollbar-width:none}
+.tone-star .sx-strip::-webkit-scrollbar{display:none}
+.tone-star .sx-thumb{flex:none;width:64%;aspect-ratio:1/1;scroll-snap-align:start;border-radius:20px;background:radial-gradient(circle at 50% 55%,#fff 0,#eeebea 78%)}
+.tone-star .sx-thumb .gallery-art svg{max-height:80%}
+.tone-star .sx-detail .sx-end{margin-top:14px}
+@media (prefers-reduced-motion:reduce){ .tone-star .sx-visual:active,.tone-star .sx-buy:active{transform:none} }
+
+/* ---------- 首页：付款方式小标签 + 附赠一行 ---------- */
+.tone-star .bx-chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
+.tone-star .bx-chips span{padding:2px 7px;border-radius:999px;background:#eeebea;color:#53453e;font-size:11px;line-height:1.5}
+.tone-star .bx-giftline{display:flex;align-items:center;gap:4px;margin:5px 0 0;font-size:12px;color:#8c7850}
+.tone-star .bx-giftline svg{width:14px;height:14px;flex:none}
+.tone-star .bx-giftline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 付款方式 / 付款计划 ---------- */
+.tone-star .bx-pay{margin-top:12px;padding:14px}
+.tone-star .sx-body .bx-pay,.tone-star .sx-body .bx-gifts{border-radius:14px;background:#fff;box-shadow:0 8px 22px -18px rgba(58,48,43,.5)}
+.tone-star .bx-opts{display:grid;gap:8px;margin-top:10px}
+.tone-star .bx-opt{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:1px solid #e6e3e1;border-radius:12px;background:#fbfafa;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tone-star .bx-opt span{flex:1;min-width:0;display:grid;gap:2px}
+.tone-star .bx-opt b{font-size:14px;font-weight:600}
+.tone-star .bx-opt small{font-size:12px;color:var(--mute)}
+.tone-star .bx-opt em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:#f3ead8;color:#8c7850}
+.tone-star .bx-dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #cbc6c4;background:#fff;position:relative}
+.tone-star .bx-opt[aria-checked="true"]{border-color:#53453e;background:#f4f3f2}
+.tone-star .bx-opt[aria-checked="true"] .bx-dot{border-color:#53453e}
+.tone-star .bx-opt[aria-checked="true"] .bx-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#53453e}
+.tone-star .bx-sub{margin:12px 0 6px;font-size:12px;color:var(--mute)}
+.tone-star .bx-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tone-star .bx-seg button{padding:9px 0;border:1px solid #e6e3e1;border-radius:999px;background:#fff;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.tone-star .bx-seg button[aria-checked="true"]{border-color:#53453e;background:#53453e;color:#fff}
+.tone-star .bx-sched{list-style:none;margin:10px 0 0;padding:0;border-top:1px dashed #e2dedc}
+.tone-star .bx-sched[hidden]{display:none}
+.tone-star .bx-sched li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #eceae9;font-size:13px}
+.tone-star .bx-pn{color:var(--ink);font-weight:600}
+.tone-star .bx-pd{color:var(--mute);font-size:12px}
+.tone-star .bx-sched b{font-weight:600;color:var(--ink)}
+.tone-star .bx-sched em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:#f2f1f1;color:var(--mute);min-width:44px;text-align:center}
+.tone-star .bx-sched em.due{background:#fbefe0;color:#a76a1f}
+.tone-star .bx-sched em.ok{background:#e4f2ec;color:#2d7a58}
+.tone-star .bx-sched li.is-paid b{color:var(--mute)}
+.tone-star .bx-paid{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--mute)}
+.tone-star .bx-paid b{color:#53453e;font-size:14px}
+.tone-star .bx-paybtn{width:100%;margin-top:12px}
+.tone-star .bx-s2pay{margin:6px 0 0;text-align:center;font-size:12px;color:var(--mute)}
+
+/* ---------- 附赠内容：未满足领取条件时，仅禁用领取按钮 ---------- */
+.tone-star .bx-gifts{margin-top:12px;padding:14px}
+.tone-star .bx-gnote{display:inline-flex;align-items:center;gap:3px}
+.tone-star .bx-gnote svg{width:12px;height:12px}
+.tone-star .bx-glist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.tone-star .bx-glist li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px}
+.tone-star .bx-gart{width:52px;height:52px;border-radius:12px;background:#f4f3f2;display:grid;place-items:center;overflow:hidden}
+.tone-star .bx-gart svg{width:46px;height:76px;margin-top:8px}
+.tone-star .bx-gcopy{min-width:0;display:grid;gap:2px;font-size:12px;color:var(--mute)}
+.tone-star .bx-gcopy b{font-size:14px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:6px}
+.tone-star .bx-gcopy b small{font-size:10px;font-weight:500;padding:1px 6px;border-radius:999px;background:#f3ead8;color:#8c7850}
+.tone-star .bx-gcopy em{font-style:normal;color:#8c7850}
+.tone-star .bx-gbtn{display:inline-flex;align-items:center;gap:3px;padding:6px 12px;border:0;border-radius:999px;background:#53453e;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+.tone-star .bx-gbtn svg{width:12px;height:12px}
+.tone-star .bx-gbtn:disabled{background:#e0dedd;color:#989593;cursor:not-allowed}
+.tone-star .bx-gst{font-size:12px;color:var(--mute)}
+.tone-star .bx-gst.due{color:#a76a1f}
+.tone-star .bx-gfoot{margin:10px 0 0;font-size:11px;color:var(--mute)}
+
+/* =====================================================================
+   最惠变美项目 · 黑金星光（body.tone-star）
+   上面是和特价同一套 sx-* 结构的基础样式（换成暖色）；下面是这一版自己的部分：
+   首页明星推荐大舞台、三种风格轮换的竖版海报卡、定金/赠品、赠品详情弹窗。
+   配色：墨黑 + 香槟金 + 朱红，和特价的酒红、预售的雾白、积分兑换的青瓷区分开。
+   ===================================================================== */
+.tone-star .sk-mist{
+  --bg:#f5f0e8;--surf:#ffffff;--surf2:#f4ede2;--ink:#1f1a15;--mute:#8f857a;--line:#eadfcf;
+  --acc:#1f1a15;--acc-ink:#fff;--acc2:#d63c2b;--rose:#d9b46a;--rose-2:#f1e2c2;
+  --sh:0 12px 28px -18px rgba(60,35,10,.45);--btn-sh:0 12px 22px -12px rgba(214,60,43,.65);
+  --top-bg:rgba(245,240,232,.92);--top-bd:1px solid #eadfcf;--band:rgba(217,180,106,.18);
+  --hero-bg:linear-gradient(180deg,#f1e6d3 0%,#f5f0e8 100%);--prod-sh:rgba(60,35,10,.22);
+  --gold:#d9b46a;--gold-2:#f3dfae;--red:#d63c2b;--red-2:#a8241a;--night:#16110d}
+.tone-star .dk-btn{background:linear-gradient(120deg,#ea5a3d,#c22a1d);box-shadow:var(--btn-sh)}
+.tone-star .dk-btn.ghost-dk{background:transparent}
+.tone-star .sk-mist .sec-h{color:#9a7a3e}
+.tone-star .sx-price{color:var(--red)}
+.tone-star .bx-chips span{background:#fbeee0;color:#a8241a}
+
+/* ---------- 首页 · 明星推荐：一整屏的黑金舞台 ---------- */
+.tone-star .st-home{padding-top:0;gap:0}
+.tone-star .st-stage{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-height:clamp(560px,calc(100svh - 118px),700px);margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));
+  padding:12px calc(var(--gr) + 8px) 18px calc(var(--gl) + 8px);color:#f6ead0;
+  background:radial-gradient(70% 46% at 50% 36%,rgba(243,223,174,.30),transparent 70%),radial-gradient(120% 80% at 50% 0%,#3a2a1c 0%,#1d1510 55%,#120d0a 100%);
+  border-radius:0 0 28px 28px}
+.tone-star .st-rays{position:absolute;left:50%;top:34%;z-index:-1;width:760px;height:760px;margin:-380px 0 0 -380px;fill:rgba(243,223,174,.075);animation:stSpin 60s linear infinite}
+@keyframes stSpin{to{transform:rotate(360deg)}}
+.tone-star .st-sp{position:absolute;z-index:-1;width:14px;height:14px;fill:#f3dfae;opacity:.8;animation:stTw 2.6s ease-in-out infinite}
+.tone-star .st-sp svg{display:block;width:100%;height:100%}
+.tone-star .st-sp.a{left:12%;top:22%}.tone-star .st-sp.b{right:14%;top:16%;width:10px;height:10px;animation-delay:.8s}
+.tone-star .st-sp.c{left:18%;top:46%;width:9px;height:9px;animation-delay:1.4s}.tone-star .st-sp.d{right:10%;top:40%;width:18px;height:18px;animation-delay:2s}
+@keyframes stTw{0%,100%{transform:scale(.6);opacity:.35}50%{transform:scale(1);opacity:.95}}
+.tone-star .st-top{display:flex;align-items:center;gap:8px;width:100%;margin:0}
+.tone-star .st-badge{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#2a1a0c;background:linear-gradient(90deg,#f6e3b4,#d9b46a)}
+.tone-star .st-live{font-size:11px;color:rgba(246,234,208,.72)}
+.tone-star .st-rule{margin-left:auto;padding:0;border:0;background:none;font:inherit;font-size:12px;color:rgba(246,234,208,.72);cursor:pointer}
+.tone-star .st-kicker{margin:10px 0 0;font-size:11px;letter-spacing:.2em;color:rgba(243,223,174,.7)}
+.tone-star .st-art{position:relative;display:block;margin:4px auto 0;padding:0;border:0;background:none;cursor:pointer}
+.tone-star .st-art .float{position:relative;z-index:2;display:block}
+.tone-star .st-art svg{display:block;height:clamp(150px,26svh,214px);width:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.tone-star .st-halo{position:absolute;left:50%;top:50%;z-index:1;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,240,205,.55) 0,rgba(217,180,106,.22) 45%,transparent 70%)}
+.tone-star .st-ped{position:absolute;left:50%;bottom:-6px;z-index:1;width:170px;height:26px;margin-left:-85px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(243,223,174,.55),rgba(217,180,106,.15) 55%,transparent 72%)}
+.tone-star .st-burst{position:absolute;right:calc(var(--gr) + 2px);top:64px;z-index:3;display:grid;place-items:center;width:88px;height:88px;font-style:normal;color:#fff;
+  background:#d63c2b;clip-path:polygon(50% 0,61% 13%,77% 6%,80% 23%,96% 27%,89% 42%,100% 55%,86% 64%,89% 81%,72% 81%,64% 97%,50% 88%,36% 97%,28% 81%,11% 81%,14% 64%,0 55%,11% 42%,4% 27%,20% 23%,23% 6%,39% 13%);
+  transform:rotate(-10deg);animation:stPop 2.4s ease-in-out infinite}
+.tone-star .st-burst b{display:block;margin-top:6px;font-family:"Jost",var(--f-num,sans-serif);font-size:32px;font-weight:600;line-height:1}
+.tone-star .st-burst small{display:block;margin-top:-16px;font-size:12px;font-weight:700}
+@keyframes stPop{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-6deg) scale(1.08)}}
+.tone-star .st-name{margin:10px 0 0;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:.06em;color:#fff;text-shadow:0 2px 18px rgba(217,180,106,.35)}
+.tone-star .st-spec{margin:6px 0 0;font-size:12px;color:rgba(246,234,208,.7)}
+.tone-star .st-price{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:8px 0 0}
+.tone-star .sx-price.is-star{color:#ffd88a}
+.tone-star .sx-price.is-star small{font-size:20px}
+.tone-star .sx-price.is-star b{font-size:56px;font-weight:500}
+.tone-star .st-orig{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:9px;font-size:12px}
+.tone-star .st-orig s{color:rgba(246,234,208,.55)}
+.tone-star .st-orig b{padding:1px 8px;border-radius:999px;color:#fff;background:#d63c2b}
+.tone-star .st-pay{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:12.5px;color:#f6ead0}
+.tone-star .st-pay b{padding:2px 9px;border-radius:6px;font-size:12px;color:#2a1a0c;background:#f3dfae}
+.tone-star .st-gift{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:8px 12px 8px 8px;border:1px dashed rgba(243,223,174,.6);
+  border-radius:16px;background:rgba(243,223,174,.10);color:#f6ead0;text-align:left;font:inherit;cursor:pointer}
+.tone-star .gr-pic{width:48px;height:48px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#fff}
+.tone-star .gr-pic img,.tone-star .bx-gart img,.tone-star .gs-pic img{display:block;width:100%;height:100%;object-fit:contain}
+.tone-star .gr-pic svg{width:42px;height:70px;margin-top:8px}
+.tone-star .gr-copy{min-width:0;display:grid;gap:2px}
+.tone-star .gr-copy b{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tone-star .gr-copy small{font-size:11.5px;color:rgba(246,234,208,.7)}
+.tone-star .st-gift em{font-style:normal;font-size:12px;color:#ffd88a;white-space:nowrap}
+.tone-star .st-cta{display:flex;gap:10px;width:100%;margin:14px 0 0}
+.tone-star .st-buy{flex:1;height:50px;border:0;border-radius:999px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.2em;color:#fff;cursor:pointer;
+  background:linear-gradient(120deg,#f0683f,#c9261a);box-shadow:0 12px 26px -10px rgba(214,60,43,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.tone-star .st-share{display:inline-flex;align-items:center;gap:6px;height:50px;padding:0 18px;border:1px solid rgba(243,223,174,.5);border-radius:999px;background:transparent;color:#f3dfae;font:inherit;font-size:14px;cursor:pointer}
+.tone-star .st-share svg{width:17px;height:17px}
+.tone-star .st-cd{margin:12px 0 0;font-size:12px;color:rgba(246,234,208,.7)}
+.tone-star .st-cd b{display:inline-block;min-width:26px;margin:0 3px;padding:2px 4px;border-radius:6px;font-family:"Jost",var(--f-num,sans-serif);font-size:14px;color:#2a1a0c;background:#f3dfae}
+.tone-star .st-more{margin:14px 0 4px;text-align:center;font-size:12.5px;color:var(--mute)}
+.tone-star .st-more span{display:inline-block;animation:stBob 1.6s ease-in-out infinite}
+@keyframes stBob{50%{transform:translateY(3px)}}
+@media (max-height:700px){
+  .tone-star .st-art svg{height:140px}.tone-star .st-halo{width:160px;height:160px;margin:-80px 0 0 -80px}
+  .tone-star .st-name{font-size:26px}.tone-star .sx-price.is-star b{font-size:46px}
+  .tone-star .st-burst{width:74px;height:74px;top:56px}.tone-star .st-burst b{font-size:26px}
+}
+
+/* ---------- 首页 · 更多项目：竖版海报卡，三种风格轮换，不做成一样的横条 ---------- */
+.tone-star .st-list{display:grid;gap:18px;margin-top:8px}
+.tone-star .pc{position:relative;overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.tone-star .pc-band{display:flex;align-items:baseline;gap:8px;margin:0;padding:10px 16px;font-size:12px}
+.tone-star .pc-band b{font-size:15px;font-weight:800;letter-spacing:.06em}
+.tone-star .pc-pic{position:relative;display:grid;place-items:center;width:100%;height:178px;padding:0;border:0;cursor:pointer;overflow:hidden}
+.tone-star .pc-pic svg{position:relative;z-index:1;height:150px;width:auto;filter:drop-shadow(0 14px 14px rgba(60,35,10,.22))}
+.tone-star .pc-glow{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%}
+.tone-star .pc-off{position:absolute;left:14px;top:12px;z-index:2;font-style:normal;font-family:"Jost",var(--f-num,sans-serif);font-size:30px;font-weight:600;line-height:1}
+.tone-star .pc-off small{font-family:var(--f-body);font-size:12px;font-weight:700;margin-left:2px}
+.tone-star .pc-gtag{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700}
+.tone-star .pc-gtag svg{width:13px;height:13px}
+.tone-star .pc-copy{padding:12px 16px 16px}
+.tone-star .pc-kind{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em}
+.tone-star .pc-name{margin:4px 0 0;font-size:21px;font-weight:800;letter-spacing:.03em}
+.tone-star .pc-spec{margin:4px 0 0;font-size:12px}
+.tone-star .pc-price{display:flex;align-items:baseline;gap:8px;margin:8px 0 0}
+.tone-star .pc-price .sx-price b{font-size:32px}
+.tone-star .pc-price s{font-size:12px;opacity:.6}
+.tone-star .pc-gift{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:6px 10px 6px 6px;border-radius:14px;text-align:left;font:inherit;cursor:pointer}
+.tone-star .pc-gift .gr-pic{width:40px;height:40px;border-radius:10px}
+.tone-star .pc-gift .gr-copy b{font-size:13px;color:inherit}
+.tone-star .pc-gift .gr-copy small{color:inherit;opacity:.7}
+.tone-star .pc-gift em{font-style:normal;font-size:12px;white-space:nowrap}
+.tone-star .pc-acts{display:flex;gap:10px;margin-top:14px}
+.tone-star .pc-buy{flex:1;height:44px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.12em;cursor:pointer}
+.tone-star .pc-share{height:44px;padding:0 18px;border-radius:999px;background:transparent;font:inherit;font-size:14px;cursor:pointer}
+/* 风格一：金框海报（香槟底 + 金色描边，朱红按钮） */
+.tone-star .pc-gold{border:1.5px solid #e3c88f;background:linear-gradient(180deg,#fffaf0,#fff)}
+.tone-star .pc-gold .pc-band{color:#7a5a24;background:linear-gradient(90deg,#f6e3b4,#efd49a)}
+.tone-star .pc-gold .pc-pic{background:radial-gradient(circle at 50% 60%,#fff 0,#f7ead0 70%)}
+.tone-star .pc-gold .pc-glow{box-shadow:inset 0 0 0 1px rgba(217,180,106,.7),0 0 0 14px rgba(217,180,106,.12)}
+.tone-star .pc-gold .pc-off{color:#d63c2b}
+.tone-star .pc-gold .pc-gtag{color:#7a5a24;background:#fff;border:1px solid #e3c88f}
+.tone-star .pc-gold .pc-kind{color:#9a7a3e}.tone-star .pc-gold .pc-name{color:var(--ink)}.tone-star .pc-gold .pc-spec{color:var(--mute)}
+.tone-star .pc-gold .pc-gift{border:1px dashed #e3c88f;background:#fffaf0;color:#6b4e1e}
+.tone-star .pc-gold .pc-gift em{color:#d63c2b}
+.tone-star .pc-gold .pc-buy{color:#fff;background:linear-gradient(120deg,#ea5a3d,#c22a1d)}
+.tone-star .pc-gold .pc-share{border:1px solid #e3c88f;color:#7a5a24}
+/* 风格二：墨黑卡（黑底聚光，金色价格，金色按钮） */
+.tone-star .pc-ink{background:linear-gradient(180deg,#221913,#120d0a);color:#f6ead0}
+.tone-star .pc-ink .pc-band{color:#f3dfae;border-bottom:1px solid rgba(243,223,174,.18)}
+.tone-star .pc-ink .pc-pic{background:radial-gradient(60% 70% at 50% 60%,rgba(243,223,174,.30),transparent 72%)}
+.tone-star .pc-ink .pc-glow{background:radial-gradient(circle,rgba(255,240,205,.35),transparent 70%)}
+.tone-star .pc-ink .pc-pic svg{filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
+.tone-star .pc-ink .pc-off{color:#ffd88a}
+.tone-star .pc-ink .pc-gtag{color:#2a1a0c;background:#f3dfae}
+.tone-star .pc-ink .pc-kind{color:#d9b46a}.tone-star .pc-ink .pc-name{color:#fff}.tone-star .pc-ink .pc-spec{color:rgba(246,234,208,.62)}
+.tone-star .pc-ink .sx-price{color:#ffd88a}
+.tone-star .pc-ink .bx-chips span{background:rgba(243,223,174,.14);color:#f3dfae}
+.tone-star .pc-ink .pc-gift{border:1px solid rgba(243,223,174,.3);background:rgba(243,223,174,.08);color:#f6ead0}
+.tone-star .pc-ink .pc-gift em{color:#ffd88a}
+.tone-star .pc-ink .pc-buy{color:#2a1a0c;background:linear-gradient(90deg,#f6e3b4,#d9b46a)}
+.tone-star .pc-ink .pc-share{border:1px solid rgba(243,223,174,.45);color:#f3dfae}
+/* 风格三：朱红卡（红色大标题带，白底，黑色按钮） */
+.tone-star .pc-red{background:#fff;border-top:0}
+.tone-star .pc-red .pc-band{padding:14px 16px;color:#fff;background:linear-gradient(120deg,#ea5a3d,#b9231a)}
+.tone-star .pc-red .pc-band b{font-size:20px}
+.tone-star .pc-red .pc-pic{height:168px;background:repeating-linear-gradient(135deg,#fff5ef 0 12px,#fdeee5 12px 24px)}
+.tone-star .pc-red .pc-glow{background:#fff;box-shadow:0 0 0 8px rgba(214,60,43,.08)}
+.tone-star .pc-red .pc-off{color:#fff;padding:6px 8px;border-radius:10px;background:#1f1a15;font-size:24px}
+.tone-star .pc-red .pc-gtag{color:#fff;background:#d63c2b}
+.tone-star .pc-red .pc-kind{color:#d63c2b}.tone-star .pc-red .pc-name{color:var(--ink)}.tone-star .pc-red .pc-spec{color:var(--mute)}
+.tone-star .pc-red .pc-gift{border:0;background:#fff1ea;color:#8a2a1f}
+.tone-star .pc-red .pc-gift em{color:#d63c2b}
+.tone-star .pc-red .pc-buy{color:#fff;background:#1f1a15}
+.tone-star .pc-red .pc-share{border:1px solid #f0c2b5;color:#c22a1d}
+.tone-star .st-home .sx-end{margin-top:18px}
+
+/* ---------- 详情页：舞台换成黑金，价格朱红 ---------- */
+.tone-star .sx-stage{background:radial-gradient(60% 55% at 55% 48%,rgba(243,223,174,.4) 0,transparent 70%),radial-gradient(120% 90% at 50% 0%,#3a2a1c,#120d0a)}
+.tone-star .sx-word{-webkit-text-stroke:1px rgba(243,223,174,.22)}
+.tone-star .sx-stage-pic svg{filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
+.tone-star .sx-stage-cap{color:rgba(243,223,174,.6)}
+.tone-star .sx-stamp,.tone-star .sx-stamp.is-big{background:#d63c2b;color:#fff;border-color:#d63c2b}
+.tone-star .sx-kindrow em{color:#d63c2b}
+.tone-star .sx-dorig b{color:#fff;background:#d63c2b}
+.tone-star .sx-dprice{border-color:rgba(217,180,106,.55)}
+.tone-star .bx-opt[aria-checked="true"]{border-color:#d63c2b}
+.tone-star .bx-opt em{background:#fbeee0;color:#a8241a}
+
+/* ---------- 附赠：每一件都能点开看是什么 ---------- */
+.tone-star .bx-glist li{grid-template-columns:1fr auto}
+.tone-star .bx-gopen{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;min-width:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tone-star .bx-gart{background:#fff;border:1px solid #f0e4cf}
+.tone-star .bx-gcopy em{color:#a8241a}
+
+/* ---------- 赠品详情弹窗 ---------- */
+.tone-star .gs-pic{display:grid;place-items:center;width:132px;height:132px;margin:2px auto 10px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #f0e4cf;box-shadow:var(--sh)}
+.tone-star .gs-pic svg{width:96px;height:150px;margin-top:28px}
+.tone-star .gs-kind{display:table;margin:0 auto 4px;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;color:#7a5a24;background:#f6e3b4}
+.tone-star #giftSheet .sh-t,.tone-star #giftSheet .sh-s{text-align:center}
+.tone-star .gs-rows{margin:14px 0 0}
+.tone-star .gs-rows p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.tone-star .gs-rows span{flex:none;color:var(--mute)}
+.tone-star .gs-rows b{font-weight:500;text-align:right}
+.tone-star .gs-others{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 0}
+.tone-star .gs-o{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:12px;cursor:pointer}
+.tone-star .gs-o.on{border-color:#d63c2b;color:#d63c2b}
+.tone-star .gs-acts{display:flex;gap:10px;margin-top:16px}
+.tone-star .gs-acts .btn{flex:1;margin:0}
+.tone-star .gs-acts .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* ---------- 演示面板：商户端设置切换 ---------- */
+.dm-g .dm-note{margin:6px 0 0;font-size:11px;line-height:1.5;color:#8f857a}
+@media (prefers-reduced-motion:reduce){ .tone-star .st-rays,.tone-star .st-sp,.tone-star .st-burst,.tone-star .st-more span{animation:none} }
+
+/* ================= 12-17 商户付款配置对齐：活动信息 / 付款计划 / 今日应付 / 付款明细 / 定金 / 到店收款 ================= */
+/* 首页：活动名称、说明、起止日期 */
+.tone-star .st-act{margin:14px 0 0;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #efe4cf;box-shadow:0 8px 22px -20px rgba(58,48,43,.6)}
+.tone-star .st-act-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.tone-star .st-act-h b{font-size:15px;letter-spacing:.06em;color:var(--ink)}
+.tone-star .st-act-h span{font-family:"Jost",var(--f-num,sans-serif);font-size:12.5px;color:#a8241a;white-space:nowrap}
+.tone-star .st-act-d{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--mute)}
+
+/* 付款计划：只开一种时直接展示（不给选），开了多种才是单选 */
+.tone-star .bx-opt.is-fixed{cursor:default;border-color:#ead9b8;background:linear-gradient(180deg,#fffaf0,#fff)}
+.tone-star .bx-fixdot{flex:none;width:18px;height:18px;border-radius:50%;background:#d63c2b;position:relative}
+.tone-star .bx-fixdot::after{content:"";position:absolute;left:5.5px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tone-star .bx-fixmode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:10px 12px;border-radius:12px;background:#f7f5f3}
+.tone-star .bx-fixmode b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.tone-star .bx-fixmode small{font-size:11.5px;color:var(--mute)}
+
+/* 今日应付：大号金额 + 一句话讲清余款 */
+.tone-star .bx-due{margin-top:14px;padding:12px 14px;border-radius:14px;background:radial-gradient(120% 140% at 0% 0%,#3a2a1c,#1d1510);color:#f6ead0}
+.tone-star .bx-due-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.tone-star .bx-due-row span{font-size:13px;letter-spacing:.08em;color:#f3dfae}
+.tone-star .bx-due-row b{font-family:"Jost",var(--f-num,sans-serif);font-size:26px;font-weight:600;line-height:1.1;color:#fff}
+.tone-star .bx-due-s{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:rgba(246,234,208,.8)}
+
+/* 付款明细：定金单独一行，标「不占期数」 */
+.tone-star .bx-bill{margin-top:12px}
+.tone-star .bx-bill[hidden]{display:none}
+.tone-star .bx-bill-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.tone-star .bx-bill-h b{font-size:13.5px;color:var(--ink)}
+.tone-star .bx-bill-h span{font-size:11.5px;color:var(--mute)}
+.tone-star .bx-bill .bx-sched{margin-top:6px}
+.tone-star .bx-sched li.is-dep{margin:4px 0;padding:9px 10px;border:1px dashed #e7c98d;border-radius:10px;background:#fffaf0}
+.tone-star .bx-sched li.is-dep .bx-pn{color:#8a5a12}
+.tone-star .bx-pn i{margin-left:5px;padding:1px 6px;border-radius:999px;font-style:normal;font-size:10px;font-weight:500;color:#8c7850;background:#f3ead8;vertical-align:1px}
+.tone-star .bx-pnote{margin:10px 0 0;padding:9px 10px;border-radius:10px;background:var(--surf2);font-size:12px;line-height:1.6;color:var(--mute)}
+.tone-star .bx-pnote:empty{display:none}
+
+/* 订单详情：付款方式一行；到店付款分开「到店应付」「已收款」 */
+.tone-star .bx-paid{display:block;margin-top:10px}
+.tone-star .bx-plan{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.tone-star .bx-paidline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.tone-star .bx-paidline b{color:#53453e;font-size:14px}
+.tone-star .bx-paid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tone-star .bx-paid2 p{display:grid;gap:2px;margin:0;padding:10px 12px;border-radius:12px;background:#f7f5f3}
+.tone-star .bx-paid2 p:first-child{background:#fbefe0}
+.tone-star .bx-paid2 small{font-size:11.5px;color:var(--mute)}
+.tone-star .bx-paid2 b{font-family:"Jost",var(--f-num,sans-serif);font-size:19px;font-weight:600;color:var(--ink)}
+.tone-star .bx-paid2 p:first-child b{color:#a76a1f}
+.tone-star .bx-paid2 span{font-size:11px;color:var(--mute)}
+
+/* ================= 合伙人推广体验 ================= */
+body.is-exp .dm-member-only{display:none}
+
+/* 演示面板：付款场景列表 */
+.dm-scenes .dm-act{grid-template-columns:26px minmax(0,1fr)}
+.dm-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--shell-line);font-style:normal;font-size:12px;font-weight:700;color:var(--shell-mute)}
+.dm-act[aria-pressed="true"] .dm-no{background:var(--shell-on);border-color:var(--shell-on);color:var(--shell-on-fg)}
+
+/* 转发：小程序卡片（主操作「转发给微信好友」，二维码 / 链接作备用） */
+.tone-star .mp-card{display:grid;gap:7px;width:236px;margin:0 auto 12px;padding:10px 12px 8px;border-radius:10px;background:#fff;border:1px solid #ececec;box-shadow:0 10px 24px -18px rgba(0,0,0,.45);text-align:left}
+.tone-star .mp-src{display:flex;align-items:center;gap:6px;margin:0;font-size:11.5px;color:#8a8a8a}
+.tone-star .mp-logo{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1f1a15;color:#f3dfae;font-style:normal;font-size:10px;font-weight:700}
+.tone-star .mp-title{font-size:14px;line-height:1.4;color:#1a1a1a}
+.tone-star .mp-img{position:relative;display:grid;place-items:center;height:150px;border-radius:4px;overflow:hidden;background:radial-gradient(60% 70% at 50% 40%,rgba(243,223,174,.45),transparent 70%),radial-gradient(120% 90% at 50% 0%,#3a2a1c,#120d0a)}
+.tone-star .mp-img svg{width:70px;height:116px;margin-top:4px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+.tone-star .mp-tag{position:absolute;left:8px;right:8px;bottom:7px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-style:normal}
+.tone-star .mp-tag small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:rgba(246,234,208,.85)}
+.tone-star .mp-tag b{flex:none;padding:2px 7px;border-radius:999px;background:#d63c2b;color:#fff;font-size:11px}
+.tone-star .mp-foot{display:flex;align-items:center;gap:4px;margin:0;padding-top:6px;border-top:1px solid #f0f0f0;font-size:11px;color:#8a8a8a}
+.tone-star .mp-foot svg{width:13px;height:13px;color:#6b6bd6}
+.tone-star .mp-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;background:linear-gradient(160deg,#2ad07a,#07b257);color:#fff;box-shadow:0 10px 20px -12px rgba(7,178,87,.8)}
+.tone-star .mp-go svg{width:22px;height:22px}
+.tone-star .share-alt{margin:14px 0 4px;text-align:center;font-size:11.5px;color:var(--mute)}
+.tone-star #shareSheet .share-row{grid-template-columns:repeat(3,1fr)}
+.share-it i.si-link{background:linear-gradient(160deg,#8f8b89,#53453e)}
+/* 转发后：聊天里的卡片 */
+.tone-star .chat{margin:4px 0 12px;padding:12px 10px 14px;border-radius:14px;background:#ededed}
+.tone-star .chat-time{margin:0 0 8px;text-align:center;font-size:11px;color:#a3a3a3}
+.tone-star .chat-row{display:flex;justify-content:flex-end;align-items:flex-start;gap:8px}
+.tone-star .chat-card .mp-card{width:212px;margin:0}
+.tone-star .chat-card .mp-img{height:128px}
+.tone-star .chat-av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#53453e;color:#fff;font-style:normal;font-size:13px}
+.tone-star .sent-tip{margin:0 0 14px;font-size:12.5px;line-height:1.65;color:var(--mute);text-align:center}
+
+/* 项目首推与分类 */
+.tone-star .st-stage[hidden],.care-list [hidden],.care-tabs [hidden]{display:none!important}
+.care-photo{display:block;width:100%;height:100%;background:url(assets/beauty-care.png) 0 0/201% 201% no-repeat;border-radius:inherit}
+.care-care{background-position:100% 0}.care-lift{background-position:0 100%}.care-body{background-position:100% 100%}
+.tone-star .st-art,.tone-star .sx-stage-pic{width:min(61vw,232px);aspect-ratio:1;height:auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #e6c38a,0 10px 32px #260f0540;margin:14px auto}
+.tone-star .st-art .float,.sx-stage-pic .float{display:block;width:100%;height:100%;animation:none}
+.tone-star .st-art .st-ped,.tone-star .st-art .st-halo,.sx-stage-pic .sx-glow{display:none}
+.tone-star .st-price>small{color:#ffe1ad;margin-bottom:7px}
+.care-close,.care-more,.care-tabs button,.care-list button,.tier button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.care-close{font-size:21px;background:#ffffff18;border-radius:50%;width:30px;height:30px;flex-shrink:0}
+.tone-star .st-top{gap:5px}.care-more{padding:10px 18px 0;font-size:13px;color:#ffe5b7}
+.care-tabs{position:sticky;top:0;background:#f7f3eb;display:flex;align-items:center;gap:14px;padding:10px 6px;z-index:3}
+.care-tabs button{padding:9px 0;font-size:14px;color:#695643;border-bottom:2px solid transparent}
+.care-tabs [aria-pressed=true]{color:#25180f;border-color:#9a6731;font-weight:bold}
+.care-tabs button:last-child{margin-left:auto;font-size:12px}
+.care-list{display:grid;gap:11px}.care-list article{background:white;border-radius:16px;padding:12px;box-shadow:0 4px 15px #5432140a}
+.care-list .care-item{display:grid;grid-template-columns:28% 1fr;gap:12px;width:100%;align-items:center;text-align:left;padding:0}
+.care-item .care-photo{aspect-ratio:1;height:auto;border-radius:10px}
+.care-item strong{font-size:16px}.care-item small{display:block;color:#796855;font-size:11px;margin:4px 0;line-height:1.5}
+.care-item b{font-size:15px;color:#bc3b21}.care-item s{font-size:11px;color:#85776b}
+.care-actions{display:flex;align-items:center;gap:8px;border-top:1px solid #eee7dc;margin-top:7px;padding-top:7px;font-size:12px}
+.care-actions button{padding:6px 0;color:#725133}.care-actions button[data-cl=shareItem]{margin-left:auto;white-space:nowrap}
+.care-actions button:last-child{background:#362719;color:#ffe4ae;border-radius:19px;padding:7px 13px;white-space:nowrap}
+.tier{margin:14px 0;font-size:13px}.tier>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tier button{flex:1;border:1px solid #e4dacb;border-radius:10px;padding:10px 6px;white-space:nowrap;font-size:13px}
+.tier button[aria-pressed=true]{background:#fff3dc;color:#783d0a;border-color:#aa6f2b;font-weight:bold}
+.tier small{display:block;font-weight:400;margin-top:4px}.tier p{font-size:12px;color:#973a22;margin:9px 0 0}
+.pic .care-photo,.gallery-art .care-photo,.mp-img .care-photo,.iv-art .care-photo{aspect-ratio:1;height:auto;max-width:100%}
+@media(max-width:370px){.tone-star .st-badge,.tone-star .st-live,.tone-star .st-rule{font-size:11px}.care-tabs{gap:10px}}
+
+
+.care-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:inherit}
+@media(max-width:879px){
+ .tone-star .care-tabs{top:47px}
+ .tone-star .sx-detail .tier button{padding:9px 4px}
+}
+.tone-star .st-cd[hidden]{display:none}
+.policy-demo label{display:flex;justify-content:space-between;align-items:center;margin:9px 0;font-size:12px}
+.policy-demo select{background:white;color:#483d32;border:1px solid #ded9d2;border-radius:8px;padding:7px;font:inherit}
+@media(max-width:363px){
+ .tier>div:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tone-star .bx-sched li{gap:4px;font-size:12px}
+ .tone-star .bx-sched li.is-dep{padding:9px 5px}
+ .tone-star .bx-pn i{padding:1px 3px;margin-left:3px}
+ .tone-star .bx-pd{font-size:11px;white-space:nowrap}
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520">
+<rect width="360" height="520" rx="18" fill="#f7f8fc"/><rect x="12" y="12" width="336" height="496" rx="14" fill="#fff" stroke="#e7e9ef"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" fill="#363843"><text x="180" y="52" text-anchor="middle" font-size="22" font-weight="700">店家打款演示凭据</text><text x="26" y="91" font-size="13">交易时间：2026-10-29 10:27:00</text><text x="26" y="118" font-size="13">交易单号：DEMO-SHOP-5000</text><path d="M26 138H334" stroke="#eceef2"/><text x="26" y="167" font-size="14">付款人：张三（演示）</text><text x="26" y="197" font-size="14">收款人：所属代理商（演示）</text><text x="26" y="227" font-size="14">收款账号：DEMO-NOT-PAYABLE</text><text x="26" y="257" font-size="14">开户行：示例银行营业部</text><text x="26" y="307" font-size="18" font-weight="700">付款金额：5000.00 元</text><text x="26" y="342" font-size="14">交易状态：付款成功</text></g>
+<g fill="none" stroke="#ed8b8b" stroke-width="3" opacity=".65"><circle cx="267" cy="392" r="43"/><circle cx="267" cy="392" r="33"/></g><text x="267" y="396" text-anchor="middle" fill="#d97979" font-size="12" font-family="sans-serif">示例印章</text>
+<rect x="24" y="449" width="312" height="35" rx="5" fill="#eaf7ff"/><text x="180" y="472" text-anchor="middle" fill="#1b9ef0" font-size="16" font-weight="700" font-family="sans-serif">仅为示例，不是付款凭证</text>
+</svg>

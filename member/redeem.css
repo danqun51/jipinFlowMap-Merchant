@@ -1,0 +1,392 @@
+/* 积分兑换（redeem.html）：版式和特价活动同一套（special.css），这里只补
+   礼品实拍图、积分数字、活动首页的积分卡和「我的兑换」、确认兑换弹层、到店核销码 */
+
+/* 礼品实拍图（透明底 PNG）放进原来放插画的位置 */
+.gimg{display:block;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.s2-show .gimg{width:184px;height:184px}
+.ic-pic .gimg{width:86px;height:86px}
+.prow .pic .gimg{width:50px;height:50px}
+.msum .pic .gimg{width:46px;height:46px}
+.sc-pic .gimg{width:58px;height:58px}
+.gallery-art .gimg{width:88%;height:88%}
+.iv-art .gimg{width:86%;height:86%}
+.iv-th .gimg{width:88%;height:88%;pointer-events:none}
+
+/* 积分数字：数字大、「积分」两个字小一号跟在后面 */
+.pts{white-space:nowrap}
+.pts small,
+.e-now .pts small,.dk-price .pts small,.s2-price .pts small,.ic-price .pts small{display:inline;margin:0 0 0 3px;font-size:12px;font-weight:500;color:inherit;letter-spacing:0}
+.s2-price .pts{margin:0 0 0 6px}
+
+/* 特价详情同款头图。商品照片和项目图各按自己的比例缩放。 */
+.sk-mist .rd-detail .hv{height:212px}
+.sk-mist .rd-detail .hv-prod{bottom:25px}
+.sk-mist .rd-detail .hv-prod svg{height:145px}
+.sk-mist .rd-detail .hv-prod .gimg{width:168px;height:168px}
+.sk-mist .rd-detail .mist-word{top:18px;font-size:56px}
+.sk-mist .rd-detail .mist-disc{bottom:15px}
+.rd-hero-action{position:absolute;inset:0;z-index:5;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.rd-hero-action:focus-visible{outline:2px solid var(--acc2);outline-offset:-4px}
+@media (max-width:879px){
+  body.on-rd-browse #dmFab{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 116px);padding-block:8px;font-size:12px}
+}
+
+/* 活动首页：积分余额放入特价同款活动卡。 */
+.rd-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:6px 10px;border-radius:var(--rad);background:var(--surf2);font-size:13px}
+.rd-wallet b{margin-inline-start:4px;font-size:20px;line-height:1.2;color:var(--acc2);font-weight:600}
+.rd-wallet small{font-size:12px;color:color-mix(in srgb,var(--ink) 62%,var(--surf2))}
+
+/* 活动首页：我的兑换（最近 3 笔） */
+.rd-mine{padding-bottom:4px}
+.rd-mine-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rd-mine-h .sec-h{margin:0 0 4px}
+.rd-mine-h span{font-size:12px;font-weight:600;color:var(--acc2)}
+.rd-rec{display:flex;align-items:center;gap:11px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-mine-h + .rd-rec{border-top:0}
+.rd-rec:active{opacity:.7}
+.rd-rec .pic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--surf2);overflow:hidden}
+.rd-rec .pic .gimg{width:42px;height:42px}
+.rd-rec .pic svg{height:42px;width:auto}
+.rd-rec-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.rd-rec-t b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:600}
+.rd-rec-t small{margin-top:3px;font-size:11.5px;color:var(--mute)}
+
+/* 详情的价格与限兑信息跟随共用网格，项目参数排在积分余额之前。 */
+.rd-detail .e-price{gap:4px 10px}
+.rd-detail .e-now{white-space:nowrap}
+.rd-reference,.rd-availability{font-size:12px;color:color-mix(in srgb,var(--ink) 62%,var(--surf))}
+.rd-reference{white-space:nowrap}
+.rd-availability{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;line-height:1.5}
+.rd-availability>span{margin-inline-start:auto}
+.rd-availability>.rd-mode-desc{margin-inline-start:0}
+.rd-availability b{color:var(--acc2)}
+.rd-project-intro{margin:2px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+.rd-project-intro h4{margin:0 0 4px;font-size:13px;font-weight:600}
+.rd-project-intro p{margin:0;font-size:13px;line-height:1.65;color:color-mix(in srgb,var(--ink) 66%,var(--surf))}
+.rd-detail .terms-note,.rd-detail .terms-stats span,.rd-detail .terms-stats small,.rd-detail .terms-rows dt{color:color-mix(in srgb,var(--ink) 65%,var(--surf2))}
+.rd-detail .terms-stats span{white-space:normal;line-height:1.35}
+@media (max-width:359px){
+  .rd-detail .terms-stats b{font-size:21px}
+  .rd-detail .terms-stats span,.rd-detail .terms-stats b small{font-size:11px}
+}
+.rd-bal{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:var(--rad);background:var(--surf2);font-size:12.5px;color:color-mix(in srgb,var(--ink) 62%,var(--surf2))}
+.rd-bal span{display:flex;align-items:baseline;gap:6px}
+.rd-bal b{font-size:16px;font-weight:600;color:var(--ink)}
+.rd-bal.short span:last-child,.rd-bal.short span:last-child b{color:#c23b3b}
+
+/* 兑换详情里礼品行右边的「−300 积分」 */
+.rd-neg{flex:none;font-size:16px;color:var(--acc2);white-space:nowrap}
+.rd-neg small,.prow .rd-neg small{display:inline;margin:0 0 0 2px;font-size:11px;font-weight:500;color:inherit}
+
+/* 到店核销码 */
+.vc{padding-top:16px;padding-bottom:16px;text-align:center}
+.vc[hidden]{display:none !important}
+.vc-h b{display:block;font-size:15px;font-weight:700;letter-spacing:.08em}
+.vc-h span{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
+.vc-qr{box-sizing:border-box;width:156px;height:156px;margin:12px auto 0;padding:9px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.vc-qr svg{display:block;width:100%;height:100%}
+.vc-no{margin:10px 0 0;font-family:var(--f-num,var(--f-body));font-size:19px;font-weight:600;letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere}
+.vc-tip{margin:4px 0 0;font-size:11.5px;color:var(--mute)}
+/* 到店刷脸核销卡（12-09 客户：门店后台是刷脸核销，不需要扫码 → 不再出核销二维码） */
+.vc-face{padding:20px 14px 16px}
+.vc-face-ico{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 12px;border-radius:50%;color:var(--acc);
+  background:radial-gradient(circle,var(--surf) 0,var(--surf2) 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc2) 45%,transparent),0 0 0 6px var(--surf),0 0 0 7px var(--line)}
+.vc-face-ico svg{width:44px;height:44px}
+.vc-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.vc-steps li{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 6px;border-radius:999px;background:var(--surf2);font-size:12px;color:var(--ink);white-space:nowrap}
+.vc-steps li i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-style:normal;font-size:10px;font-weight:700}
+.vc-face .vc-no{margin-top:14px;font-family:var(--f-body);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.vc-face .vc-no b{margin-left:4px;font-family:var(--f-num,var(--f-body));font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+.rd-hourglass .rd-sand-fall{stroke-dasharray:2.2 1.2;animation:rd-sand-flow 1.35s linear infinite}
+@keyframes rd-sand-flow{to{stroke-dashoffset:-3.4}}
+@media (prefers-reduced-motion:reduce){.rd-hourglass .rd-sand-fall{animation:none}}
+
+/* 确认兑换弹层（代替特价的微信支付；没有付款，只扣积分） */
+.cf-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:calc(var(--rad) * .7);background:var(--surf2)}
+.cf-item .pic{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:10px;background:var(--surf);overflow:hidden}
+.cf-item .pic .gimg{width:54px;height:54px}
+.cf-item .pic svg{height:54px;width:auto}
+.cf-txt{min-width:0;display:flex;flex-direction:column}
+.cf-txt b{font-size:15px;font-weight:600}
+.cf-txt small{margin-top:3px;font-size:12px;color:var(--mute)}
+.cf-sum{margin:12px 2px 0}
+.cf-sum p{display:flex;align-items:baseline;justify-content:space-between;margin:0;padding:6px 2px;font-size:13.5px;color:var(--mute)}
+.cf-sum b{font-size:16px;font-weight:600;color:var(--ink)}
+.cf-sum .cf-cost{color:#c23b3b}
+.cf-sum .cf-left{margin-top:4px;padding-top:11px;border-top:1px dashed var(--line);color:var(--ink);font-weight:600}
+.cf-sum .cf-left b{font-size:24px;color:var(--acc2)}
+.cf-rows{margin:6px 0 16px}
+.cf-state{padding:36px 0 32px;text-align:center}
+.cf-state p{margin:0;font-size:14px;color:var(--mute)}
+.cf-state b{font-size:17px;color:var(--ink)}
+.cf-spin{width:38px;height:38px;margin:0 auto 14px;border:3px solid var(--surf2);border-top-color:var(--acc);border-radius:50%;animation:spin360 .8s linear infinite}
+.cf-ok{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:28px;font-weight:700;animation:pop .5s var(--ease) both}
+@media (prefers-reduced-motion:reduce){ .cf-spin,.cf-ok{animation:none} }
+
+/* =====================================================================
+   12-07 加价换购（客户：同样的积分，再加 1 元 / 2 元 / 3 元拿走更好的东西）
+   配色只用活动页主题里的几个色（第二版，客户：之前的橙红色和雾白主题打架、有违和感）：
+   --acc 主按钮 / 选中，--acc2 价格和强调，--surf2 浅底，--line 细线；平涂、细线、大号细数字，不加渐变和投影
+   商户在「主题配色」里换了活动页颜色，这里跟着变
+   ===================================================================== */
+/* 要付的钱：「+」小一号，「¥」中号，数字最大、加粗 —— 比前面的积分数字还大（12-08 客户：要一眼看出要付钱） */
+.rd-cash{font-style:normal;margin-left:6px;font-family:var(--f-num,var(--f-body));font-weight:600;color:var(--acc2);white-space:nowrap;letter-spacing:0;font-size:18px}
+.rd-cash{font-family:var(--f-body)}
+.rd-cash b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-size:1.5em;font-weight:700;line-height:1}
+.e-now .rd-cash{font-size:22px}
+.dk-price .rd-cash{font-size:19px}
+.dk-price .rd-cash b{font-size:1.45em}
+.s2-price .rd-cash{font-size:16px;margin-left:2px}
+/* 要付钱的按钮换主题第二色，和只用积分的黑按钮区分开 */
+.ic-buy.is-pay,.dk-btn.is-pay,.rd-addon-footer .btn.is-pay{background:var(--acc2);color:#fff}
+.cf-sum .cf-cash{color:var(--acc2)}
+
+/* 活动卡里的「待到店核销」提醒（点开直接出示核销码） */
+.rd-pend{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--surf);cursor:pointer;font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.rd-pend:active{opacity:.75}
+.rd-pend i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-style:normal;font-family:var(--f-num,var(--f-body));font-size:12px}
+.rd-pend span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.rd-pend b{font-size:13px;font-weight:500}
+.rd-pend small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;color:var(--mute)}
+.rd-pend em{flex:none;font-style:normal;font-size:12px;color:var(--acc2)}
+
+/* 主分类与积分档一起吸顶，避免筛选时反复滚回顶部。 */
+.rd-filters{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 48px);z-index:12;display:grid;gap:6px;
+  margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));padding:5px var(--gr) 8px var(--gl);background:var(--bg)}
+.rd-filters .act-tabs button{height:40px;color:color-mix(in srgb,var(--ink) 65%,var(--surf))}
+.rd-filters .act-tabs button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:transparent;font-weight:600}
+.rd-filters button:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
+.rd-tier-nav{display:grid;gap:6px;padding-top:4px}
+.rd-tier-label{padding-inline:2px;color:color-mix(in srgb,var(--ink) 72%,var(--bg));font-size:12px;font-weight:500;line-height:1.4}
+.rd-ladder{
+  display:grid;grid-template-columns:repeat(var(--tiers,4),minmax(0,1fr));gap:4px;
+  padding:3px;border-radius:calc(var(--rad) + 3px);background:var(--surf2)
+}
+.rd-ladder button{
+  position:relative;min-width:0;min-height:44px;padding:0 3px 3px;border:0;border-radius:var(--rad);
+  background:transparent;color:var(--ink);font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;
+  line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease
+}
+.rd-ladder button:hover{background:color-mix(in srgb,var(--surf) 65%,var(--surf2))}
+.rd-ladder button[aria-current="true"]{background:var(--surf);font-weight:650;color:var(--ink)}
+.rd-ladder button[aria-current="true"]::after{
+  content:"";position:absolute;left:calc(50% - 8px);bottom:6px;width:16px;height:2px;border-radius:2px;background:var(--acc2)
+}
+@media (prefers-reduced-motion:reduce){.rd-ladder button{transition:none}}
+
+.rd-tier{display:grid;gap:8px}
+.rd-tier+.rd-tier{margin-top:8px}
+.rd-tier-h{margin:0;font-family:var(--f-num,var(--f-body));font-size:22px;font-weight:500;color:var(--ink)}
+.rd-tier-h small{font-family:var(--f-body);font-size:13px;font-weight:500}
+.rd-empty{padding:22px;text-align:center}
+/* 礼品一款一行（沿用特价页的 item-card）：图上「×2」角标、已兑完变淡、积分后面跟「+¥」 */
+.ic-pic{position:relative}
+.rd-x2{position:absolute;right:4px;bottom:6px;padding:0 6px;border-radius:999px;font-style:normal;font-family:var(--f-num,var(--f-body));font-size:12.5px;font-weight:500;line-height:20px;color:var(--acc-ink);background:var(--acc);box-shadow:0 0 0 2px var(--surf2)}
+.ic-price .rd-cash{padding:0;border:0;border-radius:0;font-size:17px;margin-left:4px}   /* 盖掉特价页 .ic-price i 的描边小框 */
+/* 卡片左下角：「加 ¥1」或「加购好礼 N 款」+ 会闪的详情图标（不加框、不放小图，和卡片其他字同一套样式） */
+/* 左下角有内容时，转发只留图标，按钮不折行 */
+.ic-acts:has(.rd-corner){gap:6px}
+.ic-acts:has(.rd-corner) .ic-share{width:32px;padding:0;justify-content:center}
+.ic-acts:has(.rd-corner) .ic-share span{display:none}
+.ic-acts .ic-buy{white-space:nowrap;flex:none}
+.ic-acts .rd-corner{display:inline-flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap}
+/* 已选标签：圆角胶囊 + 小圆对勾。选中 = 主题第二色浅底 + 实心对勾；没选 = 细线框 + 空心圆（只有「加购好礼」能取消） */
+.rd-chip{position:relative;display:inline-flex;align-items:center;gap:5px;height:26px;box-sizing:border-box;padding:0 4px 0 5px;border-radius:999px;white-space:nowrap;
+  border:1px solid color-mix(in srgb,var(--acc2) 38%,transparent);background:color-mix(in srgb,var(--acc2) 10%,var(--surf));color:var(--acc2);font-size:12px;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s}
+.rd-chip-in{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.rd-chip-ck{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--acc2);color:#fff;transition:background .2s,box-shadow .2s}
+.rd-chip-ck svg{width:11px;height:11px}
+.rd-chip b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-size:14px;font-weight:700}
+/* 标签尾巴：可选（白底描边，能取消）/ 必选（实心，不能取消） */
+.rd-chip-tag{flex:none;margin-left:2px;padding:0 6px;border-radius:999px;font-style:normal;font-size:10px;font-weight:600;line-height:16px;letter-spacing:.04em;color:var(--acc2);background:var(--surf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc2) 40%,transparent)}
+.rd-chip-tag.is-must{color:#fff;background:var(--acc2);box-shadow:none}
+.rd-chip:has(.rd-chip-in:not(:checked)) .rd-chip-tag{color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.rd-chip:has(.rd-chip-in:not(:checked)){border-color:var(--line);background:var(--surf);color:var(--mute)}
+.rd-chip:has(.rd-chip-in:not(:checked)) .rd-chip-ck{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.rd-chip:has(.rd-chip-in:not(:checked)) .rd-chip-ck svg{opacity:0}
+.rd-chip:has(.rd-chip-in:focus-visible){outline:2px solid var(--acc2);outline-offset:2px}
+.rd-chip:active{transform:scale(.97)}
+.rd-chip.is-lock{cursor:default}
+.rd-chip.is-lock:active{transform:none}
+/* 详情页底栏：300 积分右边跟标签，上下居中 */
+.rd-dock-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rd-dock-line .rd-chip{height:26px}
+.rd-dock-line:has(.rd-chip){flex-wrap:nowrap;gap:6px}
+.rd-dock-line .rd-chip b{margin:0 1px}
+.rd-dock-line{gap:0 10px;align-items:baseline}
+.rd-dock-line .rd-cash{margin-left:0}
+.rd-dock-line .rd-chip{align-self:center}
+.item-card.is-out .ic-pic .gimg{opacity:.45;filter:grayscale(.6)}
+
+/* 兑换详情：−300 积分下面一行「已付 ¥2.00」 */
+.rd-negw{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.rd-paid{font-style:normal;font-size:11px;color:var(--mute)}
+
+/* 每份加购内容有独立详情与核销凭证。 */
+.rd-addon-layer{
+  position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;color:var(--ink);font-family:var(--f-body);overflow:hidden
+}
+.rd-addon-layer[open]{display:flex;flex-direction:column;justify-content:flex-end}
+.rd-addon-layer::backdrop{background:transparent}
+html:has(.rd-addon-layer[open]){overflow:hidden}
+.rd-addon-shade{position:absolute;inset:0;background:rgba(20,16,17,.44);animation:fadeIn .18s ease-out}
+.rd-addons{
+  position:relative;display:flex;flex-direction:column;max-height:74%;min-height:0;
+  border-top:1px solid var(--line);border-radius:var(--sheet-r,18px) var(--sheet-r,18px) 0 0;
+  background:var(--sheet-bg,var(--surf));box-shadow:0 -12px 34px rgba(20,16,17,.14);
+  animation:rdAddonIn .22s var(--ease)
+}
+.rd-addon-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))
+}
+.rd-addon-head h2{margin:0;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:.04em}
+.rd-addon-head p{margin:5px 0 0;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--ink) 67%,var(--surf))}
+.rd-addon-close{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;
+  border:1px solid var(--line);border-radius:50%;background:var(--surf2);color:var(--ink);cursor:pointer
+}
+.rd-addon-close svg{width:18px;height:18px}
+.rd-addon-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.rd-addon-footer{
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  border-top:1px solid var(--line)
+}
+.rd-addon-footer .btn{width:100%;min-height:50px;font-size:16px}
+/* 合计：本次兑换 300 积分 + ¥1，数字放大 */
+.rd-addon-footer p{display:flex;align-items:baseline;gap:6px;margin:0 0 10px;font-size:13px;color:color-mix(in srgb,var(--ink) 68%,var(--surf))}
+.rd-addon-footer p b{font-size:24px;font-weight:500;color:var(--ink);line-height:1}
+.rd-addon-footer p b small{margin-left:2px;font-size:12px;font-weight:500;color:var(--mute)}
+.rd-addon-footer p em{font-style:normal;font-size:14px;font-weight:600;color:var(--acc2);line-height:1}
+.rd-addon-footer p em b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-size:24px;font-weight:700}
+/* 每款一张卡：左边大图，中间名称 / 说明 / 加价，右上角圆形勾选，右下角「详情」 */
+.rd-addon-list{display:grid;gap:12px}
+.rd-addon-row{position:relative;border:1px solid var(--line);border-radius:var(--rad);background:var(--surf);transition:border-color .2s,background .2s,box-shadow .2s}
+.rd-addon-row:has(input:checked){border-color:var(--acc2);background:color-mix(in srgb,var(--acc2) 6%,var(--surf));box-shadow:0 0 0 1px var(--acc2)}
+.rd-addon-choice{box-sizing:border-box;display:grid;grid-template-columns:96px minmax(0,1fr) 26px;align-items:center;gap:14px;padding:14px 14px 14px 12px;cursor:pointer}
+.rd-addon-choice input{order:3;align-self:start;appearance:none;-webkit-appearance:none;box-sizing:border-box;width:24px;height:24px;margin:2px 0 0;border:1.5px solid var(--line);border-radius:50%;background:var(--surf);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.rd-addon-choice input::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg) scale(0);transition:transform .2s}
+.rd-addon-choice input:checked{border-color:var(--acc2);background:var(--acc2)}
+.rd-addon-choice input:checked::after{transform:rotate(45deg) scale(1)}
+.rd-addon-pic{display:grid;place-items:center;width:96px;height:96px;border-radius:var(--rad);background:var(--surf2);overflow:hidden}
+.rd-addon-pic img,.rd-addon-pic svg{width:84px;height:84px;object-fit:contain}
+.rd-addon-title{display:grid;gap:5px;min-width:0;padding-bottom:18px}
+.rd-addon-title b{font-size:16px;font-weight:600;line-height:1.35;letter-spacing:.02em;overflow-wrap:anywhere}
+.rd-addon-title small{font-size:12.5px;line-height:1.45;color:color-mix(in srgb,var(--ink) 62%,var(--surf))}
+.rd-addon-meta{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:2px}
+.rd-addon-price{display:flex;align-items:baseline;gap:3px;color:var(--acc2);font-size:13px;font-weight:600;white-space:nowrap}
+.rd-addon-price b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-size:24px;font-weight:700;line-height:1}
+.rd-addon-meta s{font-size:12px;color:var(--mute)}
+/* 加购弹层里点「查看详情」：弹层里翻到详情页，返回就回到勾选 */
+.rd-addon-peek{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;border-radius:inherit;background:var(--sheet-bg,var(--surf));animation:rdPeekIn .22s var(--ease)}
+.rd-addon-peek[hidden]{display:none}
+.rd-addons:has(.rd-addon-peek:not([hidden])){height:94%;max-height:94%}
+@keyframes rdPeekIn{from{transform:translateX(24px);opacity:.4}}
+.rd-peek-head{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;padding:14px 12px 10px;font-size:18px;text-align:center}
+.rd-peek-head b{font-weight:600;letter-spacing:.06em}
+.rd-peek-back{justify-self:start;padding:8px 6px;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.rd-peek-body{flex:1;min-height:0;overflow:auto;padding:0 18px 16px}
+.rd-peek-pic{display:grid;place-items:center;height:260px;border-radius:var(--rad);background:var(--surf2);overflow:hidden}
+.rd-peek-pic .gimg{width:230px;height:230px;object-fit:contain}
+.rd-peek-pic svg{height:230px;width:auto}
+.rd-peek-body h3{margin:18px 0 0;font-size:24px;font-weight:600;letter-spacing:.04em}
+.rd-peek-spec{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.rd-peek-price{display:flex;align-items:baseline;gap:4px;margin:12px 0 16px;color:var(--acc2);font-size:15px;font-weight:600}
+.rd-addon-peek .terms{padding:16px}
+.rd-addon-peek .terms-h h3{font-size:17px}
+.rd-addon-peek .terms-rows dt{font-size:14px}
+.rd-addon-peek .terms-rows dd{font-size:15px}
+.rd-addon-peek .rd-project-intro h4{font-size:15px}
+.rd-addon-peek .rd-project-intro p,.rd-addon-peek .terms-note{font-size:14px;line-height:1.7}
+.rd-peek-price .money{font-size:16px}
+.rd-peek-price b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-size:32px;font-weight:700;line-height:1}
+.rd-peek-price s{margin-left:10px;font-size:14px;font-weight:400;color:var(--mute)}
+.rd-peek-foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.rd-peek-foot .btn{width:100%;min-height:50px;font-size:16px}
+.rd-addon-more{position:absolute;left:122px;bottom:12px;display:inline-flex;align-items:center;min-height:24px;color:var(--ink);font-size:12.5px;text-underline-offset:3px}
+.rd-addon-more:focus-visible,.rd-addon-voucher:focus-visible,.rd-addon-choice input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.rd-addon-voucher{
+  display:grid;grid-template-columns:44px minmax(0,1fr) max-content;align-items:center;gap:10px;
+  min-height:62px;color:var(--ink);text-decoration:none
+}
+.rd-voucher-link{font-size:12px;white-space:nowrap;color:var(--acc2)}
+.rd-confirm-addon{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;padding:8px 10px;background:var(--surf2);font-size:12px;border-radius:var(--rad)}
+.rd-confirm-addon small{margin-inline-start:auto;font-size:11.5px;color:color-mix(in srgb,var(--ink) 62%,var(--surf2))}
+.rd-pay-addon{margin:2px 0 12px;text-align:center;color:#666;font-size:13px}
+.rd-addon-spec{margin:0;font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--ink) 65%,var(--surf))}
+.rd-addon-screen .terms-rows{margin-top:12px}
+@keyframes rdAddonIn{from{transform:translateY(28px);opacity:.65}}
+@media (prefers-reduced-motion:reduce){
+  .rd-addon-shade,.rd-addons{animation:none}
+}
+@media (min-width:880px){
+  .rd-addon-layer{inset:var(--rd-sheet-frame);width:var(--rd-sheet-width);height:var(--rd-sheet-height);border-radius:34px}
+}
+@media (max-width:359px){
+  .rd-addons .rd-addon-choice{gap:10px;grid-template-columns:76px minmax(0,1fr) 24px}
+  .rd-addons .rd-addon-pic{width:76px;height:76px}
+  .rd-addons .rd-addon-pic img,.rd-addons .rd-addon-pic svg{width:66px;height:66px}
+  .rd-addons .rd-addon-more{left:98px}
+}
+
+/* 全场兑换流程，沿用侧栏体验按钮。 */
+.rd-demo-modes{border-block:1px solid var(--shell-line);padding-block:12px;gap:8px}
+.rd-demo-modes .dm-act{min-height:48px}
+
+/* =====================================================================
+   开场惊喜：礼盒 → 点「拆」→ 盖子飞走、彩纸 → 亮出本期主推的加价换购
+   同样只用主题色：深色底 + 白礼盒配 --acc2 色丝带，卡片和按钮同活动页
+   ===================================================================== */
+/* 短屏为关闭按钮留出完整的触控区域，避免隐藏的兑换卡把按钮挤出屏幕。 */
+#splash .sp-x{flex:none;width:44px;height:44px}
+@media (max-height:650px){
+  #splash{gap:12px;padding-block:14px calc(10px + env(safe-area-inset-bottom, 0px))}
+  #splash .sp-card{margin-top:48px;padding:50px 10px 10px}
+  #splash .sp-prod{top:-60px;transform:scale(.72)}
+  #splash .sp-l1 b{font-size:42px}
+  #splash .sp-ladder{margin-top:8px;padding-top:8px}
+  #splash .sp-go{margin-top:8px;height:42px}
+}
+.sp-card{grid-area:1/1;position:relative;z-index:1;box-sizing:border-box;width:100%;margin-top:62px;padding:72px 16px 12px;border-radius:var(--rad-dlg,16px);text-align:center;color:var(--ink);visibility:hidden;opacity:0;
+  background:var(--sheet-bg,var(--surf));box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.rd-sp.is-open .sp-card{visibility:visible;animation:sp-card .6s .5s cubic-bezier(.34,1.5,.64,1) both}
+@keyframes sp-card{from{opacity:0;transform:scale(.5) translateY(40px)}to{opacity:1;transform:none}}
+.sp-prod{position:absolute;left:50%;top:-74px;display:grid;place-items:center;width:136px;height:136px;margin-left:-68px}
+.sp-prod i{position:absolute;inset:6px;border-radius:50%;background:var(--surf2);box-shadow:0 0 0 6px color-mix(in srgb,var(--surf2) 40%,transparent)}
+.sp-prod .gimg{position:relative;width:124px;height:124px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.2));animation:rd-float 3s ease-in-out infinite}
+.sp-ribbon{display:inline-block;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;line-height:22px;letter-spacing:.18em;color:var(--acc2);background:var(--surf2)}
+.sp-l1{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:8px 0 0;font-size:19px;font-weight:500;letter-spacing:.12em}
+.sp-l1 b{font-family:"Jost",var(--f-num,sans-serif);font-size:58px;font-weight:300;line-height:1;letter-spacing:0;color:var(--acc2)}
+.sp-l2{margin:8px 0 0;font-size:15px;font-weight:500;line-height:1.45;letter-spacing:.02em}
+.sp-l2 em{font-style:normal;color:var(--acc2)}
+.sp-l3{margin:5px 0 0;font-size:12px;color:var(--mute)}
+.sp-l3 s{margin-right:8px}
+.sp-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sp-ladder button{display:grid;justify-items:center;gap:1px;padding:7px 2px 6px;border:1px solid transparent;border-radius:var(--rad);background:var(--surf2);cursor:pointer;font:inherit;color:inherit}
+.sp-ladder .gimg,.sp-ladder button>svg{width:36px;height:36px}
+.sp-ladder b{font-family:var(--f-num,var(--f-body));font-size:13.5px;font-weight:500;white-space:nowrap}
+.sp-ladder b i{margin-left:1px;font-style:normal;font-family:var(--f-body);font-size:10px}
+.sp-ladder small{font-size:10px;color:var(--mute)}
+.sp-ladder button.on{border-color:var(--acc2);background:var(--surf)}
+.sp-ladder button.on b{color:var(--acc2)}
+.sp-go{position:relative;overflow:hidden;width:100%;height:48px;margin-top:14px;border:0;border-radius:var(--brad);cursor:pointer;font:inherit;font-size:16px;font-weight:var(--btn-w,600);letter-spacing:var(--btn-ls,.16em);color:var(--acc-ink);background:var(--acc)}
+.sp-go::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 2.8s ease-in-out infinite}
+.sp-go:active{transform:scale(.97)}
+/* 「逛逛全部好礼」：第二个按钮，描边 + 三张小图叠在一起，比一行灰字明显 */
+.sp-all{display:flex;align-items:center;gap:10px;width:100%;height:46px;margin-top:10px;padding:0 14px 0 10px;border:1px solid var(--acc);border-radius:var(--brad);background:var(--surf);cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.sp-all:active{background:var(--surf2)}
+.sp-all-pics{flex:none;display:flex}
+.sp-all-pics .gimg{width:28px;height:28px;padding:2px;box-sizing:border-box;border-radius:50%;background:var(--surf2);box-shadow:0 0 0 2px var(--surf)}
+.sp-all-pics .gimg + .gimg{margin-left:-9px}
+.sp-all-t{flex:1;min-width:0;font-size:14px;letter-spacing:.06em}
+.sp-all-t b{margin:0 2px;font-family:var(--f-num,var(--f-body));font-weight:500;color:var(--acc2)}
+.sp-all i{flex:none;font-style:normal;font-size:18px;line-height:1;color:var(--mute)}
+.sp-confetti{position:absolute;left:50%;top:40%;width:0;height:0;z-index:3;pointer-events:none}
+.sp-confetti i{position:absolute;left:0;top:0;opacity:0;animation:sp-burst 1.9s cubic-bezier(.2,.7,.4,1) both}
+@keyframes sp-burst{0%{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}35%{opacity:1;transform:translate(calc(var(--dx) * .8),var(--dy)) scale(1) rotate(calc(var(--r) * .4))}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 340px)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){
+  .sp-prod .gimg,.sp-go::after{animation:none}
+  .rd-sp.is-open .sp-card{animation:none}
+  .rd-sp.is-open .sp-card{opacity:1}
+}

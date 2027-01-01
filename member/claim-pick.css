@@ -1,0 +1,192 @@
+/* =========================================================
+   每月免费领取 · 「礼笺」风格（12-11 客户）
+   跟预售同一种克制：小号字母眉题、细金线、衬线数字、大量留白；
+   但不做预售的深色大头图和倒计时方块 —— 这里是米白礼笺 + 拱窗陈列 + 玫瑰色点题，
+   一眼能分出是两个活动。主按钮仍跟商家主题色（--brand-600）。
+   ========================================================= */
+:root{
+  --gx-paper:#fffaf5; --gx-paper2:#f8eee4; --gx-ink:#3a2a24; --gx-sub:#8f7b70; --gx-mute:#b3a398;
+  --gx-gold:#b8915f; --gx-line:rgba(184,145,95,.34); --gx-rose:#c0566c;
+  --gx-studio:#f7f7f9;
+  --gx-serif:"Didot","Bodoni 72","Playfair Display","Times New Roman",Georgia,serif;
+}
+
+/* ---------- 入口页头图：5 选 1 礼笺 ---------- */
+.gx-hero{
+  position:relative; margin:12px 12px 0; padding:18px 16px 0; border-radius:20px; overflow:hidden;
+  background:linear-gradient(160deg,var(--gx-paper) 0%,var(--gx-paper2) 100%); color:var(--gx-ink);
+  box-shadow:0 14px 30px -22px rgba(90,50,30,.45);
+  display:grid; grid-template-columns:1fr 132px; column-gap:6px;
+}
+.gx-hero::before{ content:""; position:absolute; inset:6px; border:1px solid var(--gx-line); border-radius:15px; pointer-events:none; }
+.gx-copy{ position:relative; z-index:1; min-width:0; padding:2px 0 14px 4px; }
+.gx-kick{ margin:0; font-size:9.5px; letter-spacing:.24em; font-weight:600; color:var(--gx-gold); }
+.gx-title{ margin:8px 0 0; font-size:21px; line-height:1.25; font-weight:700; letter-spacing:.02em; }
+.gx-title em{ display:block; font-style:normal; font-family:var(--gx-serif); font-size:30px; font-weight:600; color:var(--gx-rose); letter-spacing:.02em; line-height:1.15; }
+.gx-desc{ margin:8px 0 0; font-size:12px; line-height:1.6; color:var(--gx-sub); }
+.gx-desc b{ color:var(--gx-ink); font-weight:600; white-space:nowrap; }
+.gx-fan{ position:relative; height:150px; align-self:end; overflow:hidden; }
+.gx-arch{ position:absolute; left:7px; right:7px; bottom:0; height:136px; border-radius:66px 66px 0 0; background:var(--gx-studio);
+  box-shadow:0 0 0 5px #f3e6d8,0 0 0 6px rgba(184,145,95,.4); }
+.gx-fan > span{ position:absolute; bottom:6px; display:block; width:60px; height:60px; }
+.gx-fan img{ display:block; width:100%; height:100%; object-fit:contain; }
+.gx-fan .gx-f0{ left:14px; bottom:10px; }
+.gx-fan .gx-f1{ left:30px; bottom:22px; width:72px; height:96px; z-index:1; }
+.gx-fan .gx-f2{ right:12px; bottom:6px; }
+.gx-meta{ grid-column:1 / -1; position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,1fr); margin:0 -16px; padding:11px 10px 13px;
+  border-top:1px dashed var(--gx-line); background:rgba(255,255,255,.55); }
+.gx-meta div{ text-align:center; position:relative; }
+.gx-meta div + div::before{ content:""; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:var(--gx-line); }
+.gx-meta dt{ font-size:11px; color:var(--gx-sub); }
+.gx-meta dd{ margin:3px 0 0; font-family:var(--gx-serif); font-size:17px; font-weight:600; color:var(--gx-ink); }
+.gx-meta dd.gx-zero{ color:var(--gx-rose); }
+.gx-meta dd b{ font-weight:600; }
+
+/* ---------- 可选礼品横排 ---------- */
+.gx-sec h2 small{ margin-left:8px; font-size:11.5px; font-weight:500; color:var(--gx-sub); letter-spacing:0; }
+.gx-strip{ display:flex; gap:10px; margin:0 -14px; padding:2px 14px 4px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.gx-strip::-webkit-scrollbar{ display:none; }
+.gx-card{ flex:none; position:relative; width:108px; padding:0 0 10px; border:0; border-radius:14px; background:var(--gx-paper); color:var(--gx-ink);
+  text-align:left; font:inherit; cursor:pointer; scroll-snap-align:start; box-shadow:inset 0 0 0 1px rgba(184,145,95,.22); }
+.gx-pic{ display:block; height:100px; margin:0 0 8px; padding:6px; border-radius:14px 14px 4px 4px; background:var(--gx-studio); }
+.gx-pic img{ display:block; width:100%; height:100%; object-fit:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-composite:intersect; }
+.gx-no{ position:absolute; left:9px; top:7px; font-style:normal; font-family:var(--gx-serif); font-size:12px; color:var(--gx-gold); }
+.gx-card b{ display:block; padding:0 9px; font-size:12.5px; font-weight:600; line-height:1.35; height:2.7em; overflow:hidden; }
+.gx-card em{ display:block; margin-top:3px; padding:0 9px; font-style:normal; font-size:10.5px; color:var(--gx-sub); white-space:nowrap; }
+
+.gx-fan img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-composite:intersect; }
+.gx-title em, .gx-meta dd, .gx-no, .gb-no, .gb-price b{ font-variant-numeric:lining-nums tabular-nums; }
+
+/* ---------- 已拆到礼物：头图换成「你拆到的礼物」 ---------- */
+.gx-hero.is-picked .gx-name{ font-size:19px; line-height:1.3; }
+.gx-fan .gx-one{ position:absolute; left:50%; bottom:8px; width:104px; height:118px; margin-left:-52px; }
+.gx-re{ display:inline-flex; align-items:center; gap:4px; margin-top:10px; height:28px; padding:0 11px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(192,86,108,.4); background:rgba(255,255,255,.7); color:var(--gx-rose); font:inherit; font-size:12px; font-weight:600; }
+.gx-re i{ font-style:normal; font-size:14px; }
+.gx-card.on{ box-shadow:inset 0 0 0 1.5px var(--gx-rose); }
+.gx-mine{ position:absolute; right:7px; top:7px; padding:1px 6px; border-radius:999px; font-style:normal; font-size:10px; font-weight:600; color:#fff; background:var(--gx-rose); }
+
+/* =========================================================
+   会员礼开场（12-11 对接清单）：全屏不透明莓粉丝绒底 + 莓粉礼盒金丝带，暖金开盒
+   ========================================================= */
+/* 有开场资格时，<head> 里先给 html 打 gb-pre：首帧就是开场底色，活动页一帧都不露 */
+html.gb-pre, html.gb-pre body{ background:#2a0f27; }
+html.gb-pre body > *:not(.gb), html.gb-on body > *:not(.gb){ visibility:hidden; }
+
+.gb{ position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; overflow:hidden; color:#fff6ee;
+  background:radial-gradient(120% 75% at 50% 44%,#9a3468 0%,#5c1d4f 42%,#2a0f27 100%); }
+.gb[hidden]{ display:none; }
+.gb-bg{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.gb-fx{ position:absolute; inset:0; z-index:5; pointer-events:none; }
+.gb-rays{ position:absolute; left:50%; top:46%; width:820px; height:820px; margin:-410px 0 0 -410px; opacity:.4;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,160,.5) 0deg 3.5deg,rgba(255,214,160,0) 3.5deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 72%); mask:radial-gradient(closest-side,#000 8%,transparent 72%);
+  animation:gbSpin 30s linear infinite; }
+.gb-halo{ position:absolute; left:50%; top:46%; width:340px; height:300px; margin:-150px 0 0 -170px; border-radius:50%; opacity:.6;
+  background:radial-gradient(closest-side,rgba(255,168,204,.8),rgba(255,140,184,.22) 55%,rgba(255,140,184,0)); }
+.gb-flash{ position:absolute; inset:0; opacity:0; background:radial-gradient(60% 45% at 50% 46%,#fff 0,rgba(255,244,224,.9) 40%,rgba(255,244,224,0) 80%); }
+.gb-tw i{ position:absolute; width:10px; height:10px; background:#ffe6b0;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation:gbTw 2.6s ease-in-out infinite; }
+.gb-tw i:nth-child(1){ left:12%; top:16%; } .gb-tw i:nth-child(2){ left:84%; top:12%; width:7px; height:7px; animation-delay:.5s; }
+.gb-tw i:nth-child(3){ left:90%; top:44%; animation-delay:1.1s; } .gb-tw i:nth-child(4){ left:6%; top:48%; width:7px; height:7px; animation-delay:1.6s; }
+.gb-tw i:nth-child(5){ left:30%; top:8%; width:6px; height:6px; animation-delay:.9s; } .gb-tw i:nth-child(6){ left:70%; top:28%; width:6px; height:6px; animation-delay:2s; }
+.gb-tw i:nth-child(7){ left:20%; top:34%; width:5px; height:5px; animation-delay:1.3s; } .gb-tw i:nth-child(8){ left:78%; top:66%; width:6px; height:6px; animation-delay:.3s; }
+.gb-tw i:nth-child(9){ left:16%; top:72%; width:8px; height:8px; animation-delay:2.2s; }
+@keyframes gbTw{ 0%,100%{ opacity:.15; transform:scale(.6) rotate(0deg); } 50%{ opacity:1; transform:scale(1.15) rotate(45deg); } }
+@keyframes gbSpin{ to{ transform:rotate(360deg); } }
+
+/* 顶栏：右上低调的「活动首页」 */
+.gb-top{ position:relative; z-index:6; display:flex; align-items:center; justify-content:space-between; flex:none;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 0 20px; }
+.gb-brand{ font-size:10.5px; letter-spacing:.22em; font-weight:600; color:rgba(255,226,180,.62); }
+.gb-home{ display:inline-flex; align-items:center; gap:2px; height:30px; padding:0 4px 0 10px; border:0; background:none; cursor:pointer;
+  color:rgba(255,240,228,.62); font:inherit; font-size:12.5px; letter-spacing:.04em; }
+.gb-home span{ font-size:16px; line-height:1; margin-left:1px; }
+.gb-home:active{ color:#fff; }
+
+/* 画面：上 = 标题，中 = 礼盒 / 礼品，下 = 信息 + 按钮 */
+.gb-scene{ position:relative; z-index:4; flex:1; display:flex; flex-direction:column; align-items:center; min-height:0;
+  width:100%; max-width:480px; margin:0 auto; padding:0 22px calc(18px + env(safe-area-inset-bottom)); box-sizing:border-box; text-align:center; }
+.gb-head{ flex:none; padding-top:min(5vh,36px); }
+.gb-kick{ margin:0; font-size:11px; letter-spacing:.24em; font-weight:600; color:#f0cf96; }
+.gb-head h2{ margin:10px 0 0; font-size:25px; font-weight:800; letter-spacing:.04em; color:#fff; text-shadow:0 2px 14px rgba(120,20,70,.6); }
+.gb-sub{ margin:8px 0 0; font-size:13px; color:rgba(255,236,222,.72); }
+.gb-sub:empty{ display:none; }
+
+.gb-stage{ position:relative; flex:1; width:100%; min-height:230px; }
+.gb-beam{ position:absolute; left:50%; bottom:46%; width:170px; height:360px; margin-left:-85px; opacity:0; transform-origin:50% 100%; pointer-events:none;
+  background:linear-gradient(0deg,rgba(255,248,230,.95) 0%,rgba(255,226,180,.55) 40%,rgba(255,226,180,0) 100%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent); mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent); }
+.gb-ring{ position:absolute; left:50%; top:52%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%; opacity:0; pointer-events:none;
+  border:3px solid rgba(255,232,190,.95); box-shadow:0 0 18px rgba(255,214,160,.9),inset 0 0 18px rgba(255,214,160,.7); }
+
+/* 礼盒：第 1 屏正中 */
+.gb-box{ --w:min(62vw,250px); position:absolute; left:50%; top:50%; width:var(--w); height:calc(var(--w) * .95); margin:calc(var(--w) * -.475) 0 0 calc(var(--w) / -2);
+  transform-origin:50% 100%; cursor:pointer; z-index:2; filter:drop-shadow(0 16px 26px rgba(0,0,0,.4)); }
+.gb-box.gone{ visibility:hidden; }
+.gb-body, .gb-lid{ position:absolute; inset:0; transform-origin:50% 45%; }
+.gb-body svg, .gb-lid svg{ display:block; width:100%; height:100%; overflow:visible; }
+.gb-box.idle{ animation:gbIdle 2.4s ease-in-out .9s infinite; }
+@keyframes gbIdle{ 0%,62%,100%{ transform:none; } 68%{ transform:translateY(-12px) rotate(-5deg); } 74%{ transform:translateY(-5px) rotate(5deg); }
+  80%{ transform:translateY(-8px) rotate(-3deg); } 86%{ transform:translateY(0) scale(1.06,.94); } 92%{ transform:scale(.98,1.02); } }
+.gb.is-open .gb-box{ pointer-events:none; }
+
+/* 礼品：第 2 屏的大图（发光圆盘） */
+.gb-orb{ --s:min(66vw,34vh,270px); position:absolute; left:50%; top:50%; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius:50%; z-index:3; opacity:0; pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#f8f8fa 62%,#f1eef2 100%);
+  box-shadow:0 0 0 5px rgba(255,232,190,.55),0 0 40px 10px rgba(255,180,210,.5),0 0 110px 30px rgba(255,205,150,.3); }
+.gb.is-open .gb-orb{ opacity:1; }
+.gb-orb::before{ content:""; position:absolute; inset:-13px; border-radius:50%; border:1px dashed rgba(255,226,175,.75); animation:gbSpin 16s linear infinite; }
+.gb-orb img{ position:absolute; inset:8%; width:84%; height:84%; object-fit:contain;
+  -webkit-mask:radial-gradient(closest-side,#000 80%,transparent 100%); mask:radial-gradient(closest-side,#000 80%,transparent 100%); }
+
+/* 礼品信息 */
+.gb-info{ flex:none; display:none; }
+.gb.is-open .gb-info{ display:block; }
+.gb-info h3{ margin:0; font-size:23px; font-weight:800; letter-spacing:.03em; color:#fff; }
+.gb-spec{ margin:6px 0 0; font-size:13px; color:rgba(255,236,222,.75); }
+.gb-price{ display:flex; align-items:center; justify-content:center; gap:16px; margin:12px 0 0; }
+.gb-price span{ font-size:13px; color:rgba(255,236,222,.75); }
+.gb-price b{ font-family:var(--gx-serif); font-size:28px; font-weight:600; color:#ffe2a8; font-variant-numeric:lining-nums tabular-nums; }
+.gb-price em{ font-style:normal; }
+.gb-stamp{ display:inline-grid; place-items:center; width:62px; height:62px; border-radius:50%; font-style:normal; font-size:14px; font-weight:800;
+  color:#fff; background:radial-gradient(circle,#ef6f92,#c43a6b); border:2px solid #ffd99a; box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 6px 16px -4px rgba(0,0,0,.4);
+  transform:rotate(-10deg); }
+
+/* 翻礼品：左「上一个」· 序号 · 右「下一个」 */
+.gb-nav{ flex:none; display:none; align-items:center; justify-content:space-between; width:100%; margin-top:18px; }
+.gb.is-open .gb-nav{ display:flex; }
+.gb-prev, .gb-next{ display:inline-flex; align-items:center; justify-content:center; gap:4px; width:112px; height:42px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(255,226,180,.5); background:rgba(255,255,255,.1); color:#fff3e6; font:inherit; font-size:14px; font-weight:600;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.gb-prev svg, .gb-next svg{ width:16px; height:16px; }
+.gb-prev:disabled, .gb-next:disabled{ opacity:.3; cursor:default; }
+.gb-no{ font-family:var(--gx-serif); font-size:12px; color:rgba(255,230,200,.6); letter-spacing:.08em; font-variant-numeric:lining-nums tabular-nums; }
+.gb-no b{ font-size:19px; font-weight:600; color:#ffe2a8; }
+
+/* 主按钮：第 1 屏「立即拆开」/ 第 2 屏通栏「就选它，免费领」 */
+.gb-cta{ flex:none; width:100%; margin-top:16px; }
+.gb-open, .gb-ok{ position:relative; overflow:hidden; display:block; width:100%; height:54px; border:0; border-radius:999px; cursor:pointer;
+  color:#fff; font:inherit; font-weight:800; }
+.gb-open{ font-size:18px; letter-spacing:.14em;
+  background:linear-gradient(135deg,#f07a9a 0%,#d2457a 50%,#a3306c 100%); box-shadow:0 16px 30px -12px rgba(230,80,130,.75),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,214,160,.5); }
+.gb-ok{ display:none; font-size:17px; letter-spacing:.06em; color:#4a1a33;
+  background:linear-gradient(135deg,#fff1d2 0%,#f4cf8c 55%,#e0ad62 100%); box-shadow:0 16px 30px -12px rgba(240,190,110,.7),inset 0 1px 0 rgba(255,255,255,.7); }
+.gb-open::after, .gb-ok::after{ content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0)); animation:gbShine 2.4s ease-in-out infinite; }
+@keyframes gbShine{ 0%,40%{ left:-60%; } 100%{ left:130%; } }
+.gb.is-open .gb-open{ display:none; }
+.gb.is-open .gb-ok{ display:block; }
+.gb-ok:active, .gb-open:active, .gb-prev:not(:disabled):active, .gb-next:not(:disabled):active{ filter:brightness(.92); }
+.gb-tip{ margin:12px 0 0; font-size:11.5px; color:rgba(255,230,214,.55); }
+
+@media (max-height:640px){ .gb-head h2{ font-size:21px; } .gb-head{ padding-top:8px; } .gb-nav{ margin-top:12px; } .gb-cta{ margin-top:12px; } }
+@media (prefers-reduced-motion:reduce){ .gb-rays, .gb-tw i, .gb-box.idle, .gb-open::after, .gb-ok::after, .gb-orb::before{ animation:none; } }

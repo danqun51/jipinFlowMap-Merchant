@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2585c6">
+<title>更多功能设置｜交互原型</title>
+<meta name="description" content="更多功能设置交互原型：会员公告规则设置、气温阈值设置">
+<style>
+:root{--blue:#2686c7;--ink:#263d4d;--muted:#8a9aa5;--line:#e8eef2;--bg:#f5f8fb;font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(circle at 15% 5%,#f9fcff,transparent 33%),linear-gradient(135deg,#e9f1f6,#f5f7f8 60%,#e8f2f7)}
+body{display:grid;place-items:center;padding:18px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.phone{position:relative;display:flex;flex-direction:column;width:390px;height:min(844px,calc(100vh - 36px));min-height:600px;overflow:hidden;border-radius:32px;background:#f2f5f8;box-shadow:0 24px 70px #264d6826;border:1px solid #ffffffd9;font-size:14px}
+.status{flex:none;height:28px;background:linear-gradient(115deg,#1c567f,#2a7cae);color:#fff;display:flex;justify-content:space-between;padding:5px 18px 0;font-size:10px;letter-spacing:.2px}
+.status span{font-size:9px}
+.home{flex:none;height:22px;background:#f2f5f8;display:flex;align-items:center;justify-content:center}
+.home span{width:104px;height:4px;border-radius:8px;background:#26323a}
+#app{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#f2f5f8}
+@media (max-width:520px){body{padding:0}.phone{width:100%;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}}
+
+/* ===== 更多功能设置原型 ===== */
+.ms-scope{
+  --ms-blue:#2b87c8;--ms-blue-deep:#226fa9;--ms-ink:#20384a;--ms-sub:#4d6579;--ms-muted:#8b9aa8;
+  --ms-line:#e7eef4;--ms-paper:#fff;--ms-green:#23815f;--ms-rose:#c25f73;--ms-orange:#c17a2b;
+  --ms-hero:radial-gradient(circle at 96% -12%,rgba(118,199,255,.26),transparent 40%),linear-gradient(145deg,#1c567f,#1e6fa9 58%,#2e8dcc);
+  height:100%;display:flex;flex-direction:column;color:var(--ms-ink);background:#f2f5f8;font-size:15px
+}
+.ms-scope svg{display:block;flex:none}
+.ms-screen{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;animation:ms-in .22s ease}
+@keyframes ms-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 头部 */
+.ms-appbar{position:relative;flex:none;height:72px;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;gap:6px;padding:0 12px;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 135%,rgba(132,204,255,.28),transparent 46%),linear-gradient(115deg,#1c567f,#2a7cae)}
+.ms-appbar::before{content:"";position:absolute;left:-46px;bottom:-96px;width:176px;height:176px;border:1px solid rgba(255,255,255,.10);border-radius:50%;pointer-events:none}
+.ms-appbar::after{content:"";position:absolute;right:-52px;bottom:-112px;width:196px;height:196px;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.ms-appbar-back{position:relative;z-index:1;justify-self:start;height:40px;display:inline-flex;align-items:center;gap:1px;padding:0 11px 0 7px;border:1px solid rgba(255,255,255,.4);border-radius:12px;color:#fff;background:rgba(255,255,255,.05);font-size:12.5px;transition:background .16s ease}
+.ms-appbar-back svg{width:17px;height:17px}
+.ms-appbar-back:hover{background:rgba(255,255,255,.15)}
+.ms-appbar-back:active{background:rgba(255,255,255,.24)}
+.ms-appbar strong{position:relative;z-index:1;overflow:hidden;color:#fff;text-align:center;font-size:18px;font-weight:600;letter-spacing:.8px;text-overflow:ellipsis;white-space:nowrap}
+
+/* 工具条 */
+.ms-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 3px 12px}
+.ms-toolbar-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ms-toolbar-info b{color:#233c50;font-size:17px;font-weight:600;letter-spacing:.2px}
+.ms-toolbar-info span{overflow:hidden;color:#8496a5;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.ms-toolbar-btn{flex:none;height:32px;display:inline-flex;align-items:center;gap:4px;padding:0 11px;border:1px solid #bcd8ed;border-radius:9px;color:#2e81c3;background:#eef7fe;font-size:11px;font-weight:600;white-space:nowrap;transition:background .15s ease}
+.ms-toolbar-btn svg{width:13px;height:13px}
+.ms-toolbar-btn:hover{background:#e2f2ff}
+.ms-toolbar-btn.is-quiet{border-color:#dce6ee;color:#6d7e8f;background:#f7fafc;font-weight:500}
+.ms-toolbar-btn.is-quiet:hover{background:#eef4f9}
+
+/* 主体 */
+.ms-body{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding:11px 9px calc(18px + var(--ms-safe-bottom,0px));-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ms-body::-webkit-scrollbar{display:none}
+.ms-note{display:grid;grid-template-columns:17px minmax(0,1fr);align-items:start;gap:7px;margin:0 0 10px;padding:9px 11px;border:1px solid #dbebf7;border-radius:12px;color:#517993;background:#f3f9ff;font-size:10.5px;line-height:1.55}
+.ms-note svg{width:16px;height:16px;margin-top:1px;color:#3b8ecb}
+.ms-note b{color:#3a6f95;font-weight:600}
+
+/* 分组列表 */
+.ms-group{margin-bottom:10px;overflow:hidden;border:1px solid #e0e8ef;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(27,45,73,.06)}
+.ms-group-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px}
+.ms-group-head b{font-size:11.5px;font-weight:600;color:#52697c;letter-spacing:.2px}
+.ms-group-head span{color:#9aa8b5;font-size:9.5px}
+.ms-row{width:100%;min-height:56px;display:grid;grid-template-columns:36px minmax(0,1fr) auto 13px;align-items:center;gap:9px;padding:8px 12px;border:0;border-top:1px solid #eef3f7;background:#fff;text-align:left;transition:background .15s ease}
+.ms-group-head + .ms-row{border-top:0}
+.ms-row:hover{background:#f7fbff}
+.ms-row:active{background:#eef7fe}
+.ms-row.is-new{background:linear-gradient(90deg,#f5fbff,#fff 64%)}
+.ms-row.is-new:hover{background:#eef8ff}
+.ms-row-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;color:#348bd4;background:#eaf4ff}
+.ms-row-icon svg{width:18px;height:18px}
+.ms-row-icon.tone-orange{color:#cf8231;background:#fff4e7}
+.ms-row-icon.tone-green{color:#2a9471;background:#eaf8f2}
+.ms-row-icon.tone-rose{color:#d16580;background:#fff0f4}
+.ms-row-icon.tone-gold{color:#b98a32;background:#fff7e6}
+.ms-row-icon.tone-purple{color:#7567b0;background:#f2f0fb}
+.ms-row-main{min-width:0}
+.ms-row-main b{display:block;overflow:hidden;color:#2c4458;font-size:13px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.ms-row-main small{display:block;margin-top:2px;overflow:hidden;color:#93a2af;font-size:10px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.ms-row-meta{display:flex;align-items:center;gap:5px}
+.ms-badge{padding:2px 6px;border-radius:6px;color:#2c7fb8;background:#e8f4fe;font-size:9px;font-weight:600;letter-spacing:.2px}
+.ms-badge.is-rose{color:#bd5e77;background:#fdeef2}
+.ms-row>svg{width:13px;height:13px;color:#a4b1bd}
+.ms-settings-panel{padding:2px 0}
+.ms-setting-row{width:100%;min-height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-top:1px solid #eef3f7;color:#334a5e;background:#fff;text-align:left;font-size:13.5px;transition:background .15s ease}
+.ms-settings-panel .ms-setting-row:first-child{border-top:0}
+.ms-setting-row:hover{background:#f7fbff}
+.ms-setting-row:active{background:#eef7fe}
+.ms-setting-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-setting-row .ms-badge{flex:none}
+.ms-setting-row>svg{width:14px;height:14px;color:#aab6c1}
+.ms-setting-row.is-new{background:linear-gradient(90deg,#f7fbff,#fff 70%)}
+.ms-setting-row.is-new:hover{background:#eef8ff}
+
+/* 会员公告 */
+.ms-list{display:grid;gap:9px}
+.notice-card{position:relative;overflow:hidden;border:1px solid #e3eaf1;border-radius:17px;background:#fff;box-shadow:0 7px 18px rgba(27,45,73,.06);transition:border-color .16s ease,box-shadow .16s ease}
+.notice-card:hover{border-color:#d8e5ef;box-shadow:0 10px 24px rgba(27,45,73,.09)}
+.notice-card.is-off{background:#fbfcfd}
+.notice-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px 0 16px}
+.state-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;color:#23815f;background:#eaf7f1;font-size:9.5px;font-weight:600}
+.state-pill i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.state-pill.is-off{color:#8b99a6;background:#eef3f7}
+.notice-time{color:#9aa8b4;font-size:9.5px;font-variant-numeric:tabular-nums}
+.notice-text{margin:0;padding:9px 15px 12px 16px;color:#334a5e;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.notice-card.is-off .notice-text{color:#8b99a6}
+.notice-foot{display:flex;align-items:center;gap:7px;margin:0 14px 0 16px;padding:10px 0 12px;border-top:1px solid #edf2f6}
+.ms-btn-ghost{min-height:29px;display:inline-flex;align-items:center;gap:4px;padding:0 10px;border:1px solid #dbe6ee;border-radius:8px;color:#5d7286;background:#f7fafc;font-size:10.5px;transition:background .15s ease}
+.ms-btn-ghost svg{width:13px;height:13px}
+.ms-btn-ghost:hover{background:#eef6fc}
+.ms-btn-ghost.is-danger{color:#bb5f6b;border-color:#f0dce1;background:#fff8f9}
+.ms-btn-ghost.is-danger:hover{background:#fff1f4}
+.notice-foot .ms-switch{margin-left:auto}
+
+/* 开关 */
+.ms-switch{position:relative;display:inline-flex;width:42px;height:24px;flex:none;vertical-align:middle}
+.ms-switch input{position:absolute;inset:0;z-index:1;margin:0;opacity:0;cursor:pointer}
+.ms-switch span{width:100%;height:100%;border-radius:99px;background:#dbe3ea;transition:background .18s ease;box-shadow:inset 0 0 0 1px rgba(20,50,70,.04)}
+.ms-switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(23,43,66,.24);transition:transform .18s ease}
+.ms-switch input:checked+span{background:linear-gradient(135deg,#3d9be0,#66bcef)}
+.ms-switch input:checked+span::after{transform:translateX(18px)}
+.ms-switch input:focus-visible+span{outline:2px solid rgba(64,158,255,.52);outline-offset:2px}
+
+/* 空状态 */
+.ms-empty{display:grid;justify-items:center;gap:8px;padding:34px 20px;border:1px dashed #d6e3ec;border-radius:16px;color:#8fa0ae;background:#fbfdff;text-align:center}
+.ms-empty svg{width:30px;height:30px;color:#9db6c7}
+.ms-empty b{color:#5d7488;font-size:12.5px;font-weight:600}
+.ms-empty small{font-size:10.5px;line-height:1.5}
+.ms-empty button{margin-top:2px;min-height:32px;padding:0 13px;border:1px solid #bcd8ed;border-radius:9px;color:#2e81c3;background:#eef7fe;font-size:11px}
+
+/* 气温阈值 */
+.temp-card{overflow:hidden;border:1px solid #e0e8ef;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(27,45,73,.06)}
+.temp-head{display:grid;grid-template-columns:44px minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #eef3f7;color:#8b9aa8;background:#f7fafc;font-size:9.5px;text-align:center}
+.temp-head .is-low{color:#5f8dab}
+.temp-head .is-high{color:#bf8a59}
+.temp-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #eef3f7}
+.temp-card-head>div{min-width:0}
+.temp-card-head b{display:block;color:#45617a;font-size:12px;font-weight:600}
+.temp-card-head small{display:block;margin-top:2px;color:#93a2af;font-size:9.5px}
+.temp-unit{flex:none;padding:3px 7px;border-radius:7px;color:#7d8fa0;background:#f2f7fb;font-size:9.5px}
+.temp-row{display:grid;grid-template-columns:44px minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #eef3f7;transition:background .15s ease}
+.temp-head + .temp-row{border-top:0}
+.temp-row:hover:not(.is-current){background:#fbfdff}
+.temp-row.is-current{background:linear-gradient(90deg,#f1f9ff,#fff 72%)}
+.temp-month{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;color:#587187;background:#f2f7fb}
+.temp-month b{font-size:15px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.temp-month small{margin-top:2px;color:#8fa0ae;font-size:9px}
+.temp-row.is-current .temp-month{color:#2478b8;background:#e4f2ff;box-shadow:inset 0 0 0 1px #cfe7fa}
+.temp-row.is-current .temp-month small{color:#5b93bd}
+.temp-field{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px}
+.temp-field>span{color:#8b9aa8;font-size:9.5px;white-space:nowrap}
+.temp-input{height:36px;display:flex;align-items:center;min-width:0;padding:0 10px;border:1px solid #dfe8f0;border-radius:10px;background:#f8fbfd;cursor:text;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.temp-input:focus-within{border-color:#63aee6;background:#fff;box-shadow:0 0 0 3px rgba(80,163,224,.13)}
+.temp-input input{width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;color:#2b4a61;background:transparent;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.temp-input.is-low input{color:#2d6f9a}
+.temp-input.is-high input{color:#b9763c}
+.temp-sep{color:#b2bec9;font-size:11px;text-align:center}
+.temp-row.is-invalid .temp-input{border-color:#e28b8b;background:#fff8f8;box-shadow:0 0 0 3px rgba(226,139,139,.12)}
+
+/* 季节分组 */
+.season-list{display:grid;gap:9px}
+.season-card{overflow:hidden;border:1px solid #e0e8ef;border-radius:17px;background:#fff;box-shadow:0 7px 18px rgba(27,45,73,.05)}
+.season-head{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto 14px;align-items:center;gap:10px;padding:11px 13px;border:0;background:#fff;text-align:left;transition:background .15s ease}
+.season-head:hover{background:#f8fbfe}
+.season-head:active{background:#f1f8fd}
+.season-badge{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#348bd4;background:#eaf4ff;font-size:15px;font-weight:600}
+.season-badge.tone-spring{color:#2a9471;background:#eaf8f2}
+.season-badge.tone-summer{color:#cf8231;background:#fff4e8}
+.season-badge.tone-autumn{color:#b98a32;background:#fff7e6}
+.season-title{min-width:0;display:flex;flex-direction:column;gap:2px}
+.season-title b{color:#2c4458;font-size:13.5px;font-weight:600}
+.season-title small{overflow:hidden;color:#93a2af;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.season-range{flex:none;padding:4px 8px;border-radius:8px;color:#5b7a92;background:#f2f7fb;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.season-head>svg{width:13px;height:13px;color:#9aa8b4;transition:transform .18s ease}
+.season-card.is-open .season-head>svg{transform:rotate(180deg)}
+.season-card.is-open .season-head{background:#fbfdff}
+.season-body{display:none;padding:0 12px 8px;border-top:1px solid #eef3f7}
+.season-card.is-open .season-body{display:block}
+.season-table-head{display:grid;grid-template-columns:40px minmax(0,1fr) 12px minmax(0,1fr);align-items:center;gap:8px;padding:7px 0 2px;color:#9aa8b4;font-size:9px;text-align:center}
+.season-table-head .is-low{color:#7fa3bd}
+.season-table-head .is-high{color:#c39a72}
+.season-body .temp-row{grid-template-columns:40px minmax(0,1fr) 12px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #f1f5f8}
+.season-table-head + .temp-row{border-top:0}
+.season-body .temp-row.is-current{background:linear-gradient(90deg,#f1f9ff,#fff 78%);border-radius:10px}
+.season-body .temp-month{width:40px;height:40px;border-radius:11px}
+.season-body .temp-month b{font-size:14px}
+.season-body .temp-input{height:38px}
+
+/* 底部保存 */
+.ms-foot{flex:none;padding:9px 12px calc(10px + var(--ms-safe-bottom,0px));border-top:1px solid #e2eaf1;background:rgba(255,255,255,.98);box-shadow:0 -8px 22px rgba(27,45,73,.05)}
+.ms-primary{width:100%;height:45px;border:0;border-radius:13px;color:#fff;background:linear-gradient(135deg,#2b7fc9,#3b99ed);box-shadow:0 10px 22px rgba(43,127,201,.28);font-size:14px;font-weight:600;letter-spacing:.3px;transition:filter .16s ease,transform .12s ease}
+.ms-primary:hover{filter:brightness(1.04)}
+.ms-primary:active{transform:scale(.995)}
+.ms-foot small{display:block;margin-top:6px;color:#9aa8b4;font-size:9px;line-height:1.4;text-align:center}
+.ms-appbar-back:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
+.ms-scope button:focus-visible,.ms-scope input:focus-visible,.ms-scope textarea:focus-visible{outline:2px solid rgba(64,158,255,.52);outline-offset:2px}
+
+/* 抽屉 */
+.ms-overlay{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;background:rgba(16,32,50,.45);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.ms-overlay.is-open{opacity:1;visibility:visible}
+.ms-sheet{width:100%;max-height:88%;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -18px 42px rgba(16,35,57,.22);transform:translateY(18px);transition:transform .22s ease}
+.ms-overlay.is-open .ms-sheet{transform:none}
+.ms-sheet-handle{width:38px;height:4px;flex:none;margin:9px auto 0;border-radius:4px;background:#dfe7ee}
+.ms-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 9px;border-bottom:1px solid #eef3f7}
+.ms-sheet-head b{color:#2c4458;font-size:14px;font-weight:600}
+.ms-sheet-close{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:10px;color:#8b98a9;background:#edf4f8}
+.ms-sheet-close svg{width:16px;height:16px}
+.ms-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;gap:14px;padding:14px 16px}
+.ms-field-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;color:#5d7488;font-size:11.5px;font-weight:600}
+.ms-field-label em{color:#9aa8b4;font-size:9.5px;font-style:normal;font-weight:400}
+.ms-textarea{width:100%;min-height:118px;resize:none;padding:11px 12px;border:1px solid #dfe8f0;border-radius:12px;outline:0;color:#2c4458;background:#f8fbfd;font-size:12.5px;line-height:1.6;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.ms-textarea:focus{border-color:#63aee6;background:#fff;box-shadow:0 0 0 3px rgba(80,163,224,.13)}
+.ms-textarea.is-invalid{border-color:#e28b8b;background:#fff8f8}
+.ms-counter{margin-top:5px;color:#a0aeba;font-size:9.5px;text-align:right}
+.ms-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #e4ecf2;border-radius:12px;background:#fbfdff}
+.ms-switch-row b{display:block;color:#3f586d;font-size:12px;font-weight:600}
+.ms-switch-row small{display:block;margin-top:3px;color:#93a2af;font-size:10px;line-height:1.4}
+.ms-sheet-foot{flex:none;display:grid;grid-template-columns:.8fr 1.3fr;gap:8px;padding:9px 14px calc(12px + var(--ms-safe-bottom,0px));border-top:1px solid #e5edf3;background:#fff}
+.ms-sheet-foot button{height:43px;border:1px solid #dfe7ee;border-radius:12px;color:#6d7a8a;background:#f7f9fc;font-size:13px}
+.ms-sheet-foot button.is-primary{border-color:#338bd7;color:#fff;background:linear-gradient(135deg,#2b7fc9,#3b99ed);font-weight:600}
+
+/* 删除确认 */
+.ms-dialog-wrap{position:absolute;inset:0;z-index:70;display:grid;place-items:center;padding:28px;background:rgba(16,32,50,.48);backdrop-filter:blur(2px);animation:ms-fade .18s ease}
+@keyframes ms-fade{from{opacity:0}to{opacity:1}}
+.ms-dialog{width:100%;padding:20px 18px 14px;border-radius:18px;background:#fff;box-shadow:0 22px 50px rgba(14,30,48,.28);text-align:center;animation:ms-pop .2s ease}
+@keyframes ms-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.ms-dialog>span{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 10px;border-radius:13px;color:#c25f73;background:#fdeef2}
+.ms-dialog>span svg{width:21px;height:21px}
+.ms-dialog b{display:block;color:#2c4458;font-size:14px;font-weight:600}
+.ms-dialog p{margin:7px 0 16px;color:#8b9aa8;font-size:11px;line-height:1.55}
+.ms-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-dialog-actions button{height:39px;border:1px solid #e0e8ef;border-radius:11px;color:#67798b;background:#f7f9fc;font-size:12px}
+.ms-dialog-actions button.is-danger{border-color:#d96b7d;color:#fff;background:linear-gradient(135deg,#cf6478,#dd7d90);font-weight:600}
+
+/* 提示 */
+.ms-toast{position:absolute;left:50%;bottom:26px;z-index:90;max-width:calc(100% - 44px);padding:9px 14px;border-radius:10px;color:#fff;background:rgba(29,49,72,.94);font-size:11.5px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease;box-shadow:0 8px 22px rgba(12,28,45,.25)}
+.ms-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+#toast{position:absolute;left:50%;bottom:42px;z-index:95;max-width:calc(100% - 44px);padding:9px 14px;border-radius:10px;color:#fff;background:rgba(29,49,72,.94);font-size:11.5px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease;box-shadow:0 8px 22px rgba(12,28,45,.25)}
+#toast.is-visible{opacity:1;transform:translate(-50%,0)}
+html.is-embedded,html.is-embedded body{width:100%;height:100%;min-height:100%;overflow:hidden;background:#f2f5f8}html.is-embedded body{display:block;padding:0}html.is-embedded .phone{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none}html.is-embedded #app{width:100%;min-width:0}
+html.is-embedded .status{display:none}html.is-embedded .ms-appbar{height:58px;grid-template-columns:40px minmax(0,1fr) 54px;gap:8px;padding:0 14px;background:radial-gradient(circle at 96% -12%,rgba(118,199,255,.24),transparent 40%),linear-gradient(145deg,#1c567f,#1e6fa9 58%,#2e8dcc)}html.is-embedded .ms-appbar::before,html.is-embedded .ms-appbar::after{display:none}html.is-embedded .ms-appbar-back{width:34px;height:34px;display:grid;place-items:center;gap:0;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.1);font-size:0}html.is-embedded .ms-appbar-back span{display:none}html.is-embedded .ms-appbar-back svg{width:17px;height:17px}html.is-embedded .ms-appbar strong{font-size:16px;font-weight:600;letter-spacing:0}html.is-embedded .ms-appbar>span[aria-hidden="true"]{justify-self:end}html.is-embedded .ms-appbar>span[aria-hidden="true"]::after{content:"商家端";color:#fff;font-size:9px;font-weight:600;white-space:nowrap}
+</style>
+<script>if(new URLSearchParams(window.location.search).get("embedded")==="1")document.documentElement.classList.add("is-embedded");</script>
+</head>
+<body>
+<section class="phone" aria-label="更多功能设置交互原型">
+  <div class="status"><b>9:41</b><span>◉　◆　▮▮　99%</span></div>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div class="home"><span></span></div>
+</section>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('app');
+  var toastEl = document.getElementById('toast');
+
+  /* ---------- 图标：内联 SVG，file:// 离线可用 ---------- */
+  var ICONS = {
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-5 4 4 3-2 4 4"/>',
+    party: '<path d="m3 21 4-11 8 8-12 3z"/><path d="M14 3v3M19 6l-2 2M20 11h-3M16 4l1-2"/>',
+    share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    badge: '<path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z"/><path d="m9.5 14.5 5-5M9.8 9.8h.01M14.2 14.2h.01"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18M7 15h3M14 15h3"/>',
+    megaphone: '<path d="M3 11v2a2 2 0 0 0 2 2h2l4 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/>',
+    history: '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v5l3 2"/>',
+    'user-cog': '<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6h1"/><circle cx="18" cy="17" r="2.4"/><path d="M18 13.5v.8M18 19.7v.8M14.6 17h.8M20.6 17h.8"/>',
+    wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-4"/>',
+    thermometer: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+    send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    alert: '<path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/>'
+  };
+  function icon(name) {
+    var path = ICONS[name] || ICONS.info;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+  }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function nowLabel() {
+    var d = new Date();
+    return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function toast(message) {
+    if (!toastEl) { return; }
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2200);
+  }
+
+  /* ---------- 数据 ---------- */
+  var HUB_ITEMS = [
+    { title: '会员公告规则说明', nav: 'notice' },
+    { title: '气温阈值设置', nav: 'temp' }
+  ];
+
+  var TEMP_DEFAULTS = [
+    { low: '5', high: '30' }, { low: '5', high: '30' }, { low: '5', high: '30' }, { low: '5', high: '30' },
+    { low: '10', high: '35' }, { low: '10', high: '35' }, { low: '10', high: '35' }, { low: '10', high: '35' },
+    { low: '10', high: '35' }, { low: '10', high: '35' }, { low: '10', high: '35' }, { low: '5', high: '30' }
+  ];
+  function cloneTemps() {
+    return TEMP_DEFAULTS.map(function (t) { return { low: t.low, high: t.high }; });
+  }
+
+  var SEASONS = [
+    { key: 'spring', name: '春季', badge: '春', months: [3, 4, 5] },
+    { key: 'summer', name: '夏季', badge: '夏', months: [6, 7, 8] },
+    { key: 'autumn', name: '秋季', badge: '秋', months: [9, 10, 11] },
+    { key: 'winter', name: '冬季', badge: '冬', months: [12, 1, 2] }
+  ];
+  function seasonForMonth(month) {
+    if (month === 12 || month <= 2) { return 'winter'; }
+    if (month <= 5) { return 'spring'; }
+    if (month <= 8) { return 'summer'; }
+    return 'autumn';
+  }
+
+  var state = {
+    screen: 'hub',
+    notices: [
+      { id: 'n1', text: '12 月会员日：每周三会员到店消费可享双倍积分，生日会员额外赠送护理体验一次。', enabled: true, updated: '12-06 14:20' },
+      { id: 'n2', text: '春节假期营业时间调整：2 月 16 日至 2 月 20 日营业至 18:00，请提前预约到店时间。', enabled: false, updated: '12-02 09:35' }
+    ],
+    temps: cloneTemps(),
+    openSeason: seasonForMonth(new Date().getMonth() + 1),
+    sheetOpen: false,
+    editingId: null,
+    draft: { text: '', enabled: true },
+    deletingId: null,
+    savedAt: ''
+  };
+
+  /* ---------- 通用片段 ---------- */
+  function appbar(title) {
+    return '<header class="ms-appbar">' +
+      '<button type="button" class="ms-appbar-back" data-action="back" aria-label="返回">' + icon('chevron-left') + '<span>返回</span></button>' +
+      '<strong>' + esc(title) + '</strong>' +
+      '<span aria-hidden="true"></span>' +
+    '</header>';
+  }
+
+  /* ---------- 页面：更多功能设置 ---------- */
+  function hubScreen() {
+    var html = '<div class="ms-screen">' + appbar('更多功能设置') +
+      '<div class="ms-body">' +
+        '<section class="ms-group ms-settings-panel">';
+    HUB_ITEMS.forEach(function (item) {
+      html += '<button type="button" class="ms-setting-row" data-action="row" data-nav="' + (item.nav || '') + '" data-name="' + esc(item.title) + '">' +
+        '<span>' + esc(item.title) + '</span>' +
+        icon('chevron-right') +
+      '</button>';
+    });
+    html += '</section></div></div>';
+    return html;
+  }
+
+  /* ---------- 页面：会员公告 ---------- */
+  function noticeCard(n) {
+    var status = n.enabled
+      ? '<span class="state-pill"><i></i>展示中</span>'
+      : '<span class="state-pill is-off"><i></i>已停用</span>';
+    return '<article class="notice-card ' + (n.enabled ? 'is-on' : 'is-off') + '">' +
+      '<div class="notice-card-top">' + status + '<span class="notice-time">更新于 ' + esc(n.updated) + '</span></div>' +
+      '<p class="notice-text">' + esc(n.text) + '</p>' +
+      '<div class="notice-foot">' +
+        '<button type="button" class="ms-btn-ghost" data-action="edit-notice" data-id="' + esc(n.id) + '">' + icon('pencil') + '编辑</button>' +
+        '<button type="button" class="ms-btn-ghost is-danger" data-action="delete-notice" data-id="' + esc(n.id) + '">' + icon('trash') + '删除</button>' +
+        '<label class="ms-switch" aria-label="公告展示状态"><input type="checkbox" data-action="toggle-notice" data-id="' + esc(n.id) + '"' + (n.enabled ? ' checked' : '') + '><span></span></label>' +
+      '</div>' +
+    '</article>';
+  }
+  function emptyNotices() {
+    return '<div class="ms-empty">' + icon('megaphone') +
+      '<b>暂无公告规则</b><small>添加后即可在会员端展示门店公告</small>' +
+      '<button type="button" data-action="add-notice">' + icon('plus') + '添加规则</button>' +
+    '</div>';
+  }
+  function sheetHTML() {
+    if (!state.sheetOpen) { return ''; }
+    var editing = !!state.editingId;
+    return '<div class="ms-overlay is-open" data-action="close-sheet">' +
+      '<div class="ms-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
+        '<span class="ms-sheet-handle"></span>' +
+        '<div class="ms-sheet-head"><b id="sheet-title">' + (editing ? '编辑公告' : '新增公告') + '</b><button type="button" class="ms-sheet-close" data-action="close-sheet" aria-label="关闭">' + icon('x') + '</button></div>' +
+        '<div class="ms-sheet-body">' +
+          '<div>' +
+            '<div class="ms-field-label"><span>公告内容</span><em>最多 120 字</em></div>' +
+            '<textarea id="notice-text" class="ms-textarea" maxlength="120" placeholder="请输入公告内容，例如活动通知、营业时间调整等">' + esc(state.draft.text) + '</textarea>' +
+            '<div class="ms-counter" id="notice-counter">' + state.draft.text.length + ' / 120</div>' +
+          '</div>' +
+          '<div class="ms-switch-row">' +
+            '<div><b>展示状态</b><small>关闭后公告将不在会员端展示</small></div>' +
+            '<label class="ms-switch"><input type="checkbox" data-action="draft-enabled"' + (state.draft.enabled ? ' checked' : '') + '><span></span></label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ms-sheet-foot"><button type="button" data-action="close-sheet">取消</button><button type="button" class="is-primary" data-action="save-notice">保存</button></div>' +
+      '</div>' +
+    '</div>';
+  }
+  function dialogHTML() {
+    var target = state.notices.filter(function (n) { return n.id === state.deletingId; })[0];
+    if (!target) { return ''; }
+    return '<div class="ms-dialog-wrap" data-action="close-dialog">' +
+      '<div class="ms-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title">' +
+        '<span>' + icon('trash') + '</span>' +
+        '<b id="dialog-title">删除这条公告？</b>' +
+        '<p>删除后会员端将立即停止展示，且无法恢复。</p>' +
+        '<div class="ms-dialog-actions"><button type="button" data-action="close-dialog">取消</button><button type="button" class="is-danger" data-action="confirm-delete">确认删除</button></div>' +
+      '</div>' +
+    '</div>';
+  }
+  function noticeScreen() {
+    var enabled = state.notices.filter(function (n) { return n.enabled; }).length;
+    var html = '<div class="ms-screen">' + appbar('会员公告') +
+      '<div class="ms-body">' +
+        '<div class="ms-toolbar">' +
+          '<div class="ms-toolbar-info"><b>公告规则</b><span>' + enabled + ' 条展示中 · 共 ' + state.notices.length + ' 条</span></div>' +
+          '<button type="button" class="ms-toolbar-btn" data-action="add-notice">' + icon('plus') + '添加规则</button>' +
+        '</div>' +
+        '<div class="ms-list">' + (state.notices.length ? state.notices.map(noticeCard).join('') : emptyNotices()) + '</div>' +
+      '</div>' +
+      sheetHTML() + dialogHTML() +
+    '</div>';
+    return html;
+  }
+
+  /* ---------- 页面：气温阈值设置 ---------- */
+  function tempRow(month, currentMonth) {
+    var i = month - 1;
+    var t = state.temps[i];
+    var current = month === currentMonth;
+    return '<div class="temp-row' + (current ? ' is-current' : '') + '" id="temp-row-' + i + '">' +
+      '<span class="temp-month"><b>' + month + '</b><small>' + (current ? '本月' : '月') + '</small></span>' +
+      '<label class="temp-input is-low"><input type="text" inputmode="decimal" autocomplete="off" data-temp="low" data-idx="' + i + '" value="' + esc(t.low) + '" aria-label="' + month + ' 月低温"></label>' +
+      '<span class="temp-sep">~</span>' +
+      '<label class="temp-input is-high"><input type="text" inputmode="decimal" autocomplete="off" data-temp="high" data-idx="' + i + '" value="' + esc(t.high) + '" aria-label="' + month + ' 月高温"></label>' +
+    '</div>';
+  }
+  function seasonRange(months) {
+    var first = state.temps[months[0] - 1];
+    var same = months.every(function (m) {
+      var t = state.temps[m - 1];
+      return String(t.low) === String(first.low) && String(t.high) === String(first.high);
+    });
+    return same ? esc(first.low) + '° ~ ' + esc(first.high) + '°' : '多组区间';
+  }
+  function tempScreen() {
+    var currentMonth = new Date().getMonth() + 1;
+    var html = '<div class="ms-screen">' + appbar('气温阈值设置') +
+      '<div class="ms-body"><div class="season-list">';
+    SEASONS.forEach(function (season) {
+      var open = state.openSeason === season.key;
+      html += '<section class="season-card' + (open ? ' is-open' : '') + '">' +
+        '<button type="button" class="season-head" data-action="season" data-season="' + season.key + '" aria-expanded="' + open + '">' +
+          '<span class="season-badge tone-' + season.key + '">' + season.badge + '</span>' +
+          '<span class="season-title"><b>' + season.name + '</b><small>' + season.months.map(function (m) { return m + ' 月'; }).join(' · ') + '</small></span>' +
+          '<span class="season-range">' + seasonRange(season.months) + '</span>' +
+          icon('chevron-down') +
+        '</button>' +
+        '<div class="season-body">' +
+          '<div class="season-table-head"><span>月份</span><span class="is-low">低温 ℃</span><span></span><span class="is-high">高温 ℃</span></div>' +
+          season.months.map(function (m) { return tempRow(m, currentMonth); }).join('') +
+        '</div>' +
+      '</section>';
+    });
+    html += '</div></div>' +
+      '<div class="ms-foot"><button type="button" class="ms-primary" data-action="save-temps">提交保存</button><small>' +
+        (state.savedAt ? '已于 ' + esc(state.savedAt) + ' 保存，修改后需重新提交' : '保存后立即对会员端生效') +
+      '</small></div>' +
+    '</div>';
+    return html;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render(keepScroll) {
+    var oldBody = root.querySelector('.ms-body');
+    var scrollTop = oldBody ? oldBody.scrollTop : 0;
+    var html = state.screen === 'notice' ? noticeScreen() : (state.screen === 'temp' ? tempScreen() : hubScreen());
+    root.innerHTML = '<div class="ms-scope">' + html + '</div>';
+    if (keepScroll) {
+      var newBody = root.querySelector('.ms-body');
+      if (newBody) { newBody.scrollTop = scrollTop; }
+    } else {
+      var freshBody = root.querySelector('.ms-body');
+      if (freshBody) { freshBody.scrollTop = 0; }
+    }
+  }
+
+  /* ---------- 交互 ---------- */
+  function findNotice(id) {
+    return state.notices.filter(function (n) { return n.id === id; })[0] || null;
+  }
+  function openSheet(id) {
+    var notice = id ? findNotice(id) : null;
+    state.editingId = notice ? notice.id : null;
+    state.draft = { text: notice ? notice.text : '', enabled: notice ? notice.enabled : true };
+    state.sheetOpen = true;
+    state.deletingId = null;
+    render(true);
+    setTimeout(function () {
+      var textarea = document.getElementById('notice-text');
+      if (textarea) {
+        textarea.focus();
+        try { textarea.setSelectionRange(textarea.value.length, textarea.value.length); } catch (err) {}
+      }
+    }, 90);
+  }
+  function closeSheet() {
+    state.sheetOpen = false;
+    state.editingId = null;
+    state.draft = { text: '', enabled: true };
+    render(true);
+  }
+  function saveNotice() {
+    var text = String(state.draft.text || '').trim();
+    var textarea = document.getElementById('notice-text');
+    if (!text) {
+      if (textarea) { textarea.classList.add('is-invalid'); textarea.focus(); }
+      toast('请输入公告内容');
+      return;
+    }
+    if (text.length > 120) { toast('公告内容不能超过 120 字'); return; }
+    if (state.editingId) {
+      var target = findNotice(state.editingId);
+      if (target) {
+        target.text = text;
+        target.enabled = !!state.draft.enabled;
+        target.updated = nowLabel();
+      }
+      toast('公告已更新');
+    } else {
+      state.notices.unshift({ id: 'n' + Date.now(), text: text, enabled: !!state.draft.enabled, updated: nowLabel() });
+      toast('公告已添加');
+    }
+    state.sheetOpen = false;
+    state.editingId = null;
+    state.draft = { text: '', enabled: true };
+    render(true);
+  }
+  function confirmDelete() {
+    var index = -1;
+    state.notices.forEach(function (n, i) { if (n.id === state.deletingId) { index = i; } });
+    if (index > -1) {
+      state.notices.splice(index, 1);
+      toast('公告已删除');
+    }
+    state.deletingId = null;
+    render(true);
+  }
+  function saveTemps() {
+    var error = null;
+    state.temps.forEach(function (t, i) {
+      if (error) { return; }
+      var lowRaw = String(t.low == null ? '' : t.low).trim();
+      var highRaw = String(t.high == null ? '' : t.high).trim();
+      var low = Number(lowRaw);
+      var high = Number(highRaw);
+      if (lowRaw === '' || !isFinite(low)) { error = { idx: i, field: 'low', msg: (i + 1) + ' 月：请填写低温' }; return; }
+      if (highRaw === '' || !isFinite(high)) { error = { idx: i, field: 'high', msg: (i + 1) + ' 月：请填写高温' }; return; }
+      if (low < -20 || low > 60) { error = { idx: i, field: 'low', msg: (i + 1) + ' 月：低温需在 -20℃ ~ 60℃ 之间' }; return; }
+      if (high < -20 || high > 60) { error = { idx: i, field: 'high', msg: (i + 1) + ' 月：高温需在 -20℃ ~ 60℃ 之间' }; return; }
+      if (low >= high) { error = { idx: i, field: 'high', msg: (i + 1) + ' 月：低温需小于高温' }; return; }
+    });
+    if (error) {
+      var targetSeason = seasonForMonth(error.idx + 1);
+      if (state.openSeason !== targetSeason) {
+        state.openSeason = targetSeason;
+        render(true);
+      }
+      var row = document.getElementById('temp-row-' + error.idx);
+      if (row) {
+        row.classList.add('is-invalid');
+        var input = row.querySelector('[data-temp="' + error.field + '"]');
+        if (input) {
+          input.focus();
+          if (input.scrollIntoView) {
+            try { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { input.scrollIntoView(); }
+          }
+        }
+      }
+      toast(error.msg);
+      return;
+    }
+    state.temps = state.temps.map(function (t) {
+      return { low: String(Number(String(t.low).trim())), high: String(Number(String(t.high).trim())) };
+    });
+    state.savedAt = nowLabel();
+    render(true);
+    toast('已保存 12 个月份的温度区间');
+  }
+  root.addEventListener('click', function (event) {
+    var el = event.target.closest('[data-action]');
+    if (!el || !root.contains(el)) { return; }
+    var action = el.getAttribute('data-action');
+    if (action === 'close-sheet' && event.target.closest('.ms-sheet')) { return; }
+    if (action === 'close-dialog' && event.target.closest('.ms-dialog')) { return; }
+    switch (action) {
+      case 'back':
+        if (state.sheetOpen) { closeSheet(); return; }
+        if (state.deletingId) { state.deletingId = null; render(true); return; }
+        if (state.screen !== 'hub') { state.screen = 'hub'; render(); return; }
+        if (new URLSearchParams(window.location.search).get('embedded') === '1') { window.parent.postMessage('more-settings-return', window.location.origin); return; }
+        toast('已经是首页');
+        break;
+      case 'row': {
+        var nav = el.getAttribute('data-nav');
+        if (nav === 'notice' || nav === 'temp') {
+          state.screen = nav;
+          state.sheetOpen = false;
+          state.deletingId = null;
+          render();
+        } else {
+          toast('「' + el.getAttribute('data-name') + '」为演示占位，暂未展开');
+        }
+        break;
+      }
+      case 'go-notice':
+        if (state.screen !== 'notice') { state.screen = 'notice'; state.sheetOpen = false; state.deletingId = null; render(); }
+        break;
+      case 'go-temp':
+        if (state.screen !== 'temp') { state.screen = 'temp'; state.sheetOpen = false; state.deletingId = null; render(); }
+        break;
+      case 'add-notice':
+        openSheet(null);
+        break;
+      case 'edit-notice':
+        openSheet(el.getAttribute('data-id'));
+        break;
+      case 'delete-notice':
+        state.sheetOpen = false;
+        state.deletingId = el.getAttribute('data-id');
+        render(true);
+        break;
+      case 'close-sheet':
+        closeSheet();
+        break;
+      case 'save-notice':
+        saveNotice();
+        break;
+      case 'close-dialog':
+        state.deletingId = null;
+        render(true);
+        break;
+      case 'confirm-delete':
+        confirmDelete();
+        break;
+      case 'save-temps':
+        saveTemps();
+        break;
+      case 'season': {
+        var seasonKey = el.getAttribute('data-season');
+        state.openSeason = state.openSeason === seasonKey ? '' : seasonKey;
+        render(true);
+        break;
+      }
+      default:
+        break;
+    }
+  });
+
+  root.addEventListener('change', function (event) {
+    var el = event.target.closest('[data-action]');
+    if (!el) { return; }
+    var action = el.getAttribute('data-action');
+    if (action === 'toggle-notice') {
+      var notice = findNotice(el.getAttribute('data-id'));
+      if (!notice) { return; }
+      notice.enabled = !!el.checked;
+      notice.updated = nowLabel();
+      render(true);
+      toast(notice.enabled ? '公告已开启展示' : '公告已停用');
+    } else if (action === 'draft-enabled') {
+      state.draft.enabled = !!el.checked;
+    }
+  });
+
+  root.addEventListener('input', function (event) {
+    var target = event.target;
+    if (target.id === 'notice-text') {
+      state.draft.text = target.value;
+      var counter = document.getElementById('notice-counter');
+      if (counter) { counter.textContent = target.value.length + ' / 120'; }
+      target.classList.remove('is-invalid');
+      return;
+    }
+    var tempInput = target.closest ? target.closest('[data-temp]') : null;
+    if (tempInput) {
+      var idx = Number(tempInput.getAttribute('data-idx'));
+      var field = tempInput.getAttribute('data-temp');
+      if (state.temps[idx]) { state.temps[idx][field] = tempInput.value; }
+      var row = tempInput.closest('.temp-row');
+      if (row) { row.classList.remove('is-invalid'); }
+      state.savedAt = '';
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') { return; }
+    if (state.sheetOpen) { closeSheet(); return; }
+    if (state.deletingId) { state.deletingId = null; render(true); }
+  });
+
+  render();
+  if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; }
+  window.addEventListener('load', function () {
+    var body = root.querySelector('.ms-body');
+    if (body) { body.scrollTop = 0; }
+  });
+})();
+</script>
+</body>
+</html>

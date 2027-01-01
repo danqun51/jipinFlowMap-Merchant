@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>集逍 · 交互项目导航</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#2b2428;background:#f7f5f4;font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:890px;margin:0 auto;padding:clamp(28px,8vw,86px) 20px max(28px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:.04em}
+header span{font-size:12px;color:#765461;background:#f1e5e8;padding:3px 10px;border-radius:8px}
+h2{font-size:16px;margin:28px 0 12px}
+a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:16px;min-width:0;transition:box-shadow .2s}
+a:focus-visible{outline:3px solid #b15579;outline-offset:3px}
+a:after{content:"";margin-left:auto;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:1.5px 1.5px 0 0;opacity:.6}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+nav a,.links,.beauty{background:white;border-radius:18px;box-shadow:0 3px 15px #48233107,inset 0 0 0 1px #48233109}
+nav a{padding:22px}
+nav b{display:block;font-size:19px}
+small{font-size:13px;color:#756870;display:block}
+svg{width:45px;height:45px;padding:10px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;background:#fae8ec;color:#993652;border-radius:14px}
+nav a+a svg{background:#e1f3f2;color:#266864}
+nav .face-entry svg{background:#eaf1ff;color:#2164d6}
+nav .hq-entry svg{background:#fff2df;color:#965b16}
+.beauty{position:relative;overflow:hidden;isolation:isolate;background:#77203f;color:white;padding:24px;display:block}
+.beauty:before{content:"";position:absolute;inset:0 0 0 35%;z-index:-1;
+  background:linear-gradient(90deg,#77203f,transparent 82%),var(--care) 0 9% / 201% auto no-repeat}
+.beauty:after{display:none}.beauty b{font-size:23px;letter-spacing:.04em}
+.beauty p{font-size:13px;margin:3px 0 14px;color:#ffe8ed;max-width:75%}
+.beauty span{font-size:14px;display:inline-flex;align-items:center;justify-content:center;background:#fff4e6;color:#77233d;font-weight:600;border-radius:25px;min-height:40px;padding:0 20px}
+.links{display:grid;grid-template-columns:1fr 1fr;padding:0 20px;column-gap:28px;margin-top:12px}
+.links a{padding:16px 3px;font-size:15px;font-weight:600}
+.links a:nth-child(n+3){border-top:1px solid #f2e9e9}
+.single{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#756870;font-size:13px}
+@media(hover:hover){nav a:hover,.beauty:hover{box-shadow:0 4px 20px #49133216,inset 0 0 0 1px #c998ae}.links a:hover{color:#962947}}
+@media(max-width:580px){
+ main{padding-inline:16px}header{margin-bottom:18px}h1{font-size:23px}h2{margin-top:20px}
+ nav{gap:10px}nav a{padding:16px;display:block;position:relative}nav a:after{position:absolute;right:16px;top:30px}
+ nav b{font-size:17px}nav small{font-size:12px}svg{width:38px;height:38px;padding:8px;border-radius:11px}
+ .beauty{padding:20px}.beauty:before{left:31%;background-position:0 0,0 6%}
+ .beauty p{max-width:63%}.links{padding:0 14px;column-gap:18px}.links a{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main><p style="color:#53687f;font-size:12px">交互演示 · 请勿填写真实资料或支付款项</p>
+  <header><h1>交互项目导航</h1><span>测试环境</span></header>
+  <nav aria-label="选择入口">
+    <a href="./member/index.html?v=jan1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8.5 6 0 0 1 16 0v2"/></svg><div><b>会员端</b><small>妮采会员中心</small></div></a>
+    <a href="./merchant/index.html?v=jan1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M4 4h16l2 6a2.5 2 0 0 1-5 0 2.5 2 0 0 1-5 0 2.5 2 0 0 1-5 0 2.5 2 0 0 1-5 0ZM9 21v-6h6v6"/></svg><div><b>商户端</b><small>集道管家</small></div></a>
+    <a class="hq-entry" href="./merchant/index.html?mini=headquarters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4l10-2v19m0-13h4v13M9 7h2M9 11h2M9 15h2"/></svg><div><b>总部工作台</b><small>门店开发与审核</small></div></a>
+    <a class="face-entry" href="./member/face-demo.html?v=4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M9 9v1m6-1v1m-6 4q3 3 6 0"/></svg><div><b>刷脸领礼</b><small>刷脸机与手机联动</small></div></a>
+  </nav>
+  <div class="links">
+    <a href="./merchant/index.html?screen=store-auth-demo">扫码授权演示</a>
+    <a href="./merchant/index.html?screen=audit-main&amp;v=jan1">活动审核</a>
+    <a href="./merchant/index.html?screen=settings-main&amp;v=jan1">积分与评价设置</a><a href="./merchant/staff-management.html?embedded=1&amp;v=jan1#staff">店员列表与考核</a>
+    <a href="./member/index.html?frame=0&amp;v=jan1#records">我的查询记录</a><a href="./member/index.html?frame=0&amp;v=jan1#service">评价服务</a>
+  </div>
+  <h2>会员活动</h2>
+  <a id="beauty" class="beauty" href="./member/beauty.html?exp=beauty&amp;scene=6">
+    <b>最惠变美项目</b>
+    <p>自选主推项目、活动时间与付款方式</p>
+    <span>进入体验　›</span>
+  </a>
+  <div class="links">
+    <a href="./member/sign.html">每日签到</a><a href="./member/sign.html?invite=friend">签到邀请</a>
+    <a href="./member/index.html#activities">火热活动</a><a href="./merchant/share-checkin-settings.html?share=1">签到分享</a>
+    <a href="./member/gift.html">每月会员礼</a><a href="./member/special.html">今日特价</a>
+    <a href="./merchant/lottery-management.html?embedded=1&amp;v=jan1">抽奖管理</a><a href="./merchant/neiding/member/index.html">内定活动 · 会员管理</a>
+    <a href="./member/presale.html">预售活动</a><a href="./member/redeem.html">积分兑换</a>
+  </div>
+  <div class="single"><a href="./merchant/free-gift-project-activity.html">商户端项目活动设置</a><span>仅供演示，付款不会扣款</span></div>
+</main>
+<script>
+const entry=document.getElementById('beauty');
+entry.style.setProperty('--care','url("'+new URL('assets/beauty-care.png',entry.href).href+'")');
+</script>
+</body>
+</html>

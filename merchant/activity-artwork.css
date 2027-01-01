@@ -1,0 +1,81 @@
+button[data-poster]{display:block;width:100%;font-size:13px;font-weight:600;color:#176e9f;border:1px solid #c4e1f0;background:#f2fafe;min-height:40px;border-radius:10px;margin:9px 0;cursor:pointer;grid-column:1/-1}
+dialog.poster-dialog{position:fixed;width:min(376px,calc(100vw - 24px));max-width:96vw;padding:0;background:#f2f7fa;border:0;border-radius:18px;color:#203f54;font-size:14px;box-shadow:0 15px 50px #14385333}
+dialog.poster-dialog[open]{display:flex;flex-direction:column}
+dialog.poster-dialog::backdrop{background:#122d4480;backdrop-filter:blur(3px)}
+.poster-dialog header,.poster-dialog footer{position:static;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:white;color:inherit;font-size:14px}
+.poster-dialog main{display:grid;overscroll-behavior:contain}
+.poster-dialog label{display:grid;gap:6px;font-size:11px;font-weight:600}
+.poster-dialog small{color:#537388;font-size:11px;line-height:1.5}
+.poster-dialog input,.poster-dialog textarea{font:400 11px/1.5 sans-serif;min-width:0;width:100%;box-sizing:border-box;border-radius:9px;border:1px solid #d0e0eb;color:#243c50;background:#fcfdfe;resize:none}
+.poster-dialog button{border:0;color:#285779;border-radius:10px;background:#eef6fc;height:40px;cursor:pointer;font-size:12px}
+.poster-dialog header button{font-size:18px;width:31px;height:31px;background:#f5f8fa;color:#627d8d;border:1px solid #e1e9ee}
+.poster-dialog header{border-bottom:1px solid #e3ebf1}
+.poster-dialog header small{display:block;color:#78909e;font-size:10px;margin-top:2px}
+.poster-dialog footer{border-top:1px solid #e3ebf1}
+.poster-dialog footer button{flex:1.1;background:#f8fafb;border:1px solid #d7e5ed}
+.poster-dialog .poster-hint{display:flex;justify-content:space-between;align-items:center;color:#2c536b;font-size:12px}
+.poster-dialog .poster-hint span{padding:4px 8px;border-radius:7px;background:#e5f3fa;color:#2b78a4;font-size:10px}
+.poster-dialog .poster-guide{font-size:10px;color:#678494}
+.poster-dialog input::placeholder,.poster-dialog textarea::placeholder{color:#90a3ae}
+.poster-dialog :is(input,textarea):focus{outline:none;border-color:#50a6d4;box-shadow:0 0 0 2px #268cca16;background:white}
+.poster-dialog label:has(.poster-auto){position:relative}
+.poster-dialog label:has(.poster-auto) input{padding-right:65px;background:#edf5f9}
+.poster-dialog .poster-auto{pointer-events:none;position:absolute;right:10px;bottom:9px;color:#678697;font-size:10px;font-weight:400}
+.poster-dialog.is-compact .poster-auto,.poster-dialog.is-compact header small,.poster-dialog.is-compact .poster-guide,.poster-dialog.is-preview .poster-guide{display:none}
+.poster-dialog.is-compact label:has(.poster-auto) input{padding-right:8px}
+.poster-dialog button[data-generate]{border:0;background:linear-gradient(110deg,#2288ce,#32a2d7);color:white;flex:2;font-weight:600}
+.poster-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.poster-images canvas{width:100%;border-radius:10px}
+.poster-images canvas:first-child{grid-column:1/-1}
+.poster-images:empty,.poster-dialog small:empty{display:none}
+
+/* 生图弹窗的表单与预览共用固定头尾，不把预览追加在输入框下面。 */
+dialog.poster-dialog{
+  --poster-pad:14px;
+  inset:auto 0;
+  top:calc(var(--poster-top) + var(--poster-height) / 2);
+  transform:translateY(-50%);
+  margin:0 auto;
+  max-height:calc(var(--poster-height) - 12px);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+.poster-dialog main{
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:7px 9px;
+  padding:var(--poster-pad);
+  overflow-y:auto;
+  min-height:0;
+}
+.poster-dialog main>*{grid-column:1/-1;min-width:0}
+.share-poster label:nth-of-type(-n+2){grid-column:auto}
+.poster-dialog label{line-height:16px;gap:4px}
+.poster-dialog input,.poster-dialog textarea{height:37px;min-height:0;padding:8px 10px}
+@supports (-webkit-touch-callout:none){
+  /* iOS 聚焦小字号表单时会放大页面。 */
+  .poster-dialog input:focus,.poster-dialog textarea:focus{font-size:16px}
+}
+.poster-dialog textarea{height:88px}
+.poster-dialog [role=status]{color:#a04729;line-height:18px}
+.poster-dialog.is-preview label,.poster-dialog.is-preview .poster-hint{display:none}
+.poster-dialog.is-preview [role=status]{color:#496779;text-align:center}
+.poster-dialog.is-preview canvas{display:block;object-fit:contain;max-height:calc(var(--poster-height) - 220px)}
+.poster-dialog.is-compact{--poster-pad:8px}
+.poster-dialog.is-compact header,.poster-dialog.is-compact footer{padding:6px 12px}
+.poster-dialog.is-compact main{gap:6px 8px}
+.poster-dialog.is-compact .poster-hint{display:none}
+.poster-dialog.is-compact label{gap:4px;font-size:11px}
+.poster-dialog.is-compact:not(.share-poster) label,.share-poster.is-compact label:nth-of-type(n+3){grid-template-columns:5.2em minmax(0,1fr);align-items:center}
+.poster-dialog.is-compact input,.poster-dialog.is-compact textarea{height:32px;padding:5px 8px;line-height:17px}
+.poster-dialog.is-compact textarea{height:74px}
+.poster-dialog.is-short header,.poster-dialog.is-short footer{padding:3px 10px}
+.poster-dialog.is-short main{gap:4px 8px;padding:5px 10px}
+.poster-dialog.is-short button{height:34px}
+.poster-dialog.is-short input{height:clamp(26px,calc((var(--poster-height) - 196px) / 4),34px);padding-block:2px}
+.poster-dialog.is-short textarea{height:clamp(48px,calc(var(--poster-height) - 270px),82px);padding-block:3px}
+.poster-dialog.is-short [role=status]{font-size:12px;line-height:16px}
+.poster-dialog.is-compact.is-preview canvas{max-height:calc(var(--poster-height) - 175px)}
+.poster-dialog::backdrop{touch-action:none}
+.poster-dialog.is-preview .poster-images:has(canvas:nth-child(3)) canvas{max-height:calc((var(--poster-height) - 230px) / 2)}
+.poster-dialog.is-preview.is-compact .poster-images:has(canvas:nth-child(3)) canvas{max-height:calc((var(--poster-height) - 180px) / 2)}
+.poster-dialog:not(.share-poster).is-short textarea{height:80px}

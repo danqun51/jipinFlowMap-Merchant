@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的抽奖记录 · 妮采</title>
+<link rel="stylesheet" href="./lottery.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="nav">
+      <button class="nav-back" type="button" data-action="back" aria-label="返回">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h1>我的抽奖记录</h1>
+      <button class="nav-rule" type="button" data-action="rule">规则说明</button>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="搜索与筛选">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索奖品、活动或编码" aria-label="搜索奖品、活动或编码" autocomplete="off">
+      <button class="clear" type="button" id="clearBtn" aria-label="清空搜索">×</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="按状态筛选">
+      <button class="tab" role="tab" type="button" aria-selected="true" data-filter="all">全部</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="review">待核销</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="audited">已审核</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="rejected">已拒绝</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-filter="dead">已失效</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="fr-left">
+        <span class="fr-label">时间筛选</span>
+        <button class="date-pick" type="button" id="datePick" aria-label="按日期筛选">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8.2 3.2v3.6M15.8 3.2v3.6"/></svg>
+          <span id="dateText">请选择年、月、日</span>
+          <svg class="dp-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button class="date-clear" type="button" id="dateClear" aria-label="清除日期">×</button>
+      </div>
+      <p class="fr-count">订单数量：<b id="orderCount">5</b></p>
+    </div>
+  </section>
+
+
+  <main class="list" id="list">
+    <section class="group">
+      <div class="group-cards">
+        <article class="card">
+          <div class="card-head">
+            <button class="head-code" type="button" data-copy="NC2611170001"><span class="k">编码</span><span class="v">NC2611170001</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4H6.5A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg></button>
+            <span class="chip audited"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.7l4.4 4.3L19 7.8"/></svg>已审核</span>
+          </div>
+          <div class="product">
+            <div class="thumb" aria-hidden="true">
+              <svg viewBox="0 0 64 76" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="sA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fbfd"/><stop offset=".48" stop-color="#a9dcea"/><stop offset="1" stop-color="#74bdd4"/></linearGradient></defs>
+                <rect x="21" y="6" width="22" height="8" rx="3" fill="#cfe4ec"/>
+                <path d="M18 15h28a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V21a6 6 0 0 1 6-6z" fill="url(#sA)"/>
+                <rect x="16" y="27" width="32" height="30" rx="3" fill="#fff" opacity=".92"/>
+                <text x="32" y="40" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="6.4" letter-spacing="1.4" fill="#2f7c90">NICAI</text>
+              </svg>
+            </div>
+            <div class="pinfo">
+              <h3 class="pname">水循环手霜</h3>
+              <p class="prices"><span class="origin">¥38.00</span><span class="free">¥0.00</span></p>
+            </div>
+            <button class="prod-more" type="button" data-action="detail" data-id="1">更多详情<svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <p class="pdesc">水循环系列护理单品，60g 便携装，主打补水锁水。</p>
+          <dl class="data-row">
+            <div class="data-item"><dt>本次积分</dt><dd>2</dd></div>
+            <div class="data-item"><dt>领取次数</dt><dd>0</dd></div>
+          </dl>
+          <div class="info-list">
+            <p class="info-line strong"><span class="k">下单时间</span><span class="v">2026-11-17 16:54:11</span></p>
+            <p class="info-line strong"><span class="k">领取时间</span><span class="v">2026-11-18 至 <em class="due">2026-11-30 23:59</em></span></p>
+          </div>
+          <div class="actions">
+            <div class="act-row">
+              <button class="btn btn-share" type="button" data-action="share" data-id="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M8.8 10.7l6.4-3.4M8.8 13.3l6.4 3.4"/></svg>分享好友</button>
+              <button class="btn btn-nav" type="button" data-action="nav" data-id="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.8 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></svg>导航到店</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="empty" id="empty" role="status">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 24h44v26a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V24z"/>
+      <path d="M8 18h48v6H8zM32 18v36"/>
+      <path d="M32 18c-4-8-14-6-14-1 0 3 5 4 14 1zM32 18c4-8 14-6 14-1 0 3-5 4-14 1z"/>
+    </svg>
+    <strong>这里还没有记录</strong>
+    <span>换个状态看看，或去抽一次奖</span>
+  </div>
+
+  <div class="page" id="detailPage" aria-hidden="true" aria-label="订单详情">
+    <header class="page-nav">
+      <button class="page-back" type="button" data-action="closeDetail" aria-label="返回">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2 class="page-title">订单详情</h2>
+    </header>
+    <div class="page-body" id="detailBody"></div>
+  </div>
+
+</div>
+
+<button class="demo-fab" type="button" id="demoFab" aria-label="演示控制" title="演示控制">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="storeDlg" aria-labelledby="storeTitle">
+  <div class="sheet">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <h3 id="storeTitle">领奖门店</h3>
+    <p class="sub" id="storeSub">到店后向店员说明活动与编码</p>
+    <div class="store-card">
+      <p class="nm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#c74d66"><path d="M12 21s6.5-5.8 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></svg>
+        <span id="storeName">妮采专柜 · 万象城店</span>
+      </p>
+      <div class="store-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span id="storeAddr">杭州市上城区富春路 701 号 万象城 3F</span>
+      </div>
+      <div class="store-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg>
+        <span id="storeContact">王莉 · 店长</span>
+      </div>
+      <div class="store-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>每日 10:00 – 22:00</span>
+      </div>
+      <div class="store-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c0-1 .8-1.8 1.8-1.8h2.3c.8 0 1.5.5 1.7 1.3l.8 2.6c.2.7-.1 1.4-.7 1.8l-1.2.8a12 12 0 0 0 5.1 5.1l.8-1.2c.4-.6 1.1-.9 1.8-.7l2.6.8c.8.2 1.3.9 1.3 1.7v2.3c0 1-.8 1.8-1.8 1.8C10.3 21 3 13.7 3 7.3z"/></svg>
+        <span id="storePhone">0571-8888 8888</span>
+      </div>
+    </div>
+    <p class="store-tip" id="storeTip" role="status"></p>
+    <div class="sheet-actions">
+      <button class="btn-solid" type="button" id="goMap">打开地图导航</button>
+      <button class="btn-plain" type="button" data-close>关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="demoDlg" aria-labelledby="demoTitle">
+  <div class="sheet">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <h3 id="demoTitle">演示控制</h3>
+    <p class="sub">用于向他人展示状态流转，正式环境不会出现</p>
+    <div class="demo-list">
+      <button class="demo-item" type="button" data-demo="approve">模拟审核通过（修复套）</button>
+      <button class="demo-item danger" type="button" data-demo="reject">模拟审核不通过（修复套）</button>
+      <button class="demo-item danger" type="button" data-demo="expire">模拟超期未领（手霜）</button>
+      <button class="demo-item" type="button" data-demo="reset">重置演示数据</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-plain" type="button" data-close>关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="rulesDlg" aria-labelledby="rulesDlgTitle">
+  <div class="sheet">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <h3 id="rulesDlgTitle">领取须知</h3>
+    <p class="sub">妮采会员中心 · 抽奖记录说明</p>
+    <ol class="rule-list">
+      <li>记录按活动分组，同一活动的中奖结果归在同一组内，按下单时间倒序排列。</li>
+      <li>奖品须在系统提示的领取日当天到店领取，逾期未领视为弃奖，不予补发。</li>
+      <li>部分活动对领取人资格有要求（如 18–55 周岁女性），以活动页说明为准。</li>
+      <li>中奖记录提交后进入商户审核，商户审核不通过即为「已拒绝」，不予发放奖品。</li>
+      <li>记录状态分为「待核销」「已审核」「已拒绝」「已失效」四种，凭编码可查询领取明细。</li>
+    </ol>
+    <div class="sheet-actions">
+      <button class="btn-solid" type="button" data-close>知道了</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dateDlg" aria-labelledby="pkTitle">
+  <div class="picker">
+    <div class="picker-bar">
+      <h3 class="pk-title" id="pkTitle">设置时间</h3>
+      <button class="pk-x" type="button" data-close aria-label="关闭">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="pk-mode" role="tablist" aria-label="筛选方式">
+      <button type="button" role="tab" data-mode="year" aria-selected="false">按年</button>
+      <button type="button" role="tab" data-mode="month" aria-selected="false">按月</button>
+      <button type="button" role="tab" data-mode="day" aria-selected="true">按日</button>
+    </div>
+    <div class="picker-body" id="pickerBody" data-mode="day">
+      <ul class="pk-col" id="pkYear" aria-label="年"></ul>
+      <ul class="pk-col" id="pkMonth" aria-label="月"></ul>
+      <ul class="pk-col" id="pkDay" aria-label="日"></ul>
+      <div class="pk-mask" aria-hidden="true"></div>
+    </div>
+    <p class="pk-sel">已选：<b id="pkSelText">2026年11月17日</b></p>
+    <div class="pk-actions">
+      <button class="pk-btn" type="button" id="pkClear">清除</button>
+      <button class="pk-btn" type="button" data-close>取消</button>
+      <button class="pk-btn primary" type="button" id="pkOk">设置</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="./lottery.js?v=c1209v"></script>
+</body>
+</html>

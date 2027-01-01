@@ -1,0 +1,78 @@
+/* 弹窗：.ok-mask 首页「领取成功」小卡片；.pp 抽奖页全屏结果（data-state = win / soldout / done），颜色跟随主题 --t-accent */
+.pp{ position:fixed; inset:0; z-index:95; overflow:hidden; color:#fff; text-align:center; animation:pp-fade .35s ease both; }
+.pp[hidden]{ display:none; }
+.pp-bg{ position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 42%, var(--t-accent-2, #A58BF0) 0%, var(--t-accent, #8B6FE0) 45%, #2A1F55 100%); }
+.pp-rays{ position:absolute; left:50%; top:44%; width:760px; height:760px; margin:-380px 0 0 -380px; opacity:.55; mix-blend-mode:screen; animation:pp-spin 24s linear infinite; pointer-events:none; }
+.pp.result .pp-rays{ opacity:.9; }
+
+/* 满屏花瓣，循环飘落 */
+.pp-petals i{ position:absolute; top:-30px; left:var(--x); width:var(--s); height:var(--s); background:url(assets/reward/petal.png) center/contain no-repeat; opacity:.9; animation:pp-fall var(--d) linear var(--delay) infinite; pointer-events:none; }
+
+/* 结果：满屏大字 */
+.pp-result{ position:absolute; z-index:8; left:0; right:0; top:20%; opacity:0; pointer-events:none; }
+.pp-result p{ margin:0; font-size:20px; font-weight:700; letter-spacing:4px; }
+.pp-amt{ margin-top:6px; font-family:"DIN Alternate", sans-serif; font-weight:700; line-height:1; color:#FFE59A; text-shadow:0 6px 0 #C9821E, 0 12px 30px rgba(60,20,0,.45); }
+.pp-amt small{ font-size:48px; margin-right:4px; }
+.pp-amt b{ font-size:120px; }
+.pp-result .pp-extra{ margin-top:14px; font-size:16px; font-weight:600; letter-spacing:1px; opacity:.95; }
+.pp.result .pp-result{ animation:pp-zoom .7s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* 结果状态：win 出金额；soldout / done 出图标 + 大字，底色更冷，不放金币 */
+.pp-icon, .pp-big{ display:none; }
+.pp-icon{ width:96px; height:96px; margin:0 auto 18px; padding:20px; border-radius:30px; background:rgba(255,255,255,.16); color:#fff; }
+.pp-icon svg{ width:100%; height:100%; }
+.pp-icon.pic{ width:150px; height:150px; padding:18px; overflow:hidden; border-radius:36px; background:#fff; box-shadow:0 0 0 6px rgba(255,255,255,.25), 0 18px 40px -10px rgba(30,10,80,.6); }
+.pp-icon.pic img{ width:100%; height:100%; object-fit:contain; }
+.pp-big{ margin:10px 0 0; font-size:44px; line-height:52px; font-weight:900; letter-spacing:3px; text-shadow:0 6px 24px rgba(20,10,60,.4); }
+.pp[data-noamt] .pp-amt{ display:none; }
+.pp[data-noamt] .pp-icon, .pp[data-noamt] .pp-big{ display:block; }
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-icon,
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-big{ display:block; }
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-amt,
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-burst,
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-flash{ display:none; }
+.pp[data-state="soldout"] .pp-bg{ background:radial-gradient(120% 80% at 50% 40%, #8E8AA6 0%, #5B5778 50%, #24213A 100%); }
+.pp[data-state="soldout"] .pp-rays, .pp[data-state="soldout"] .pp-petals{ display:none; }
+.pp[data-state="done"] .pp-rays{ opacity:.3; }
+.pp:is([data-state="soldout"],[data-state="done"]) .pp-btn{ background:rgba(255,255,255,.95); color:#3A3355; box-shadow:0 8px 24px -8px rgba(0,0,0,.5); }
+
+/* 金币 + 星光爆开 */
+.pp-burst{ position:absolute; z-index:9; left:50%; top:30%; pointer-events:none; }
+.pp-coin{ position:absolute; left:-18px; top:-18px; width:36px; height:36px; opacity:0; background:url(assets/reward/coin.png) center/contain no-repeat; }
+.pp-burst img{ position:absolute; left:-14px; top:-14px; width:28px; opacity:0; }
+.pp.result .pp-coin, .pp.result .pp-burst img{ animation:pp-throw 1.6s cubic-bezier(.2,.7,.4,1) var(--delay) both; }
+.pp-flash{ position:absolute; inset:0; z-index:10; opacity:0; pointer-events:none; background:radial-gradient(circle at 50% 45%, #fff 0%, rgba(255,255,255,.6) 25%, rgba(255,255,255,0) 60%); }
+.pp.result .pp-flash{ animation:pp-flash .6s ease-out both; }
+
+/* 收下按钮 */
+.pp-btn{ position:absolute; z-index:12; left:50%; bottom:calc(9% + env(safe-area-inset-bottom)); width:240px; height:54px; margin-left:-120px; border:0; border-radius:27px; background:linear-gradient(180deg, #FFF3C4, #FFD36B); box-shadow:0 8px 24px -6px rgba(120,60,0,.6); color:#8A4A06; font:inherit; font-size:19px; font-weight:800; letter-spacing:3px; opacity:0; pointer-events:none; cursor:pointer; }
+.pp.result .pp-btn{ opacity:1; animation:pp-up .4s .7s ease both, pp-pulse 1.8s 1.3s ease-in-out infinite; pointer-events:auto; }
+
+@keyframes pp-fade{ from{ opacity:0; } }
+@keyframes pp-spin{ to{ transform:rotate(360deg); } }
+@keyframes pp-fall{ 0%{ transform:translate(0,0) rotate(0); } 50%{ transform:translate(30px,55vh) rotate(200deg); } 100%{ transform:translate(-20px,110vh) rotate(420deg); } }
+@keyframes pp-up{ from{ opacity:0; transform:translateY(18px); } }
+@keyframes pp-zoom{ 0%{ opacity:0; transform:scale(.3); } 100%{ opacity:1; transform:scale(1); } }
+@keyframes pp-throw{ 0%{ opacity:0; transform:translate(0,0) scale(.3); } 12%{ opacity:1; } 45%{ transform:translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); } 100%{ opacity:0; transform:translate(calc(var(--dx) * 1.3), calc(var(--dy) + 70vh)) scale(.9) rotate(420deg); } }
+@keyframes pp-flash{ 0%{ opacity:0; } 25%{ opacity:1; } 100%{ opacity:0; } }
+@keyframes pp-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.05); } }
+
+/* ---------- 首页：领取成功小卡片 ---------- */
+.ok-mask{ position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center; padding:0 40px; background:rgba(20,18,30,.45); animation:pp-fade .2s ease both; }
+.ok-mask[hidden]{ display:none; }
+.ok-card{ position:relative; width:100%; max-width:290px; padding:30px 20px 18px; border-radius:22px; background:#fff; text-align:center; color:#1F2430; animation:ok-in .42s cubic-bezier(.34,1.56,.64,1) both; }
+.ok-pic{ display:none; }
+.ok-mask.has-pic .ok-pic{ display:block; width:84px; height:84px; margin:-62px auto 12px; overflow:hidden; border-radius:22px; background:#fff; box-shadow:0 0 0 4px #fff, 0 10px 24px -8px rgba(30,10,80,.45); }
+.ok-pic img{ width:100%; height:100%; object-fit:cover; }
+.ok-check{ display:block; width:52px; height:52px; margin:0 auto 10px; fill:none; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.ok-mask.has-pic .ok-check{ position:absolute; left:50%; top:4px; width:30px; height:30px; margin:0 0 0 22px; background:#fff; border-radius:50%; }
+.ok-check circle{ fill:var(--t-accent, #8B6FE0); stroke:none; animation:ok-pop .35s .1s cubic-bezier(.34,1.56,.64,1) both; transform-origin:center; }
+.ok-check path{ stroke:#fff; stroke-dasharray:32; stroke-dashoffset:32; animation:ok-draw .35s .32s ease-out forwards; }
+.ok-card h3{ margin:0; font-size:19px; line-height:26px; font-weight:700; }
+.ok-amt{ margin:6px 0 0; font-family:"DIN Alternate", sans-serif; font-size:34px; line-height:40px; font-weight:700; color:#EF3B4C; }
+.ok-amt:empty{ display:none; }
+.ok-desc{ margin:6px 0 0; font-size:13px; line-height:19px; color:#868B96; }
+.ok-card button{ width:100%; height:44px; margin-top:18px; border:0; border-radius:22px; background:linear-gradient(135deg, var(--t-accent-2, #A58BF0), var(--t-accent, #8B6FE0)); color:#fff; font:inherit; font-size:16px; font-weight:600; cursor:pointer; }
+@keyframes ok-in{ from{ opacity:0; transform:scale(.8) translateY(16px); } }
+@keyframes ok-pop{ from{ transform:scale(0); } }
+@keyframes ok-draw{ to{ stroke-dashoffset:0; } }
